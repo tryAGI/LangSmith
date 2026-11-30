@@ -153,6 +153,11 @@ namespace LangSmith
         /// <summary>
         ///
         /// </summary>
+        public CustomAppsClient CustomApps { get; }
+
+        /// <summary>
+        ///
+        /// </summary>
         public DataPlanesClient DataPlanes { get; }
 
         /// <summary>

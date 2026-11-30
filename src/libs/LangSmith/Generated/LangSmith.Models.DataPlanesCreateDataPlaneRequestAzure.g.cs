@@ -39,6 +39,13 @@ namespace LangSmith
         public required string Name { get; set; }
 
         /// <summary>
+        /// PrivateLink puts a Private Link Service on the internal load balancer, so<br/>
+        /// private endpoints in other VNets reach the data plane without peering.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("private_link")]
+        public bool? PrivateLink { get; set; }
+
+        /// <summary>
         ///
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("public_load_balancer")]
@@ -101,6 +108,10 @@ namespace LangSmith
         /// module with byo_iam = true. LangSmith then needs no User Access<br/>
         /// Administrator assignment on the resource group.
         /// </param>
+        /// <param name="privateLink">
+        /// PrivateLink puts a Private Link Service on the internal load balancer, so<br/>
+        /// private endpoints in other VNets reach the data plane without peering.
+        /// </param>
         /// <param name="publicLoadBalancer"></param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
@@ -113,12 +124,14 @@ namespace LangSmith
             string vpcCidr,
             global::System.Collections.Generic.IList<global::LangSmith.AzureResourceTag>? additionalTags,
             global::LangSmith.DataPlanesDataPlaneBYOIAMSettings? byoiam,
+            bool? privateLink,
             bool? publicLoadBalancer)
         {
             this.AdditionalTags = additionalTags;
             this.AzureEntraTenantId = azureEntraTenantId ?? throw new global::System.ArgumentNullException(nameof(azureEntraTenantId));
             this.Byoiam = byoiam;
             this.Name = name ?? throw new global::System.ArgumentNullException(nameof(name));
+            this.PrivateLink = privateLink;
             this.PublicLoadBalancer = publicLoadBalancer;
             this.Region = region ?? throw new global::System.ArgumentNullException(nameof(region));
             this.ResourceGroupId = resourceGroupId ?? throw new global::System.ArgumentNullException(nameof(resourceGroupId));

@@ -79,6 +79,10 @@ namespace LangSmith
         /// <summary>
         ///
         /// </summary>
+        InsertedAt,
+        /// <summary>
+        ///
+        /// </summary>
         IsInDataset,
         /// <summary>
         ///
@@ -223,6 +227,7 @@ namespace LangSmith
                 GetTracesRunsSelect.Id => "ID",
                 GetTracesRunsSelect.Inputs => "INPUTS",
                 GetTracesRunsSelect.InputsPreview => "INPUTS_PREVIEW",
+                GetTracesRunsSelect.InsertedAt => "INSERTED_AT",
                 GetTracesRunsSelect.IsInDataset => "IS_IN_DATASET",
                 GetTracesRunsSelect.IsRoot => "IS_ROOT",
                 GetTracesRunsSelect.LastQueuedAt => "LAST_QUEUED_AT",
@@ -279,6 +284,7 @@ namespace LangSmith
                 "ID" => GetTracesRunsSelect.Id,
                 "INPUTS" => GetTracesRunsSelect.Inputs,
                 "INPUTS_PREVIEW" => GetTracesRunsSelect.InputsPreview,
+                "INSERTED_AT" => GetTracesRunsSelect.InsertedAt,
                 "IS_IN_DATASET" => GetTracesRunsSelect.IsInDataset,
                 "IS_ROOT" => GetTracesRunsSelect.IsRoot,
                 "LAST_QUEUED_AT" => GetTracesRunsSelect.LastQueuedAt,

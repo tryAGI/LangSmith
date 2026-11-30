@@ -61,6 +61,7 @@ namespace LangSmith.JsonConverters
             if (__jsonProps.Contains("azure_entra_tenant_id")) __score1++;
             if (__jsonProps.Contains("byoiam")) __score1++;
             if (__jsonProps.Contains("name")) __score1++;
+            if (__jsonProps.Contains("private_link")) __score1++;
             if (__jsonProps.Contains("public_load_balancer")) __score1++;
             if (__jsonProps.Contains("region")) __score1++;
             if (__jsonProps.Contains("resource_group_id")) __score1++;

@@ -60,6 +60,7 @@ namespace LangSmith
         /// Fetch shared experiment runs for dataset examples<br/>
         /// Public share-token variant of POST /v2/datasets/{dataset_id}/experiment-runs.<br/>
         /// Returns a paginated page of dataset examples with runs from the requested experiments.<br/>
+        /// Selecting INSERTED_AT returns HTTP 422 with an RFC 7807 ProblemDetails body.<br/>
         /// Self-hosted deployments require LangSmith `v0.16` or later.
         /// </summary>
         /// <param name="shareToken"></param>
@@ -88,6 +89,7 @@ namespace LangSmith
         /// Fetch shared experiment runs for dataset examples<br/>
         /// Public share-token variant of POST /v2/datasets/{dataset_id}/experiment-runs.<br/>
         /// Returns a paginated page of dataset examples with runs from the requested experiments.<br/>
+        /// Selecting INSERTED_AT returns HTTP 422 with an RFC 7807 ProblemDetails body.<br/>
         /// Self-hosted deployments require LangSmith `v0.16` or later.
         /// </summary>
         /// <param name="shareToken"></param>
@@ -650,6 +652,7 @@ namespace LangSmith
         /// Fetch shared experiment runs for dataset examples<br/>
         /// Public share-token variant of POST /v2/datasets/{dataset_id}/experiment-runs.<br/>
         /// Returns a paginated page of dataset examples with runs from the requested experiments.<br/>
+        /// Selecting INSERTED_AT returns HTTP 422 with an RFC 7807 ProblemDetails body.<br/>
         /// Self-hosted deployments require LangSmith `v0.16` or later.
         /// </summary>
         /// <param name="shareToken"></param>

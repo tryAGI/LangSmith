@@ -129,6 +129,14 @@ namespace LangSmith
         public string? InputsPreview { get; set; }
 
         /// <summary>
+        /// `inserted_at` is the server processing time of the run's stored data, when available.<br/>
+        /// Example: 2024-01-15T10:30:01.500Z
+        /// </summary>
+        /// <example>2024-01-15T10:30:01.500Z</example>
+        [global::System.Text.Json.Serialization.JsonPropertyName("inserted_at")]
+        public global::System.DateTime? InsertedAt { get; set; }
+
+        /// <summary>
         /// `is_in_dataset` is true when this run is linked to a dataset example.<br/>
         /// Example: true
         /// </summary>
@@ -423,6 +431,10 @@ namespace LangSmith
         /// <param name="inputsPreview">
         /// `inputs_preview` is a truncated plain-text preview of inputs.
         /// </param>
+        /// <param name="insertedAt">
+        /// `inserted_at` is the server processing time of the run's stored data, when available.<br/>
+        /// Example: 2024-01-15T10:30:01.500Z
+        /// </param>
         /// <param name="isInDataset">
         /// `is_in_dataset` is true when this run is linked to a dataset example.<br/>
         /// Example: true
@@ -556,6 +568,7 @@ namespace LangSmith
             global::System.Guid? id,
             object? inputs,
             string? inputsPreview,
+            global::System.DateTime? insertedAt,
             bool? isInDataset,
             bool? isRoot,
             global::System.DateTime? lastQueuedAt,
@@ -604,6 +617,7 @@ namespace LangSmith
             this.Id = id;
             this.Inputs = inputs;
             this.InputsPreview = inputsPreview;
+            this.InsertedAt = insertedAt;
             this.IsInDataset = isInDataset;
             this.IsRoot = isRoot;
             this.LastQueuedAt = lastQueuedAt;
