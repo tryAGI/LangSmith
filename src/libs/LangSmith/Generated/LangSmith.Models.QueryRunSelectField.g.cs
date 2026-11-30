@@ -79,6 +79,10 @@ namespace LangSmith
         /// <summary>
         ///
         /// </summary>
+        RunSelectInsertedAt,
+        /// <summary>
+        ///
+        /// </summary>
         RunSelectIsInDataset,
         /// <summary>
         ///
@@ -223,6 +227,7 @@ namespace LangSmith
                 QueryRunSelectField.RunSelectID => "ID",
                 QueryRunSelectField.RunSelectInputs => "INPUTS",
                 QueryRunSelectField.RunSelectInputsPreview => "INPUTS_PREVIEW",
+                QueryRunSelectField.RunSelectInsertedAt => "INSERTED_AT",
                 QueryRunSelectField.RunSelectIsInDataset => "IS_IN_DATASET",
                 QueryRunSelectField.RunSelectIsRoot => "IS_ROOT",
                 QueryRunSelectField.RunSelectLastQueuedAt => "LAST_QUEUED_AT",
@@ -279,6 +284,7 @@ namespace LangSmith
                 "ID" => QueryRunSelectField.RunSelectID,
                 "INPUTS" => QueryRunSelectField.RunSelectInputs,
                 "INPUTS_PREVIEW" => QueryRunSelectField.RunSelectInputsPreview,
+                "INSERTED_AT" => QueryRunSelectField.RunSelectInsertedAt,
                 "IS_IN_DATASET" => QueryRunSelectField.RunSelectIsInDataset,
                 "IS_ROOT" => QueryRunSelectField.RunSelectIsRoot,
                 "LAST_QUEUED_AT" => QueryRunSelectField.RunSelectLastQueuedAt,
