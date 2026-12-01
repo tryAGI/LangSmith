@@ -3,10 +3,10 @@
 namespace LangSmith.JsonConverters
 {
     /// <inheritdoc />
-    public sealed class AnnotationqueuesAnnotationQueueItemListStatusJsonConverter : global::System.Text.Json.Serialization.JsonConverter<global::LangSmith.AnnotationqueuesAnnotationQueueItemListStatus>
+    public sealed class DirectoryFileEntryEncodingJsonConverter : global::System.Text.Json.Serialization.JsonConverter<global::LangSmith.DirectoryFileEntryEncoding>
     {
         /// <inheritdoc />
-        public override global::LangSmith.AnnotationqueuesAnnotationQueueItemListStatus Read(
+        public override global::LangSmith.DirectoryFileEntryEncoding Read(
             ref global::System.Text.Json.Utf8JsonReader reader,
             global::System.Type typeToConvert,
             global::System.Text.Json.JsonSerializerOptions options)
@@ -18,7 +18,7 @@ namespace LangSmith.JsonConverters
                     var stringValue = reader.GetString();
                     if (stringValue != null)
                     {
-                        return global::LangSmith.AnnotationqueuesAnnotationQueueItemListStatusExtensions.ToEnum(stringValue) ?? default;
+                        return global::LangSmith.DirectoryFileEntryEncodingExtensions.ToEnum(stringValue) ?? default;
                     }
 
                     break;
@@ -26,11 +26,11 @@ namespace LangSmith.JsonConverters
                 case global::System.Text.Json.JsonTokenType.Number:
                 {
                     var numValue = reader.GetInt32();
-                    return (global::LangSmith.AnnotationqueuesAnnotationQueueItemListStatus)numValue;
+                    return (global::LangSmith.DirectoryFileEntryEncoding)numValue;
                 }
                 case global::System.Text.Json.JsonTokenType.Null:
                 {
-                    return default(global::LangSmith.AnnotationqueuesAnnotationQueueItemListStatus);
+                    return default(global::LangSmith.DirectoryFileEntryEncoding);
                 }
                 default:
                     throw new global::System.ArgumentOutOfRangeException(nameof(reader));
@@ -42,12 +42,12 @@ namespace LangSmith.JsonConverters
         /// <inheritdoc />
         public override void Write(
             global::System.Text.Json.Utf8JsonWriter writer,
-            global::LangSmith.AnnotationqueuesAnnotationQueueItemListStatus value,
+            global::LangSmith.DirectoryFileEntryEncoding value,
             global::System.Text.Json.JsonSerializerOptions options)
         {
             writer = writer ?? throw new global::System.ArgumentNullException(nameof(writer));
 
-            writer.WriteStringValue(global::LangSmith.AnnotationqueuesAnnotationQueueItemListStatusExtensions.ToValueString(value));
+            writer.WriteStringValue(global::LangSmith.DirectoryFileEntryEncodingExtensions.ToValueString(value));
         }
     }
 }
