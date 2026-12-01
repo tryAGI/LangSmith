@@ -6,7 +6,7 @@ namespace LangSmith
     {
         /// <summary>
         /// List annotation queue items<br/>
-        /// List RUN and THREAD items in a single annotation queue for one review status section, with opaque cursor pagination. Optional item_type=RUN|THREAD filters the page. Optional min_start_time/max_start_time bound the item's trace start time; items with no start time are excluded when either bound is set. direction=backward returns items before the supplied cursor. The response contains item metadata only, not expanded run or thread payloads. status=archived returns items whose queue review requirements have been satisfied, not merely items the caller personally marked completed.
+        /// List RUN and THREAD items in a single annotation queue for one review status section, with opaque cursor pagination. Optional item_type=RUN|THREAD filters the page. Optional min_start_time/max_start_time bound the item's trace start time; items with no start time are excluded when either bound is set. direction=backward returns items before the supplied cursor. The response contains item metadata only, not expanded run or thread payloads. status=open returns every open item in the queue, oldest first, whoever it waits on. status=waiting_on_others returns the active items outside the caller's needs_my_review, oldest first, including items dealt only to other reviewers. status=archived returns items whose queue review requirements have been satisfied, not merely items the caller personally marked completed.
         /// </summary>
         /// <param name="queueId"></param>
         /// <param name="status"></param>
@@ -40,7 +40,7 @@ namespace LangSmith
             global::System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// List annotation queue items<br/>
-        /// List RUN and THREAD items in a single annotation queue for one review status section, with opaque cursor pagination. Optional item_type=RUN|THREAD filters the page. Optional min_start_time/max_start_time bound the item's trace start time; items with no start time are excluded when either bound is set. direction=backward returns items before the supplied cursor. The response contains item metadata only, not expanded run or thread payloads. status=archived returns items whose queue review requirements have been satisfied, not merely items the caller personally marked completed.
+        /// List RUN and THREAD items in a single annotation queue for one review status section, with opaque cursor pagination. Optional item_type=RUN|THREAD filters the page. Optional min_start_time/max_start_time bound the item's trace start time; items with no start time are excluded when either bound is set. direction=backward returns items before the supplied cursor. The response contains item metadata only, not expanded run or thread payloads. status=open returns every open item in the queue, oldest first, whoever it waits on. status=waiting_on_others returns the active items outside the caller's needs_my_review, oldest first, including items dealt only to other reviewers. status=archived returns items whose queue review requirements have been satisfied, not merely items the caller personally marked completed.
         /// </summary>
         /// <param name="queueId"></param>
         /// <param name="status"></param>

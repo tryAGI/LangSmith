@@ -211,6 +211,10 @@ namespace LangSmith
         /// <summary>
         ///
         /// </summary>
+        CreateChannelSubscription,
+        /// <summary>
+        ///
+        /// </summary>
         CreateChart,
         /// <summary>
         ///
@@ -636,6 +640,10 @@ namespace LangSmith
         ///
         /// </summary>
         DeleteBulkExportDestination,
+        /// <summary>
+        ///
+        /// </summary>
+        DeleteChannelSubscription,
         /// <summary>
         ///
         /// </summary>
@@ -2432,6 +2440,7 @@ namespace LangSmith
                 AuditLogOperation.CreateApiKey => "create_api_key",
                 AuditLogOperation.CreateBulkExport => "create_bulk_export",
                 AuditLogOperation.CreateBulkExportDestination => "create_bulk_export_destination",
+                AuditLogOperation.CreateChannelSubscription => "create_channel_subscription",
                 AuditLogOperation.CreateChart => "create_chart",
                 AuditLogOperation.CreateChartSection => "create_chart_section",
                 AuditLogOperation.CreateCommit => "create_commit",
@@ -2539,6 +2548,7 @@ namespace LangSmith
                 AuditLogOperation.DeleteAnnotationQueues => "delete_annotation_queues",
                 AuditLogOperation.DeleteApiKey => "delete_api_key",
                 AuditLogOperation.DeleteBulkExportDestination => "delete_bulk_export_destination",
+                AuditLogOperation.DeleteChannelSubscription => "delete_channel_subscription",
                 AuditLogOperation.DeleteChart => "delete_chart",
                 AuditLogOperation.DeleteChartSection => "delete_chart_section",
                 AuditLogOperation.DeleteComparativeExperiment => "delete_comparative_experiment",
@@ -3032,6 +3042,7 @@ namespace LangSmith
                 "create_api_key" => AuditLogOperation.CreateApiKey,
                 "create_bulk_export" => AuditLogOperation.CreateBulkExport,
                 "create_bulk_export_destination" => AuditLogOperation.CreateBulkExportDestination,
+                "create_channel_subscription" => AuditLogOperation.CreateChannelSubscription,
                 "create_chart" => AuditLogOperation.CreateChart,
                 "create_chart_section" => AuditLogOperation.CreateChartSection,
                 "create_commit" => AuditLogOperation.CreateCommit,
@@ -3139,6 +3150,7 @@ namespace LangSmith
                 "delete_annotation_queues" => AuditLogOperation.DeleteAnnotationQueues,
                 "delete_api_key" => AuditLogOperation.DeleteApiKey,
                 "delete_bulk_export_destination" => AuditLogOperation.DeleteBulkExportDestination,
+                "delete_channel_subscription" => AuditLogOperation.DeleteChannelSubscription,
                 "delete_chart" => AuditLogOperation.DeleteChart,
                 "delete_chart_section" => AuditLogOperation.DeleteChartSection,
                 "delete_comparative_experiment" => AuditLogOperation.DeleteComparativeExperiment,

@@ -20,6 +20,10 @@ namespace LangSmith
         ///
         /// </summary>
         EvaluatorTypeLLM,
+        /// <summary>
+        ///
+        /// </summary>
+        EvaluatorTypeTrajectory,
     }
 
     /// <summary>
@@ -37,6 +41,7 @@ namespace LangSmith
                 EvaluatorsEvaluatorType.EvaluatorTypeCode => "code",
                 EvaluatorsEvaluatorType.EvaluatorTypeDecisionModel => "decision_model",
                 EvaluatorsEvaluatorType.EvaluatorTypeLLM => "llm",
+                EvaluatorsEvaluatorType.EvaluatorTypeTrajectory => "trajectory",
                 _ => throw new global::System.ArgumentOutOfRangeException(nameof(value), value, null),
             };
         }
@@ -50,6 +55,7 @@ namespace LangSmith
                 "code" => EvaluatorsEvaluatorType.EvaluatorTypeCode,
                 "decision_model" => EvaluatorsEvaluatorType.EvaluatorTypeDecisionModel,
                 "llm" => EvaluatorsEvaluatorType.EvaluatorTypeLLM,
+                "trajectory" => EvaluatorsEvaluatorType.EvaluatorTypeTrajectory,
                 _ => null,
             };
         }

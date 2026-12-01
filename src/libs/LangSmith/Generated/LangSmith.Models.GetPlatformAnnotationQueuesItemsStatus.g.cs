@@ -9,17 +9,25 @@ namespace LangSmith
     public enum GetPlatformAnnotationQueuesItemsStatus
     {
         /// <summary>
-        /// needs_my_review, needs_others_review, or archived
+        /// open, waiting_on_others, needs_my_review, needs_others_review, or archived
         /// </summary>
         Archived,
         /// <summary>
-        /// needs_my_review, needs_others_review, or archived
+        /// open, waiting_on_others, needs_my_review, needs_others_review, or archived
         /// </summary>
         NeedsMyReview,
         /// <summary>
-        /// needs_my_review, needs_others_review, or archived
+        /// open, waiting_on_others, needs_my_review, needs_others_review, or archived
         /// </summary>
         NeedsOthersReview,
+        /// <summary>
+        /// open, waiting_on_others, needs_my_review, needs_others_review, or archived
+        /// </summary>
+        Open,
+        /// <summary>
+        /// open, waiting_on_others, needs_my_review, needs_others_review, or archived
+        /// </summary>
+        WaitingOnOthers,
     }
 
     /// <summary>
@@ -37,6 +45,8 @@ namespace LangSmith
                 GetPlatformAnnotationQueuesItemsStatus.Archived => "archived",
                 GetPlatformAnnotationQueuesItemsStatus.NeedsMyReview => "needs_my_review",
                 GetPlatformAnnotationQueuesItemsStatus.NeedsOthersReview => "needs_others_review",
+                GetPlatformAnnotationQueuesItemsStatus.Open => "open",
+                GetPlatformAnnotationQueuesItemsStatus.WaitingOnOthers => "waiting_on_others",
                 _ => throw new global::System.ArgumentOutOfRangeException(nameof(value), value, null),
             };
         }
@@ -50,6 +60,8 @@ namespace LangSmith
                 "archived" => GetPlatformAnnotationQueuesItemsStatus.Archived,
                 "needs_my_review" => GetPlatformAnnotationQueuesItemsStatus.NeedsMyReview,
                 "needs_others_review" => GetPlatformAnnotationQueuesItemsStatus.NeedsOthersReview,
+                "open" => GetPlatformAnnotationQueuesItemsStatus.Open,
+                "waiting_on_others" => GetPlatformAnnotationQueuesItemsStatus.WaitingOnOthers,
                 _ => null,
             };
         }
