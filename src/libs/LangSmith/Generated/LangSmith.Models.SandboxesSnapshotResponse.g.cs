@@ -89,6 +89,13 @@ namespace LangSmith
         public string? Name { get; set; }
 
         /// <summary>
+        /// NestedVirtualization reports whether sandboxes created from this snapshot ask to run virtual machines of their<br/>
+        /// own when their create request leaves it unset. A snapshot captured from a sandbox takes that sandbox's setting.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("nested_virtualization")]
+        public bool? NestedVirtualization { get; set; }
+
+        /// <summary>
         /// The proxy_config sandboxes created from this snapshot start with when their create request has none, with secret values redacted. Present only on snapshots captured with include "proxy_config" or "all".
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("proxy_config")]
@@ -170,6 +177,10 @@ namespace LangSmith
         /// The mount_config sandboxes created from this snapshot start with when their create request has none, with secret values redacted. Present only on snapshots captured with include "mounts" or "all" from a sandbox that had mounts.
         /// </param>
         /// <param name="name"></param>
+        /// <param name="nestedVirtualization">
+        /// NestedVirtualization reports whether sandboxes created from this snapshot ask to run virtual machines of their<br/>
+        /// own when their create request leaves it unset. A snapshot captured from a sandbox takes that sandbox's setting.
+        /// </param>
         /// <param name="proxyConfig">
         /// The proxy_config sandboxes created from this snapshot start with when their create request has none, with secret values redacted. Present only on snapshots captured with include "proxy_config" or "all".
         /// </param>
@@ -203,6 +214,7 @@ namespace LangSmith
             long? memorySnapshotSizeBytes,
             global::LangSmith.SandboxesSandboxMountConfig? mountConfig,
             string? name,
+            bool? nestedVirtualization,
             global::LangSmith.SandboxesProxyConfig? proxyConfig,
             string? registryId,
             global::LangSmith.SandboxapiRunConfig? runConfig,
@@ -225,6 +237,7 @@ namespace LangSmith
             this.MemorySnapshotSizeBytes = memorySnapshotSizeBytes;
             this.MountConfig = mountConfig;
             this.Name = name;
+            this.NestedVirtualization = nestedVirtualization;
             this.ProxyConfig = proxyConfig;
             this.RegistryId = registryId;
             this.RunConfig = runConfig;

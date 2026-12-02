@@ -69,6 +69,14 @@ namespace LangSmith
         public string? Name { get; set; }
 
         /// <summary>
+        /// NestedVirtualization, when true, lets the sandbox run virtual machines of its own, for example with KVM.<br/>
+        /// It requires an organization with nested virtualization enabled; a create that asks for it without that is<br/>
+        /// rejected. When omitted, the sandbox takes its snapshot's setting, which defaults to false.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("nested_virtualization")]
+        public bool? NestedVirtualization { get; set; }
+
+        /// <summary>
         /// Persistent keeps the sandbox's filesystem across stops (the default, true). Set it to false for a disposable sandbox: its writes are discarded whenever it stops, the next start boots it fresh from its snapshot, and it is never charged for storage. A sandbox that is not persistent cannot preserve memory on stop or have its filesystem captured as a snapshot (exporting a Docker image from it with docker_image still works), and some snapshots captured from other sandboxes cannot start one; such a create is rejected.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("persistent")]
@@ -173,6 +181,11 @@ namespace LangSmith
         /// </param>
         /// <param name="mountConfig"></param>
         /// <param name="name"></param>
+        /// <param name="nestedVirtualization">
+        /// NestedVirtualization, when true, lets the sandbox run virtual machines of its own, for example with KVM.<br/>
+        /// It requires an organization with nested virtualization enabled; a create that asks for it without that is<br/>
+        /// rejected. When omitted, the sandbox takes its snapshot's setting, which defaults to false.
+        /// </param>
         /// <param name="persistent">
         /// Persistent keeps the sandbox's filesystem across stops (the default, true). Set it to false for a disposable sandbox: its writes are discarded whenever it stops, the next start boots it fresh from its snapshot, and it is never charged for storage. A sandbox that is not persistent cannot preserve memory on stop or have its filesystem captured as a snapshot (exporting a Docker image from it with docker_image still works), and some snapshots captured from other sandboxes cannot start one; such a create is rejected.
         /// </param>
@@ -222,6 +235,7 @@ namespace LangSmith
             long? memBytes,
             global::LangSmith.SandboxesSandboxMountConfig? mountConfig,
             string? name,
+            bool? nestedVirtualization,
             bool? persistent,
             bool? preserveMemoryOnStop,
             global::LangSmith.SandboxesProxyConfig? proxyConfig,
@@ -244,6 +258,7 @@ namespace LangSmith
             this.MemBytes = memBytes;
             this.MountConfig = mountConfig;
             this.Name = name;
+            this.NestedVirtualization = nestedVirtualization;
             this.Persistent = persistent;
             this.PreserveMemoryOnStop = preserveMemoryOnStop;
             this.ProxyConfig = proxyConfig;

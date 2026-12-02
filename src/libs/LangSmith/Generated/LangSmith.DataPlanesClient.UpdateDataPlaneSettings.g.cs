@@ -573,16 +573,22 @@ namespace LangSmith
         /// Update specific settings for a data plane owned by the caller's organization.
         /// </summary>
         /// <param name="id"></param>
-        /// <param name="firewall"></param>
-        /// <param name="fleetOidc"></param>
+        /// <param name="firewall">
+        /// Firewall changes the outbound firewall. AWS only; fails when the firewall is disabled. Omitted fields keep their value.
+        /// </param>
+        /// <param name="fleetOidc">
+        /// FleetOIDC changes the Fleet OIDC authentication settings. Not supported for GCP data planes. Omitted fields keep their value.
+        /// </param>
         /// <param name="ingress">
         /// Ingress is supported for AWS and GCP data planes.<br/>
         /// Ingress replaces the current allowed source CIDR list.
         /// </param>
         /// <param name="maintenanceWindow">
-        /// MaintenanceWindow is a weekly UTC window: two hours on AWS and GCP, or four hours on Azure.
+        /// MaintenanceWindow is a weekly UTC window such as sun:02:00-sun:04:00, starting on the hour. It lasts 2 hours on AWS and GCP, or 4 hours on Azure.
         /// </param>
-        /// <param name="ttl"></param>
+        /// <param name="ttl">
+        /// TTL changes blob retention. Not supported for GCP data planes. Omitted fields keep their value.
+        /// </param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::System.InvalidOperationException"></exception>

@@ -4,7 +4,7 @@
 namespace LangSmith
 {
     /// <summary>
-    ///
+    /// TenantMappings maps tenant claim values to workspace UUIDs. At most 500 mappings.
     /// </summary>
     public sealed partial class DataPlanesDataPlaneFleetOIDCSettingsTenantMappings
     {

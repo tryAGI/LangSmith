@@ -22,19 +22,19 @@ namespace LangSmith
         public string? AzureEntraTenantId { get; set; }
 
         /// <summary>
-        ///
+        /// BYOIAM reports customer-managed IAM on AWS and Azure data planes.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("byoiam")]
         public global::LangSmith.DataPlanesDataPlaneBYOIAMSettings? Byoiam { get; set; }
 
         /// <summary>
-        ///
+        /// BYOVPC is the existing customer VPC that the data plane uses.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("byovpc")]
         public global::LangSmith.DataPlanesDataPlaneBYOVPCSettings? Byovpc { get; set; }
 
         /// <summary>
-        ///
+        /// Cloud is the cloud provider of the data plane: AWS, AZURE or GCP.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("cloud")]
         [global::System.Text.Json.Serialization.JsonConverter(typeof(global::LangSmith.JsonConverters.DataPlanesDataPlaneCloudJsonConverter))]
@@ -47,7 +47,7 @@ namespace LangSmith
         public string? GcpProjectId { get; set; }
 
         /// <summary>
-        ///
+        /// IsEKSAPIPrivateLinkDisabled is true when the EKS API is public, limited to LangSmith control-plane egress IPs, instead of PrivateLink.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("is_eks_api_privatelink_disabled")]
         public bool? IsEksApiPrivatelinkDisabled { get; set; }
@@ -60,7 +60,7 @@ namespace LangSmith
         public bool? IsGcpByoiamEnabled { get; set; }
 
         /// <summary>
-        ///
+        /// IsPublicLoadBalancer is true when the data plane load balancer is internet-facing.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("is_public_load_balancer")]
         public bool? IsPublicLoadBalancer { get; set; }
@@ -86,13 +86,13 @@ namespace LangSmith
         public string? ProvisionerServiceAccount { get; set; }
 
         /// <summary>
-        ///
+        /// ResourceGroupID is /subscriptions/&lt;subscription ID&gt;/resourceGroups/&lt;name&gt;, the group of the data plane.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("resource_group_id")]
         public string? ResourceGroupId { get; set; }
 
         /// <summary>
-        ///
+        /// RoleARN is the customer IAM role that LangSmith assumes to manage the data plane.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("role_arn")]
         public string? RoleArn { get; set; }
@@ -128,18 +128,28 @@ namespace LangSmith
         /// <param name="azureEntraTenantId">
         /// EntraTenantID is the Microsoft Entra tenant of the resource group.
         /// </param>
-        /// <param name="byoiam"></param>
-        /// <param name="byovpc"></param>
-        /// <param name="cloud"></param>
+        /// <param name="byoiam">
+        /// BYOIAM reports customer-managed IAM on AWS and Azure data planes.
+        /// </param>
+        /// <param name="byovpc">
+        /// BYOVPC is the existing customer VPC that the data plane uses.
+        /// </param>
+        /// <param name="cloud">
+        /// Cloud is the cloud provider of the data plane: AWS, AZURE or GCP.
+        /// </param>
         /// <param name="gcpProjectId">
         /// ProjectID is the customer project that hosts the data plane.
         /// </param>
-        /// <param name="isEksApiPrivatelinkDisabled"></param>
+        /// <param name="isEksApiPrivatelinkDisabled">
+        /// IsEKSAPIPrivateLinkDisabled is true when the EKS API is public, limited to LangSmith control-plane egress IPs, instead of PrivateLink.
+        /// </param>
         /// <param name="isGcpByoiamEnabled">
         /// IsGCPBYOIAMEnabled is true when the customer created the data plane<br/>
         /// service accounts. It has its own name because AWS has the byoiam object.
         /// </param>
-        /// <param name="isPublicLoadBalancer"></param>
+        /// <param name="isPublicLoadBalancer">
+        /// IsPublicLoadBalancer is true when the data plane load balancer is internet-facing.
+        /// </param>
         /// <param name="isSandboxesEnabled">
         /// IsSandboxesEnabled is whether sandboxes are turned on.
         /// </param>
@@ -150,8 +160,12 @@ namespace LangSmith
         /// ProvisionerServiceAccount is the customer service account that the<br/>
         /// control plane impersonates.
         /// </param>
-        /// <param name="resourceGroupId"></param>
-        /// <param name="roleArn"></param>
+        /// <param name="resourceGroupId">
+        /// ResourceGroupID is /subscriptions/&lt;subscription ID&gt;/resourceGroups/&lt;name&gt;, the group of the data plane.
+        /// </param>
+        /// <param name="roleArn">
+        /// RoleARN is the customer IAM role that LangSmith assumes to manage the data plane.
+        /// </param>
         /// <param name="traceStorage">
         /// TraceStorage is the run and trace store. It is SMITHDB when SmithDB is<br/>
         /// enabled and serves queries, and CLICKHOUSE otherwise, including for data<br/>

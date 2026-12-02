@@ -54,6 +54,12 @@ namespace LangSmith
         public required global::System.DateTime EndTime { get; set; }
 
         /// <summary>
+        /// Default Value: 1
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("limit")]
+        public int? Limit { get; set; }
+
+        /// <summary>
         /// Additional properties that are not explicitly defined in the schema
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -69,6 +75,9 @@ namespace LangSmith
         /// <param name="traceFilter"></param>
         /// <param name="treeFilter"></param>
         /// <param name="threadFilter"></param>
+        /// <param name="limit">
+        /// Default Value: 1
+        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
@@ -79,7 +88,8 @@ namespace LangSmith
             string? filter,
             string? traceFilter,
             string? treeFilter,
-            string? threadFilter)
+            string? threadFilter,
+            int? limit)
         {
             this.ProjectId = projectId;
             this.Filter = filter;
@@ -88,6 +98,7 @@ namespace LangSmith
             this.ThreadFilter = threadFilter;
             this.StartTime = startTime;
             this.EndTime = endTime;
+            this.Limit = limit;
         }
 
         /// <summary>

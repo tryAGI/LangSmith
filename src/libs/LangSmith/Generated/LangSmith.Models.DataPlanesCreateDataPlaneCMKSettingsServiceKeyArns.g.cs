@@ -4,7 +4,7 @@
 namespace LangSmith
 {
     /// <summary>
-    /// KMS key ARNs keyed by service: s3, ebs, eks, rds, or elasticache. Each overrides key_arn for its service. Without key_arn, services not listed keep AWS-managed encryption.
+    /// KMS key ARNs keyed by service: s3, ebs, eks, rds, elasticache, or secretsmanager. Each overrides key_arn for its service. Without key_arn, services not listed keep AWS-managed encryption.
     /// </summary>
     public sealed partial class DataPlanesCreateDataPlaneCMKSettingsServiceKeyArns
     {
