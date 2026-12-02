@@ -4,7 +4,7 @@
 namespace LangSmith
 {
     /// <summary>
-    ///
+    /// AllowedCidrs replaces the map of IPv4 CIDRs that workloads may reach to their allowed TCP ports: up to 500 CIDRs, each with 1 to 20 unique ports. Keeps its value when omitted.
     /// </summary>
     public sealed partial class DataPlanesUpdateDataPlaneFirewallSettingsAllowedCidrs
     {

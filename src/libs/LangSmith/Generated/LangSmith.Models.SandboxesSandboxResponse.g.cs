@@ -87,6 +87,13 @@ namespace LangSmith
         public string? Name { get; set; }
 
         /// <summary>
+        /// NestedVirtualization reports whether the sandbox asked to run virtual machines of its own. It takes effect only<br/>
+        /// while its organization has nested virtualization enabled, from the sandbox's next start.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("nested_virtualization")]
+        public bool? NestedVirtualization { get; set; }
+
+        /// <summary>
         /// Persistent reports whether the sandbox keeps its filesystem across stops. When false, its writes are discarded whenever it stops and it is not charged for storage.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("persistent")]
@@ -188,6 +195,10 @@ namespace LangSmith
         /// <param name="memBytes"></param>
         /// <param name="mountConfig"></param>
         /// <param name="name"></param>
+        /// <param name="nestedVirtualization">
+        /// NestedVirtualization reports whether the sandbox asked to run virtual machines of its own. It takes effect only<br/>
+        /// while its organization has nested virtualization enabled, from the sandbox's next start.
+        /// </param>
         /// <param name="persistent">
         /// Persistent reports whether the sandbox keeps its filesystem across stops. When false, its writes are discarded whenever it stops and it is not charged for storage.
         /// </param>
@@ -224,6 +235,7 @@ namespace LangSmith
             long? memBytes,
             global::LangSmith.SandboxesSandboxMountConfig? mountConfig,
             string? name,
+            bool? nestedVirtualization,
             bool? persistent,
             bool? preserveMemoryOnStop,
             global::LangSmith.SandboxesProxyConfig? proxyConfig,
@@ -251,6 +263,7 @@ namespace LangSmith
             this.MemBytes = memBytes;
             this.MountConfig = mountConfig;
             this.Name = name;
+            this.NestedVirtualization = nestedVirtualization;
             this.Persistent = persistent;
             this.PreserveMemoryOnStop = preserveMemoryOnStop;
             this.ProxyConfig = proxyConfig;

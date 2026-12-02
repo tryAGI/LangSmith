@@ -609,6 +609,10 @@ namespace LangSmith
         /// Labels seed the snapshot's labels, overriding any label of the same key derived from the Docker image.
         /// </param>
         /// <param name="name"></param>
+        /// <param name="nestedVirtualization">
+        /// NestedVirtualization, when true, makes sandboxes created from this snapshot ask to run virtual machines of their<br/>
+        /// own, unless their create request says otherwise. Default false.
+        /// </param>
         /// <param name="registryId"></param>
         /// <param name="runConfig">
         /// RunConfig overrides the runtime configuration taken from the Docker image.<br/>
@@ -628,6 +632,7 @@ namespace LangSmith
             string name,
             string? description = default,
             global::System.Collections.Generic.Dictionary<string, string>? labels = default,
+            bool? nestedVirtualization = default,
             string? registryId = default,
             global::LangSmith.SandboxapiRunConfig? runConfig = default,
             string? tag = default,
@@ -641,6 +646,7 @@ namespace LangSmith
                 FsCapacityBytes = fsCapacityBytes,
                 Labels = labels,
                 Name = name,
+                NestedVirtualization = nestedVirtualization,
                 RegistryId = registryId,
                 RunConfig = runConfig,
                 Tag = tag,

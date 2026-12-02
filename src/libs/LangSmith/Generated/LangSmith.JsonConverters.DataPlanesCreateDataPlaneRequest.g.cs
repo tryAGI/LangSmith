@@ -23,13 +23,6 @@ namespace LangSmith.JsonConverters
                 foreach (var __jsonProp in __jsonDocument.RootElement.EnumerateObject())
                 {
                     __jsonProps.Add(__jsonProp.Name);
-                    if (__jsonProp.Value.ValueKind == global::System.Text.Json.JsonValueKind.Object)
-                    {
-                        foreach (var __nestedJsonProp in __jsonProp.Value.EnumerateObject())
-                        {
-                            __jsonProps.Add(__jsonProp.Name + "." + __nestedJsonProp.Name);
-                        }
-                    }
 
                 }
             }
@@ -37,13 +30,7 @@ namespace LangSmith.JsonConverters
             var __score0 = 0;
             if (__jsonProps.Contains("additional_tags")) __score0++;
             if (__jsonProps.Contains("byoiam")) __score0++;
-            if (__jsonProps.Contains("byoiam.is_enabled")) __score0++;
-            if (__jsonProps.Contains("byoiam.resource_names")) __score0++;
             if (__jsonProps.Contains("byovpc")) __score0++;
-            if (__jsonProps.Contains("byovpc.private_app_subnet_ids")) __score0++;
-            if (__jsonProps.Contains("byovpc.private_db_subnet_ids")) __score0++;
-            if (__jsonProps.Contains("byovpc.public_subnet_ids")) __score0++;
-            if (__jsonProps.Contains("byovpc.vpc_id")) __score0++;
             if (__jsonProps.Contains("customer_managed_keys")) __score0++;
             if (__jsonProps.Contains("eks_api_privatelink_disabled")) __score0++;
             if (__jsonProps.Contains("ingress")) __score0++;

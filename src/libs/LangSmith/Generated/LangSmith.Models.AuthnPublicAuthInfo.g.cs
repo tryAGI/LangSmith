@@ -9,6 +9,18 @@ namespace LangSmith
     public sealed partial class AuthnPublicAuthInfo
     {
         /// <summary>
+        /// LangSmithChatBYOKAllowed is omitted outside monthly SaaS Chat billing.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("langsmith_chat_byok_allowed")]
+        public bool? LangsmithChatByokAllowed { get; set; }
+
+        /// <summary>
+        /// LangSmithChatHostedAllowed is omitted outside monthly SaaS Chat billing.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("langsmith_chat_hosted_allowed")]
+        public bool? LangsmithChatHostedAllowed { get; set; }
+
+        /// <summary>
         ///
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("ls_user_id")]
@@ -47,6 +59,12 @@ namespace LangSmith
         /// <summary>
         /// Initializes a new instance of the <see cref="AuthnPublicAuthInfo" /> class.
         /// </summary>
+        /// <param name="langsmithChatByokAllowed">
+        /// LangSmithChatBYOKAllowed is omitted outside monthly SaaS Chat billing.
+        /// </param>
+        /// <param name="langsmithChatHostedAllowed">
+        /// LangSmithChatHostedAllowed is omitted outside monthly SaaS Chat billing.
+        /// </param>
         /// <param name="lsUserId"></param>
         /// <param name="organizationId"></param>
         /// <param name="tenantId"></param>
@@ -56,12 +74,16 @@ namespace LangSmith
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public AuthnPublicAuthInfo(
+            bool? langsmithChatByokAllowed,
+            bool? langsmithChatHostedAllowed,
             string? lsUserId,
             string? organizationId,
             string? tenantId,
             string? userEmail,
             string? userId)
         {
+            this.LangsmithChatByokAllowed = langsmithChatByokAllowed;
+            this.LangsmithChatHostedAllowed = langsmithChatHostedAllowed;
             this.LsUserId = lsUserId;
             this.OrganizationId = organizationId;
             this.TenantId = tenantId;

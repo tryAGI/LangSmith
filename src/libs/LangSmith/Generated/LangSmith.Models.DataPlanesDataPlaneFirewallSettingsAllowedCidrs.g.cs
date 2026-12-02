@@ -4,7 +4,7 @@
 namespace LangSmith
 {
     /// <summary>
-    ///
+    /// AllowedCidrs maps each IPv4 CIDR that workloads may reach to the TCP ports allowed on it.
     /// </summary>
     public sealed partial class DataPlanesDataPlaneFirewallSettingsAllowedCidrs
     {

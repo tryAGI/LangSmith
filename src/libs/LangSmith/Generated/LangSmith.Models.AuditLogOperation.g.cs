@@ -443,6 +443,10 @@ namespace LangSmith
         /// <summary>
         ///
         /// </summary>
+        CreateResourceGrant,
+        /// <summary>
+        ///
+        /// </summary>
         CreateRole,
         /// <summary>
         ///
@@ -868,6 +872,10 @@ namespace LangSmith
         ///
         /// </summary>
         DeleteRedactionRule,
+        /// <summary>
+        ///
+        /// </summary>
+        DeleteResourceGrant,
         /// <summary>
         ///
         /// </summary>
@@ -2203,6 +2211,10 @@ namespace LangSmith
         /// <summary>
         ///
         /// </summary>
+        UpdateResourceGrant,
+        /// <summary>
+        ///
+        /// </summary>
         UpdateRole,
         /// <summary>
         ///
@@ -2498,6 +2510,7 @@ namespace LangSmith
                 AuditLogOperation.CreatePromptWebhook => "create_prompt_webhook",
                 AuditLogOperation.CreateProvisionedSaasOrg => "create_provisioned_saas_org",
                 AuditLogOperation.CreateRedactionRule => "create_redaction_rule",
+                AuditLogOperation.CreateResourceGrant => "create_resource_grant",
                 AuditLogOperation.CreateRole => "create_role",
                 AuditLogOperation.CreateSandboxClaim => "create_sandbox_claim",
                 AuditLogOperation.CreateSandboxFunction => "create_sandbox_function",
@@ -2605,6 +2618,7 @@ namespace LangSmith
                 AuditLogOperation.DeletePromptCanvasQuickAction => "delete_prompt_canvas_quick_action",
                 AuditLogOperation.DeletePromptWebhook => "delete_prompt_webhook",
                 AuditLogOperation.DeleteRedactionRule => "delete_redaction_rule",
+                AuditLogOperation.DeleteResourceGrant => "delete_resource_grant",
                 AuditLogOperation.DeleteRole => "delete_role",
                 AuditLogOperation.DeleteRuns => "delete_runs",
                 AuditLogOperation.DeleteSandboxClaim => "delete_sandbox_claim",
@@ -2938,6 +2952,7 @@ namespace LangSmith
                 AuditLogOperation.UpdatePromptWebhook => "update_prompt_webhook",
                 AuditLogOperation.UpdateProvisionedSaasOrg => "update_provisioned_saas_org",
                 AuditLogOperation.UpdateRedactionRule => "update_redaction_rule",
+                AuditLogOperation.UpdateResourceGrant => "update_resource_grant",
                 AuditLogOperation.UpdateRole => "update_role",
                 AuditLogOperation.UpdateSandboxClaim => "update_sandbox_claim",
                 AuditLogOperation.UpdateSandboxClusterVolumeUuid => "update_sandbox_cluster_volume_uuid",
@@ -3100,6 +3115,7 @@ namespace LangSmith
                 "create_prompt_webhook" => AuditLogOperation.CreatePromptWebhook,
                 "create_provisioned_saas_org" => AuditLogOperation.CreateProvisionedSaasOrg,
                 "create_redaction_rule" => AuditLogOperation.CreateRedactionRule,
+                "create_resource_grant" => AuditLogOperation.CreateResourceGrant,
                 "create_role" => AuditLogOperation.CreateRole,
                 "create_sandbox_claim" => AuditLogOperation.CreateSandboxClaim,
                 "create_sandbox_function" => AuditLogOperation.CreateSandboxFunction,
@@ -3207,6 +3223,7 @@ namespace LangSmith
                 "delete_prompt_canvas_quick_action" => AuditLogOperation.DeletePromptCanvasQuickAction,
                 "delete_prompt_webhook" => AuditLogOperation.DeletePromptWebhook,
                 "delete_redaction_rule" => AuditLogOperation.DeleteRedactionRule,
+                "delete_resource_grant" => AuditLogOperation.DeleteResourceGrant,
                 "delete_role" => AuditLogOperation.DeleteRole,
                 "delete_runs" => AuditLogOperation.DeleteRuns,
                 "delete_sandbox_claim" => AuditLogOperation.DeleteSandboxClaim,
@@ -3540,6 +3557,7 @@ namespace LangSmith
                 "update_prompt_webhook" => AuditLogOperation.UpdatePromptWebhook,
                 "update_provisioned_saas_org" => AuditLogOperation.UpdateProvisionedSaasOrg,
                 "update_redaction_rule" => AuditLogOperation.UpdateRedactionRule,
+                "update_resource_grant" => AuditLogOperation.UpdateResourceGrant,
                 "update_role" => AuditLogOperation.UpdateRole,
                 "update_sandbox_claim" => AuditLogOperation.UpdateSandboxClaim,
                 "update_sandbox_cluster_volume_uuid" => AuditLogOperation.UpdateSandboxClusterVolumeUuid,

@@ -9,21 +9,21 @@ namespace LangSmith
     public sealed partial class DataPlanesDataPlaneTTLSettings
     {
         /// <summary>
-        ///
+        /// Enabled is whether blob retention applies.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("enabled")]
         [global::System.Text.Json.Serialization.JsonRequired]
         public required bool Enabled { get; set; }
 
         /// <summary>
-        ///
+        /// LongDays is the long blob retention period in days.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("long_days")]
         [global::System.Text.Json.Serialization.JsonRequired]
         public required int LongDays { get; set; }
 
         /// <summary>
-        ///
+        /// ShortDays is the short blob retention period in days.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("short_days")]
         [global::System.Text.Json.Serialization.JsonRequired]
@@ -38,9 +38,15 @@ namespace LangSmith
         /// <summary>
         /// Initializes a new instance of the <see cref="DataPlanesDataPlaneTTLSettings" /> class.
         /// </summary>
-        /// <param name="enabled"></param>
-        /// <param name="longDays"></param>
-        /// <param name="shortDays"></param>
+        /// <param name="enabled">
+        /// Enabled is whether blob retention applies.
+        /// </param>
+        /// <param name="longDays">
+        /// LongDays is the long blob retention period in days.
+        /// </param>
+        /// <param name="shortDays">
+        /// ShortDays is the short blob retention period in days.
+        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif

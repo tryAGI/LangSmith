@@ -517,6 +517,12 @@ namespace LangSmith
         public bool? SandboxEnabled { get; set; }
 
         /// <summary>
+        /// SandboxNestedVirtualization lets this org's sandboxes use nested virtualization when the deployment mode is conditional.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("sandbox_nested_virtualization")]
+        public bool? SandboxNestedVirtualization { get; set; }
+
+        /// <summary>
         /// SandboxRestrictedEgress forces sandboxes onto the curated restricted-egress<br/>
         /// allowlist, regardless of access control supplied by the caller.
         /// </summary>
@@ -848,6 +854,9 @@ namespace LangSmith
         /// <param name="sandboxEnabled">
         /// SandboxEnabled indicates whether this org can use sandboxes.
         /// </param>
+        /// <param name="sandboxNestedVirtualization">
+        /// SandboxNestedVirtualization lets this org's sandboxes use nested virtualization when the deployment mode is conditional.
+        /// </param>
         /// <param name="sandboxRestrictedEgress">
         /// SandboxRestrictedEgress forces sandboxes onto the curated restricted-egress<br/>
         /// allowlist, regardless of access control supplied by the caller.
@@ -955,6 +964,7 @@ namespace LangSmith
             bool? promptOptimizationJobsEnabled,
             global::System.Collections.Generic.Dictionary<string, global::LangSmith.AuthnSandboxCreateRateLimit>? sandboxCreateRateLimits,
             bool? sandboxEnabled,
+            bool? sandboxNestedVirtualization,
             bool? sandboxRestrictedEgress,
             bool? showPlaygroundPromptCanvas,
             bool? showUpdatedResourceTags,
@@ -1041,6 +1051,7 @@ namespace LangSmith
             this.PromptOptimizationJobsEnabled = promptOptimizationJobsEnabled;
             this.SandboxCreateRateLimits = sandboxCreateRateLimits;
             this.SandboxEnabled = sandboxEnabled;
+            this.SandboxNestedVirtualization = sandboxNestedVirtualization;
             this.SandboxRestrictedEgress = sandboxRestrictedEgress;
             this.ShowPlaygroundPromptCanvas = showPlaygroundPromptCanvas;
             this.ShowUpdatedResourceTags = showUpdatedResourceTags;

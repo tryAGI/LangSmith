@@ -42,6 +42,13 @@ namespace LangSmith
         public required string Name { get; set; }
 
         /// <summary>
+        /// NestedVirtualization, when true, makes sandboxes created from this snapshot ask to run virtual machines of their<br/>
+        /// own, unless their create request says otherwise. Default false.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("nested_virtualization")]
+        public bool? NestedVirtualization { get; set; }
+
+        /// <summary>
         ///
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("registry_id")]
@@ -80,6 +87,10 @@ namespace LangSmith
         /// <param name="labels">
         /// Labels seed the snapshot's labels, overriding any label of the same key derived from the Docker image.
         /// </param>
+        /// <param name="nestedVirtualization">
+        /// NestedVirtualization, when true, makes sandboxes created from this snapshot ask to run virtual machines of their<br/>
+        /// own, unless their create request says otherwise. Default false.
+        /// </param>
         /// <param name="registryId"></param>
         /// <param name="runConfig">
         /// RunConfig overrides the runtime configuration taken from the Docker image.<br/>
@@ -99,6 +110,7 @@ namespace LangSmith
             string name,
             string? description,
             global::System.Collections.Generic.Dictionary<string, string>? labels,
+            bool? nestedVirtualization,
             string? registryId,
             global::LangSmith.SandboxapiRunConfig? runConfig,
             string? tag)
@@ -108,6 +120,7 @@ namespace LangSmith
             this.FsCapacityBytes = fsCapacityBytes;
             this.Labels = labels;
             this.Name = name ?? throw new global::System.ArgumentNullException(nameof(name));
+            this.NestedVirtualization = nestedVirtualization;
             this.RegistryId = registryId;
             this.RunConfig = runConfig;
             this.Tag = tag;

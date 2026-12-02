@@ -166,6 +166,12 @@ namespace LangSmith
         public bool? SandboxRestrictedEgress { get; set; }
 
         /// <summary>
+        /// Default Value: false
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("sandbox_nested_virtualization")]
+        public bool? SandboxNestedVirtualization { get; set; }
+
+        /// <summary>
         /// Default Value: 10
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("max_sandboxes")]
@@ -613,6 +619,9 @@ namespace LangSmith
         /// <param name="sandboxRestrictedEgress">
         /// Default Value: false
         /// </param>
+        /// <param name="sandboxNestedVirtualization">
+        /// Default Value: false
+        /// </param>
         /// <param name="maxSandboxes">
         /// Default Value: 10
         /// </param>
@@ -824,6 +833,7 @@ namespace LangSmith
             bool? privateNetworkConnectionsEnabled,
             bool? sandboxEnabled,
             bool? sandboxRestrictedEgress,
+            bool? sandboxNestedVirtualization,
             int? maxSandboxes,
             string? maxSandboxCpu,
             string? maxSandboxMemory,
@@ -913,6 +923,7 @@ namespace LangSmith
             this.PrivateNetworkConnectionsEnabled = privateNetworkConnectionsEnabled;
             this.SandboxEnabled = sandboxEnabled;
             this.SandboxRestrictedEgress = sandboxRestrictedEgress;
+            this.SandboxNestedVirtualization = sandboxNestedVirtualization;
             this.MaxSandboxes = maxSandboxes;
             this.MaxSandboxCpu = maxSandboxCpu;
             this.MaxSandboxMemory = maxSandboxMemory;
