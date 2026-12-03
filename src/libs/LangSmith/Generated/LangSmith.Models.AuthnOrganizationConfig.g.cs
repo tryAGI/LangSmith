@@ -323,6 +323,14 @@ namespace LangSmith
         public bool? LangsmithAlertsPocEnabled { get; set; }
 
         /// <summary>
+        /// LangSmithChatCustomerMonthlyLSUMax is the customer-managed Chat limit beyond the<br/>
+        /// included allowance, in whole LSUs. Zero permits included usage only; nil<br/>
+        /// leaves the customer limit unset.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("langsmith_chat_customer_monthly_lsu_max")]
+        public int? LangsmithChatCustomerMonthlyLsuMax { get; set; }
+
+        /// <summary>
         /// LangSmithDeploymentDistributedRuntimeEnabled indicates whether distributed runtime is enabled for the organization.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("langsmith_deployment_distributed_runtime_enabled")]
@@ -751,6 +759,11 @@ namespace LangSmith
         /// <param name="langsmithAlertsPocEnabled">
         /// LangsmithAlertsPocEnabled indicates whether to enable the legacy alerts POC for this org.
         /// </param>
+        /// <param name="langsmithChatCustomerMonthlyLsuMax">
+        /// LangSmithChatCustomerMonthlyLSUMax is the customer-managed Chat limit beyond the<br/>
+        /// included allowance, in whole LSUs. Zero permits included usage only; nil<br/>
+        /// leaves the customer limit unset.
+        /// </param>
         /// <param name="langsmithDeploymentDistributedRuntimeEnabled">
         /// LangSmithDeploymentDistributedRuntimeEnabled indicates whether distributed runtime is enabled for the organization.
         /// </param>
@@ -935,6 +948,7 @@ namespace LangSmith
             bool? langgraphEnterpriseEnabled,
             bool? langgraphRemoteReconcilerEnabled,
             bool? langsmithAlertsPocEnabled,
+            int? langsmithChatCustomerMonthlyLsuMax,
             bool? langsmithDeploymentDistributedRuntimeEnabled,
             bool? langsmithDeploymentDrEnabledDev,
             bool? lgpTemplatesEnabled,
@@ -1022,6 +1036,7 @@ namespace LangSmith
             this.LanggraphEnterpriseEnabled = langgraphEnterpriseEnabled;
             this.LanggraphRemoteReconcilerEnabled = langgraphRemoteReconcilerEnabled;
             this.LangsmithAlertsPocEnabled = langsmithAlertsPocEnabled;
+            this.LangsmithChatCustomerMonthlyLsuMax = langsmithChatCustomerMonthlyLsuMax;
             this.LangsmithDeploymentDistributedRuntimeEnabled = langsmithDeploymentDistributedRuntimeEnabled;
             this.LangsmithDeploymentDrEnabledDev = langsmithDeploymentDrEnabledDev;
             this.LgpTemplatesEnabled = lgpTemplatesEnabled;

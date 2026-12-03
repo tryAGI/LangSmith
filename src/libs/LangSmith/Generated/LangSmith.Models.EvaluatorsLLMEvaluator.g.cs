@@ -39,6 +39,12 @@ namespace LangSmith
         public int? NumFewShotExamples { get; set; }
 
         /// <summary>
+        /// Model Configuration ID
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("playground_settings_id")]
+        public string? PlaygroundSettingsId { get; set; }
+
+        /// <summary>
         ///
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("prompt_id")]
@@ -77,6 +83,9 @@ namespace LangSmith
         /// <param name="correctionsDatasetId"></param>
         /// <param name="evaluatorId"></param>
         /// <param name="numFewShotExamples"></param>
+        /// <param name="playgroundSettingsId">
+        /// Model Configuration ID
+        /// </param>
         /// <param name="promptId"></param>
         /// <param name="promptRepoHandle"></param>
         /// <param name="useCorrectionsDataset">
@@ -95,6 +104,7 @@ namespace LangSmith
             string? correctionsDatasetId,
             string? evaluatorId,
             int? numFewShotExamples,
+            string? playgroundSettingsId,
             string? promptId,
             string? promptRepoHandle,
             bool? useCorrectionsDataset,
@@ -105,6 +115,7 @@ namespace LangSmith
             this.CorrectionsDatasetId = correctionsDatasetId;
             this.EvaluatorId = evaluatorId;
             this.NumFewShotExamples = numFewShotExamples;
+            this.PlaygroundSettingsId = playgroundSettingsId;
             this.PromptId = promptId;
             this.PromptRepoHandle = promptRepoHandle;
             this.UseCorrectionsDataset = useCorrectionsDataset;
