@@ -55,7 +55,7 @@ namespace LangSmith
 
         /// <summary>
         /// Clear a final answer on a completed annotation queue item<br/>
-        /// Remove the final for one rubric key. The key's answer goes back to the reviewers' majority, or null when they disagreed. Clearing a key that has no final succeeds.
+        /// Remove the final for one rubric key. The key's answer goes back to the reviewers' majority, or null when they disagreed. Clearing a key that has no final succeeds. Also deletes the item's {key}.final feedback.
         /// </summary>
         /// <param name="queueId"></param>
         /// <param name="itemId"></param>
@@ -80,7 +80,7 @@ namespace LangSmith
         }
         /// <summary>
         /// Clear a final answer on a completed annotation queue item<br/>
-        /// Remove the final for one rubric key. The key's answer goes back to the reviewers' majority, or null when they disagreed. Clearing a key that has no final succeeds.
+        /// Remove the final for one rubric key. The key's answer goes back to the reviewers' majority, or null when they disagreed. Clearing a key that has no final succeeds. Also deletes the item's {key}.final feedback.
         /// </summary>
         /// <param name="queueId"></param>
         /// <param name="itemId"></param>

@@ -51,6 +51,12 @@ namespace LangSmith
         public global::System.Collections.Generic.IList<string>? ResourceIds { get; set; }
 
         /// <summary>
+        /// Workspaces the organization had when its deletion was requested.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("workspace_ids")]
+        public global::System.Collections.Generic.IList<string>? WorkspaceIds { get; set; }
+
+        /// <summary>
         /// LangSmith user ID of the member the resource belonged to, set when that is not the actor.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("resource_owner_ls_user_id")]
@@ -61,6 +67,12 @@ namespace LangSmith
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("delegated_from_sandbox_id")]
         public string? DelegatedFromSandboxId { get; set; }
+
+        /// <summary>
+        /// Function whose access-delegation grant the call was made under, set when the delegating sandbox was one of its instances.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("delegated_from_function_id")]
+        public string? DelegatedFromFunctionId { get; set; }
 
         /// <summary>
         /// Time the server took to handle the request, in milliseconds.
@@ -150,11 +162,17 @@ namespace LangSmith
         /// <param name="xForwardedFor"></param>
         /// <param name="responseStatusCode"></param>
         /// <param name="resourceIds"></param>
+        /// <param name="workspaceIds">
+        /// Workspaces the organization had when its deletion was requested.
+        /// </param>
         /// <param name="resourceOwnerLsUserId">
         /// LangSmith user ID of the member the resource belonged to, set when that is not the actor.
         /// </param>
         /// <param name="delegatedFromSandboxId">
         /// Sandbox that made the call under an access-delegation grant, set when the actor fields name its delegator rather than a user acting directly.
+        /// </param>
+        /// <param name="delegatedFromFunctionId">
+        /// Function whose access-delegation grant the call was made under, set when the delegating sandbox was one of its instances.
         /// </param>
         /// <param name="durationMilliseconds">
         /// Time the server took to handle the request, in milliseconds.
@@ -203,8 +221,10 @@ namespace LangSmith
             string? xForwardedFor,
             int? responseStatusCode,
             global::System.Collections.Generic.IList<string>? resourceIds,
+            global::System.Collections.Generic.IList<string>? workspaceIds,
             string? resourceOwnerLsUserId,
             string? delegatedFromSandboxId,
+            string? delegatedFromFunctionId,
             int? durationMilliseconds,
             string? userAgent,
             string? toolName,
@@ -225,8 +245,10 @@ namespace LangSmith
             this.XForwardedFor = xForwardedFor;
             this.ResponseStatusCode = responseStatusCode;
             this.ResourceIds = resourceIds;
+            this.WorkspaceIds = workspaceIds;
             this.ResourceOwnerLsUserId = resourceOwnerLsUserId;
             this.DelegatedFromSandboxId = delegatedFromSandboxId;
+            this.DelegatedFromFunctionId = delegatedFromFunctionId;
             this.DurationMilliseconds = durationMilliseconds;
             this.UserAgent = userAgent;
             this.ToolName = toolName;

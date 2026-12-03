@@ -34,6 +34,12 @@ namespace LangSmith
         public double? EngineLcuSpendLimitMonthly { get; set; }
 
         /// <summary>
+        ///
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("langsmith_chat_customer_monthly_lsu_max")]
+        public int? LangsmithChatCustomerMonthlyLsuMax { get; set; }
+
+        /// <summary>
         /// Default Value: 5
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("max_identities")]
@@ -569,6 +575,7 @@ namespace LangSmith
         /// <param name="planTier"></param>
         /// <param name="engineDefaultEnabled"></param>
         /// <param name="engineLcuSpendLimitMonthly"></param>
+        /// <param name="langsmithChatCustomerMonthlyLsuMax"></param>
         /// <param name="maxIdentities">
         /// Default Value: 5
         /// </param>
@@ -811,6 +818,7 @@ namespace LangSmith
             string? planTier,
             bool? engineDefaultEnabled,
             double? engineLcuSpendLimitMonthly,
+            int? langsmithChatCustomerMonthlyLsuMax,
             int? maxIdentities,
             int? maxWorkspaces,
             int? codeEvaluatorExecutionBatchSize,
@@ -901,6 +909,7 @@ namespace LangSmith
             this.PlanTier = planTier;
             this.EngineDefaultEnabled = engineDefaultEnabled;
             this.EngineLcuSpendLimitMonthly = engineLcuSpendLimitMonthly;
+            this.LangsmithChatCustomerMonthlyLsuMax = langsmithChatCustomerMonthlyLsuMax;
             this.MaxIdentities = maxIdentities;
             this.MaxWorkspaces = maxWorkspaces;
             this.CodeEvaluatorExecutionBatchSize = codeEvaluatorExecutionBatchSize;
