@@ -123,6 +123,10 @@ namespace LangSmith
         /// <summary>
         ///
         /// </summary>
+        ConfirmOauthConnection,
+        /// <summary>
+        ///
+        /// </summary>
         ConfirmPaymentCheckoutSession,
         /// <summary>
         ///
@@ -1939,6 +1943,10 @@ namespace LangSmith
         /// <summary>
         ///
         /// </summary>
+        UpdateAgentAuthSettings,
+        /// <summary>
+        ///
+        /// </summary>
         UpdateAgentPolicy,
         /// <summary>
         ///
@@ -2430,6 +2438,7 @@ namespace LangSmith
                 AuditLogOperation.CloneChartSection => "clone_chart_section",
                 AuditLogOperation.CloneDataset => "clone_dataset",
                 AuditLogOperation.CloneSandboxVolume => "clone_sandbox_volume",
+                AuditLogOperation.ConfirmOauthConnection => "confirm_oauth_connection",
                 AuditLogOperation.ConfirmPaymentCheckoutSession => "confirm_payment_checkout_session",
                 AuditLogOperation.ConfirmSsoUserEmail => "confirm_sso_user_email",
                 AuditLogOperation.ConnectGatewayVendorAdminKey => "connect_gateway_vendor_admin_key",
@@ -2884,6 +2893,7 @@ namespace LangSmith
                 AuditLogOperation.UpdateAgentAuthApp => "update_agent_auth_app",
                 AuditLogOperation.UpdateAgentAuthConnection => "update_agent_auth_connection",
                 AuditLogOperation.UpdateAgentAuthOidcIntegration => "update_agent_auth_oidc_integration",
+                AuditLogOperation.UpdateAgentAuthSettings => "update_agent_auth_settings",
                 AuditLogOperation.UpdateAgentPolicy => "update_agent_policy",
                 AuditLogOperation.UpdateAgentRuntime => "update_agent_runtime",
                 AuditLogOperation.UpdateAlertRule => "update_alert_rule",
@@ -3035,6 +3045,7 @@ namespace LangSmith
                 "clone_chart_section" => AuditLogOperation.CloneChartSection,
                 "clone_dataset" => AuditLogOperation.CloneDataset,
                 "clone_sandbox_volume" => AuditLogOperation.CloneSandboxVolume,
+                "confirm_oauth_connection" => AuditLogOperation.ConfirmOauthConnection,
                 "confirm_payment_checkout_session" => AuditLogOperation.ConfirmPaymentCheckoutSession,
                 "confirm_sso_user_email" => AuditLogOperation.ConfirmSsoUserEmail,
                 "connect_gateway_vendor_admin_key" => AuditLogOperation.ConnectGatewayVendorAdminKey,
@@ -3489,6 +3500,7 @@ namespace LangSmith
                 "update_agent_auth_app" => AuditLogOperation.UpdateAgentAuthApp,
                 "update_agent_auth_connection" => AuditLogOperation.UpdateAgentAuthConnection,
                 "update_agent_auth_oidc_integration" => AuditLogOperation.UpdateAgentAuthOidcIntegration,
+                "update_agent_auth_settings" => AuditLogOperation.UpdateAgentAuthSettings,
                 "update_agent_policy" => AuditLogOperation.UpdateAgentPolicy,
                 "update_agent_runtime" => AuditLogOperation.UpdateAgentRuntime,
                 "update_alert_rule" => AuditLogOperation.UpdateAlertRule,

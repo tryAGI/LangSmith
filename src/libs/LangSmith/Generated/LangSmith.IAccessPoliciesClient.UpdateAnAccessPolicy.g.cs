@@ -42,6 +42,10 @@ namespace LangSmith
         /// <param name="conditionGroups"></param>
         /// <param name="description"></param>
         /// <param name="effect"></param>
+        /// <param name="expiresAt">
+        /// When the policy stops applying. Must be in the future. Null removes the<br/>
+        /// end time, so the policy never expires.
+        /// </param>
         /// <param name="name"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
@@ -51,6 +55,7 @@ namespace LangSmith
             global::System.Collections.Generic.IList<global::LangSmith.AuthzInternalConditionGroup>? conditionGroups = default,
             string? description = default,
             string? effect = default,
+            global::System.DateTime? expiresAt = default,
             string? name = default,
             global::LangSmith.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default);

@@ -677,6 +677,10 @@ namespace LangSmith
         /// <param name="conditionGroups"></param>
         /// <param name="description"></param>
         /// <param name="effect"></param>
+        /// <param name="expiresAt">
+        /// When the policy stops applying. Must be in the future. Omit or send null<br/>
+        /// for a policy that never expires.
+        /// </param>
         /// <param name="name"></param>
         /// <param name="roleIds">
         /// if present, attach to the specified roles
@@ -688,6 +692,7 @@ namespace LangSmith
             global::System.Collections.Generic.IList<global::LangSmith.AuthzInternalConditionGroup>? conditionGroups = default,
             string? description = default,
             string? effect = default,
+            global::System.DateTime? expiresAt = default,
             string? name = default,
             global::System.Collections.Generic.IList<string>? roleIds = default,
             global::LangSmith.AutoSDKRequestOptions? requestOptions = default,
@@ -698,6 +703,7 @@ namespace LangSmith
                 ConditionGroups = conditionGroups,
                 Description = description,
                 Effect = effect,
+                ExpiresAt = expiresAt,
                 Name = name,
                 RoleIds = roleIds,
             };

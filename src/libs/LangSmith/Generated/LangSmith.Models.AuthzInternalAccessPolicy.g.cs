@@ -33,6 +33,12 @@ namespace LangSmith
         public string? Effect { get; set; }
 
         /// <summary>
+        /// When the policy stops applying. Null means the policy never expires.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("expires_at")]
+        public global::System.DateTime? ExpiresAt { get; set; }
+
+        /// <summary>
         ///
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("id")]
@@ -69,6 +75,9 @@ namespace LangSmith
         /// <param name="createdAt"></param>
         /// <param name="description"></param>
         /// <param name="effect"></param>
+        /// <param name="expiresAt">
+        /// When the policy stops applying. Null means the policy never expires.
+        /// </param>
         /// <param name="id"></param>
         /// <param name="name"></param>
         /// <param name="roleIds"></param>
@@ -81,6 +90,7 @@ namespace LangSmith
             string? createdAt,
             string? description,
             string? effect,
+            global::System.DateTime? expiresAt,
             string? id,
             string? name,
             global::System.Collections.Generic.IList<string>? roleIds,
@@ -90,6 +100,7 @@ namespace LangSmith
             this.CreatedAt = createdAt;
             this.Description = description;
             this.Effect = effect;
+            this.ExpiresAt = expiresAt;
             this.Id = id;
             this.Name = name;
             this.RoleIds = roleIds;

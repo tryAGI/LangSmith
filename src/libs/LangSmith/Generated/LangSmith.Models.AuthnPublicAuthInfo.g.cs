@@ -9,7 +9,7 @@ namespace LangSmith
     public sealed partial class AuthnPublicAuthInfo
     {
         /// <summary>
-        /// LangSmithChatBYOKAllowed is omitted outside monthly SaaS Chat billing.
+        /// LangSmithChatBYOKAllowed is the effective BYOK Chat permission.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("langsmith_chat_byok_allowed")]
         public bool? LangsmithChatByokAllowed { get; set; }
@@ -60,7 +60,7 @@ namespace LangSmith
         /// Initializes a new instance of the <see cref="AuthnPublicAuthInfo" /> class.
         /// </summary>
         /// <param name="langsmithChatByokAllowed">
-        /// LangSmithChatBYOKAllowed is omitted outside monthly SaaS Chat billing.
+        /// LangSmithChatBYOKAllowed is the effective BYOK Chat permission.
         /// </param>
         /// <param name="langsmithChatHostedAllowed">
         /// LangSmithChatHostedAllowed is omitted outside monthly SaaS Chat billing.
