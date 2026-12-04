@@ -6,8 +6,8 @@ namespace LangSmith
     {
         /// <summary>
         /// Query tracing data with SQL<br/>
-        /// **Beta:** This endpoint is in active development and may change without notice.<br/>
-        /// GET with body payload — no resources created. Returns the rows matching the read-only SQL query passed as the request payload, limited to the given tracing projects. Results are limited to a configured number of rows, 1000 by default.
+        /// GET with body payload — no resources created. Returns the rows matching the read-only SQL query passed as the request payload, limited to the given tracing projects. Results are limited to a configured number of rows, 1000 by default.<br/>
+        /// **Beta:** This endpoint is in active development and may change without notice.
         /// </summary>
         /// <param name="request"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
@@ -20,8 +20,8 @@ namespace LangSmith
             global::System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Query tracing data with SQL<br/>
-        /// **Beta:** This endpoint is in active development and may change without notice.<br/>
-        /// GET with body payload — no resources created. Returns the rows matching the read-only SQL query passed as the request payload, limited to the given tracing projects. Results are limited to a configured number of rows, 1000 by default.
+        /// GET with body payload — no resources created. Returns the rows matching the read-only SQL query passed as the request payload, limited to the given tracing projects. Results are limited to a configured number of rows, 1000 by default.<br/>
+        /// **Beta:** This endpoint is in active development and may change without notice.
         /// </summary>
         /// <param name="request"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
@@ -34,8 +34,8 @@ namespace LangSmith
             global::System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Query tracing data with SQL<br/>
-        /// **Beta:** This endpoint is in active development and may change without notice.<br/>
-        /// GET with body payload — no resources created. Returns the rows matching the read-only SQL query passed as the request payload, limited to the given tracing projects. Results are limited to a configured number of rows, 1000 by default.
+        /// GET with body payload — no resources created. Returns the rows matching the read-only SQL query passed as the request payload, limited to the given tracing projects. Results are limited to a configured number of rows, 1000 by default.<br/>
+        /// **Beta:** This endpoint is in active development and may change without notice.
         /// </summary>
         /// <param name="projectIds">
         /// ProjectIDs are the tracing projects the query can read.

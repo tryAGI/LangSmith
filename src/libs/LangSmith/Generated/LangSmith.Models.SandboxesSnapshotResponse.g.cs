@@ -9,6 +9,14 @@ namespace LangSmith
     public sealed partial class SandboxesSnapshotResponse
     {
         /// <summary>
+        /// Architecture is the CPU architecture the snapshot is built for, which sandboxes created from it run on. A snapshot<br/>
+        /// captured from a sandbox takes that sandbox's. Absent on snapshots that predate recording it.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("architecture")]
+        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::LangSmith.JsonConverters.SandboxesSnapshotResponseArchitectureJsonConverter))]
+        public global::LangSmith.SandboxesSnapshotResponseArchitecture? Architecture { get; set; }
+
+        /// <summary>
         ///
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("created_at")]
@@ -154,6 +162,10 @@ namespace LangSmith
         /// <summary>
         /// Initializes a new instance of the <see cref="SandboxesSnapshotResponse" /> class.
         /// </summary>
+        /// <param name="architecture">
+        /// Architecture is the CPU architecture the snapshot is built for, which sandboxes created from it run on. A snapshot<br/>
+        /// captured from a sandbox takes that sandbox's. Absent on snapshots that predate recording it.
+        /// </param>
         /// <param name="createdAt"></param>
         /// <param name="createdBy"></param>
         /// <param name="description">
@@ -201,6 +213,7 @@ namespace LangSmith
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public SandboxesSnapshotResponse(
+            global::LangSmith.SandboxesSnapshotResponseArchitecture? architecture,
             string? createdAt,
             string? createdBy,
             string? description,
@@ -224,6 +237,7 @@ namespace LangSmith
             global::System.Collections.Generic.IList<string>? tags,
             string? updatedAt)
         {
+            this.Architecture = architecture;
             this.CreatedAt = createdAt;
             this.CreatedBy = createdBy;
             this.Description = description;

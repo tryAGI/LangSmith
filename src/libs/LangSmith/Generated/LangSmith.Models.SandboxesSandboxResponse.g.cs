@@ -15,6 +15,14 @@ namespace LangSmith
         public global::LangSmith.SandboxesAccessDelegation? AccessDelegation { get; set; }
 
         /// <summary>
+        /// Architecture is the CPU architecture the sandbox runs on, that of the snapshot it was created from. Absent when that<br/>
+        /// snapshot predates recording its architecture or no longer exists.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("architecture")]
+        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::LangSmith.JsonConverters.SandboxesSandboxResponseArchitectureJsonConverter))]
+        public global::LangSmith.SandboxesSandboxResponseArchitecture? Architecture { get; set; }
+
+        /// <summary>
         ///
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("cpu_millicores")]
@@ -183,6 +191,10 @@ namespace LangSmith
         /// <param name="accessDelegation">
         /// AccessDelegation is the LangSmith access this sandbox was granted, absent when it has none. It is reported exactly as it was requested at create.
         /// </param>
+        /// <param name="architecture">
+        /// Architecture is the CPU architecture the sandbox runs on, that of the snapshot it was created from. Absent when that<br/>
+        /// snapshot predates recording its architecture or no longer exists.
+        /// </param>
         /// <param name="cpuMillicores"></param>
         /// <param name="createdAt"></param>
         /// <param name="createdBy"></param>
@@ -223,6 +235,7 @@ namespace LangSmith
 #endif
         public SandboxesSandboxResponse(
             global::LangSmith.SandboxesAccessDelegation? accessDelegation,
+            global::LangSmith.SandboxesSandboxResponseArchitecture? architecture,
             int? cpuMillicores,
             string? createdAt,
             string? createdBy,
@@ -251,6 +264,7 @@ namespace LangSmith
             global::System.Collections.Generic.IList<global::LangSmith.SandboxesSandboxVolumeResponse>? volumes)
         {
             this.AccessDelegation = accessDelegation;
+            this.Architecture = architecture;
             this.CpuMillicores = cpuMillicores;
             this.CreatedAt = createdAt;
             this.CreatedBy = createdBy;

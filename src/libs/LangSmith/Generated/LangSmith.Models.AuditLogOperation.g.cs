@@ -123,6 +123,10 @@ namespace LangSmith
         /// <summary>
         ///
         /// </summary>
+        CompleteOauthConnection,
+        /// <summary>
+        ///
+        /// </summary>
         ConfirmOauthConnection,
         /// <summary>
         ///
@@ -2438,6 +2442,7 @@ namespace LangSmith
                 AuditLogOperation.CloneChartSection => "clone_chart_section",
                 AuditLogOperation.CloneDataset => "clone_dataset",
                 AuditLogOperation.CloneSandboxVolume => "clone_sandbox_volume",
+                AuditLogOperation.CompleteOauthConnection => "complete_oauth_connection",
                 AuditLogOperation.ConfirmOauthConnection => "confirm_oauth_connection",
                 AuditLogOperation.ConfirmPaymentCheckoutSession => "confirm_payment_checkout_session",
                 AuditLogOperation.ConfirmSsoUserEmail => "confirm_sso_user_email",
@@ -3045,6 +3050,7 @@ namespace LangSmith
                 "clone_chart_section" => AuditLogOperation.CloneChartSection,
                 "clone_dataset" => AuditLogOperation.CloneDataset,
                 "clone_sandbox_volume" => AuditLogOperation.CloneSandboxVolume,
+                "complete_oauth_connection" => AuditLogOperation.CompleteOauthConnection,
                 "confirm_oauth_connection" => AuditLogOperation.ConfirmOauthConnection,
                 "confirm_payment_checkout_session" => AuditLogOperation.ConfirmPaymentCheckoutSession,
                 "confirm_sso_user_email" => AuditLogOperation.ConfirmSsoUserEmail,

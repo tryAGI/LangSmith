@@ -9,6 +9,15 @@ namespace LangSmith
     public sealed partial class SandboxesCreateSnapshotPayload
     {
         /// <summary>
+        /// Architecture is the CPU architecture to build the snapshot for: amd64 (x86-64) or arm64. The image must have a<br/>
+        /// build for it, and sandboxes created from the snapshot run on it. Omitted, the snapshot is built for the deployment's<br/>
+        /// default architecture. A deployment with no hosts of the architecture rejects the request.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("architecture")]
+        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::LangSmith.JsonConverters.SandboxesCreateSnapshotPayloadArchitectureJsonConverter))]
+        public global::LangSmith.SandboxesCreateSnapshotPayloadArchitecture? Architecture { get; set; }
+
+        /// <summary>
         /// Description says what this snapshot's image can do, so a caller can hand it to an agent as a capability summary. At most 1024 characters.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("description")]
@@ -81,6 +90,11 @@ namespace LangSmith
         /// <param name="dockerImage"></param>
         /// <param name="fsCapacityBytes"></param>
         /// <param name="name"></param>
+        /// <param name="architecture">
+        /// Architecture is the CPU architecture to build the snapshot for: amd64 (x86-64) or arm64. The image must have a<br/>
+        /// build for it, and sandboxes created from the snapshot run on it. Omitted, the snapshot is built for the deployment's<br/>
+        /// default architecture. A deployment with no hosts of the architecture rejects the request.
+        /// </param>
         /// <param name="description">
         /// Description says what this snapshot's image can do, so a caller can hand it to an agent as a capability summary. At most 1024 characters.
         /// </param>
@@ -108,6 +122,7 @@ namespace LangSmith
             string dockerImage,
             long fsCapacityBytes,
             string name,
+            global::LangSmith.SandboxesCreateSnapshotPayloadArchitecture? architecture,
             string? description,
             global::System.Collections.Generic.Dictionary<string, string>? labels,
             bool? nestedVirtualization,
@@ -115,6 +130,7 @@ namespace LangSmith
             global::LangSmith.SandboxapiRunConfig? runConfig,
             string? tag)
         {
+            this.Architecture = architecture;
             this.Description = description;
             this.DockerImage = dockerImage ?? throw new global::System.ArgumentNullException(nameof(dockerImage));
             this.FsCapacityBytes = fsCapacityBytes;

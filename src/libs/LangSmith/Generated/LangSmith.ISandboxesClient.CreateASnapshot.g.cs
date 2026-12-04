@@ -34,6 +34,11 @@ namespace LangSmith
         /// Create a snapshot<br/>
         /// Create a snapshot from a Docker image (async build). Names use lowercase registry-style components separated by slashes, up to 255 characters. The system/ namespace is read-only.
         /// </summary>
+        /// <param name="architecture">
+        /// Architecture is the CPU architecture to build the snapshot for: amd64 (x86-64) or arm64. The image must have a<br/>
+        /// build for it, and sandboxes created from the snapshot run on it. Omitted, the snapshot is built for the deployment's<br/>
+        /// default architecture. A deployment with no hosts of the architecture rejects the request.
+        /// </param>
         /// <param name="description">
         /// Description says what this snapshot's image can do, so a caller can hand it to an agent as a capability summary. At most 1024 characters.
         /// </param>
@@ -64,6 +69,7 @@ namespace LangSmith
             string dockerImage,
             long fsCapacityBytes,
             string name,
+            global::LangSmith.SandboxesCreateSnapshotPayloadArchitecture? architecture = default,
             string? description = default,
             global::System.Collections.Generic.Dictionary<string, string>? labels = default,
             bool? nestedVirtualization = default,

@@ -37,6 +37,12 @@ namespace LangSmith
         /// <param name="accessDelegation">
         /// AccessDelegation lets code inside the sandbox call the LangSmith API as you, with at most the permissions granted here. Omit for no access.
         /// </param>
+        /// <param name="architecture">
+        /// Architecture is the CPU architecture to run the sandbox on: amd64 (x86-64) or arm64. With no snapshot named, or a<br/>
+        /// system/ snapshot, the sandbox boots that architecture's build of it; any other snapshot must be built for it.<br/>
+        /// Omitted, the sandbox runs on the architecture of its snapshot, or the deployment's default for a system snapshot.<br/>
+        /// A deployment with no hosts of the architecture rejects the request.
+        /// </param>
         /// <param name="cpuMillicores">
         /// CPUMillicores optionally requests CPU at millicore granularity (e.g. 500 = 0.5 vCPU); takes precedence over VCPUs. Fractional (sub-vCPU) values are not available for every sandbox.
         /// </param>
@@ -99,6 +105,7 @@ namespace LangSmith
         /// <exception cref="global::System.InvalidOperationException"></exception>
         global::System.Threading.Tasks.Task<global::LangSmith.SandboxesSandboxResponse> CreateASandboxAsync(
             global::LangSmith.SandboxesAccessDelegation? accessDelegation = default,
+            global::LangSmith.SandboxesCreateSandboxPayloadArchitecture? architecture = default,
             int? cpuMillicores = default,
             int? deleteAfterStopSeconds = default,
             global::System.Collections.Generic.Dictionary<string, string>? envVars = default,
