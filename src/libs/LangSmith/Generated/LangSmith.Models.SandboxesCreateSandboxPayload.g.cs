@@ -15,6 +15,16 @@ namespace LangSmith
         public global::LangSmith.SandboxesAccessDelegation? AccessDelegation { get; set; }
 
         /// <summary>
+        /// Architecture is the CPU architecture to run the sandbox on: amd64 (x86-64) or arm64. With no snapshot named, or a<br/>
+        /// system/ snapshot, the sandbox boots that architecture's build of it; any other snapshot must be built for it.<br/>
+        /// Omitted, the sandbox runs on the architecture of its snapshot, or the deployment's default for a system snapshot.<br/>
+        /// A deployment with no hosts of the architecture rejects the request.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("architecture")]
+        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::LangSmith.JsonConverters.SandboxesCreateSandboxPayloadArchitectureJsonConverter))]
+        public global::LangSmith.SandboxesCreateSandboxPayloadArchitecture? Architecture { get; set; }
+
+        /// <summary>
         /// CPUMillicores optionally requests CPU at millicore granularity (e.g. 500 = 0.5 vCPU); takes precedence over VCPUs. Fractional (sub-vCPU) values are not available for every sandbox.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("cpu_millicores")]
@@ -164,6 +174,12 @@ namespace LangSmith
         /// <param name="accessDelegation">
         /// AccessDelegation lets code inside the sandbox call the LangSmith API as you, with at most the permissions granted here. Omit for no access.
         /// </param>
+        /// <param name="architecture">
+        /// Architecture is the CPU architecture to run the sandbox on: amd64 (x86-64) or arm64. With no snapshot named, or a<br/>
+        /// system/ snapshot, the sandbox boots that architecture's build of it; any other snapshot must be built for it.<br/>
+        /// Omitted, the sandbox runs on the architecture of its snapshot, or the deployment's default for a system snapshot.<br/>
+        /// A deployment with no hosts of the architecture rejects the request.
+        /// </param>
         /// <param name="cpuMillicores">
         /// CPUMillicores optionally requests CPU at millicore granularity (e.g. 500 = 0.5 vCPU); takes precedence over VCPUs. Fractional (sub-vCPU) values are not available for every sandbox.
         /// </param>
@@ -226,6 +242,7 @@ namespace LangSmith
 #endif
         public SandboxesCreateSandboxPayload(
             global::LangSmith.SandboxesAccessDelegation? accessDelegation,
+            global::LangSmith.SandboxesCreateSandboxPayloadArchitecture? architecture,
             int? cpuMillicores,
             int? deleteAfterStopSeconds,
             global::System.Collections.Generic.Dictionary<string, string>? envVars,
@@ -249,6 +266,7 @@ namespace LangSmith
             global::System.Collections.Generic.IList<global::LangSmith.SandboxesVolumeMountRequest>? volumes)
         {
             this.AccessDelegation = accessDelegation;
+            this.Architecture = architecture;
             this.CpuMillicores = cpuMillicores;
             this.DeleteAfterStopSeconds = deleteAfterStopSeconds;
             this.EnvVars = envVars;

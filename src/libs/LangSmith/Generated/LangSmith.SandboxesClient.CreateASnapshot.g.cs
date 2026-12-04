@@ -426,6 +426,43 @@ namespace LangSmith
                                         h => h.Key,
                                         h => h.Value));
                             }
+                            // Validation error, including an image with no build for the requested architecture or an architecture this deployment does not run
+                            if ((int)__response.StatusCode == 422)
+                            {
+                                string? __content_422 = null;
+                                global::System.Exception? __exception_422 = null;
+                                global::LangSmith.SandboxesErrorResponse? __value_422 = null;
+                                try
+                                {
+                                    if (__effectiveReadResponseAsString)
+                                    {
+                                        __content_422 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
+                                        __value_422 = __content_422 is not { Length: > 0 } ? null : global::LangSmith.SandboxesErrorResponse.FromJson(__content_422, JsonSerializerContext);
+                                    }
+                                    else
+                                    {
+                                        __content_422 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
+
+                                        __value_422 = __content_422 is not { Length: > 0 } ? null : global::LangSmith.SandboxesErrorResponse.FromJson(__content_422, JsonSerializerContext);
+                                    }
+                                }
+                                catch (global::System.Exception __ex)
+                                {
+                                    __exception_422 = __ex;
+                                }
+
+
+                                throw global::LangSmith.ApiException<global::LangSmith.SandboxesErrorResponse>.Create(
+                                    statusCode: __response.StatusCode,
+                                    message: __content_422 is { Length: > 0 } ? __content_422 : __response.ReasonPhrase ?? string.Empty,
+                                    innerException: __exception_422,
+                                    responseBody: __content_422,
+                                    responseObject: __value_422,
+                                    responseHeaders: global::System.Linq.Enumerable.ToDictionary(
+                                        __response.Headers,
+                                        h => h.Key,
+                                        h => h.Value));
+                            }
                             // Internal Server Error
                             if ((int)__response.StatusCode == 500)
                             {
@@ -600,6 +637,11 @@ namespace LangSmith
         /// Create a snapshot<br/>
         /// Create a snapshot from a Docker image (async build). Names use lowercase registry-style components separated by slashes, up to 255 characters. The system/ namespace is read-only.
         /// </summary>
+        /// <param name="architecture">
+        /// Architecture is the CPU architecture to build the snapshot for: amd64 (x86-64) or arm64. The image must have a<br/>
+        /// build for it, and sandboxes created from the snapshot run on it. Omitted, the snapshot is built for the deployment's<br/>
+        /// default architecture. A deployment with no hosts of the architecture rejects the request.
+        /// </param>
         /// <param name="description">
         /// Description says what this snapshot's image can do, so a caller can hand it to an agent as a capability summary. At most 1024 characters.
         /// </param>
@@ -630,6 +672,7 @@ namespace LangSmith
             string dockerImage,
             long fsCapacityBytes,
             string name,
+            global::LangSmith.SandboxesCreateSnapshotPayloadArchitecture? architecture = default,
             string? description = default,
             global::System.Collections.Generic.Dictionary<string, string>? labels = default,
             bool? nestedVirtualization = default,
@@ -641,6 +684,7 @@ namespace LangSmith
         {
             var __request = new global::LangSmith.SandboxesCreateSnapshotPayload
             {
+                Architecture = architecture,
                 Description = description,
                 DockerImage = dockerImage,
                 FsCapacityBytes = fsCapacityBytes,
