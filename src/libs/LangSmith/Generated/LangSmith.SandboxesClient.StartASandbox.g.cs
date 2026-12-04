@@ -472,7 +472,7 @@ namespace LangSmith
                                         h => h.Key,
                                         h => h.Value));
                             }
-                            // volumes cannot change now, would discard saved memory, the sandbox has booted before but its saved disk is missing on the host (it is marked failed instead of re-created), or SandboxClusterConflict: a volume is in another cluster than the sandbox, or SnapshotNotInCluster (the snapshot is not in this sandbox cluster)
+                            // volumes cannot change now, would discard saved memory, the sandbox was deleted while it was starting, the sandbox has booted before but its saved disk is missing on the host (it is marked failed instead of re-created), or SandboxClusterConflict: a volume is in another cluster than the sandbox, or SnapshotNotInCluster (the snapshot is not in this sandbox cluster)
                             if ((int)__response.StatusCode == 409)
                             {
                                 string? __content_409 = null;

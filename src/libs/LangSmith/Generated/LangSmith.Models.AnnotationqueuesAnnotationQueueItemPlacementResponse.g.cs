@@ -9,10 +9,25 @@ namespace LangSmith
     public sealed partial class AnnotationqueuesAnnotationQueueItemPlacementResponse
     {
         /// <summary>
+        /// Cursor for the items list with status=archived and, when<br/>
+        /// has_unresolved_keys is true, agreement=disagreed&amp;has_unresolved_keys=true,<br/>
+        /// otherwise has_unresolved_keys=false. Null opens the first page.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("agreement_cursor")]
+        public string? AgreementCursor { get; set; }
+
+        /// <summary>
         ///
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("cursor")]
         public string? Cursor { get; set; }
+
+        /// <summary>
+        /// Whether an archived item has a disagreed rubric key with no final answer.<br/>
+        /// Omitted unless the item is archived and multi-reviewer queues are on.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("has_unresolved_keys")]
+        public bool? HasUnresolvedKeys { get; set; }
 
         /// <summary>
         ///
@@ -51,7 +66,16 @@ namespace LangSmith
         /// <summary>
         /// Initializes a new instance of the <see cref="AnnotationqueuesAnnotationQueueItemPlacementResponse" /> class.
         /// </summary>
+        /// <param name="agreementCursor">
+        /// Cursor for the items list with status=archived and, when<br/>
+        /// has_unresolved_keys is true, agreement=disagreed&amp;has_unresolved_keys=true,<br/>
+        /// otherwise has_unresolved_keys=false. Null opens the first page.
+        /// </param>
         /// <param name="cursor"></param>
+        /// <param name="hasUnresolvedKeys">
+        /// Whether an archived item has a disagreed rubric key with no final answer.<br/>
+        /// Omitted unless the item is archived and multi-reviewer queues are on.
+        /// </param>
         /// <param name="itemType"></param>
         /// <param name="position"></param>
         /// <param name="section"></param>
@@ -64,13 +88,17 @@ namespace LangSmith
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public AnnotationqueuesAnnotationQueueItemPlacementResponse(
+            string? agreementCursor,
             string? cursor,
+            bool? hasUnresolvedKeys,
             global::LangSmith.AnnotationqueuesAnnotationQueueItemType? itemType,
             int? position,
             global::LangSmith.AnnotationqueuesAnnotationQueueItemPlacementResponseSection? section,
             string? waitingOnOthersCursor)
         {
+            this.AgreementCursor = agreementCursor;
             this.Cursor = cursor;
+            this.HasUnresolvedKeys = hasUnresolvedKeys;
             this.ItemType = itemType;
             this.Position = position;
             this.Section = section;

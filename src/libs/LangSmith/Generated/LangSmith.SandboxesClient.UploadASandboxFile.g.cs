@@ -557,6 +557,43 @@ namespace LangSmith
                                         h => h.Key,
                                         h => h.Value));
                             }
+                            // Sandbox filesystem is full
+                            if ((int)__response.StatusCode == 507)
+                            {
+                                string? __content_507 = null;
+                                global::System.Exception? __exception_507 = null;
+                                global::LangSmith.SandboxesErrorResponse? __value_507 = null;
+                                try
+                                {
+                                    if (__effectiveReadResponseAsString)
+                                    {
+                                        __content_507 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
+                                        __value_507 = __content_507 is not { Length: > 0 } ? null : global::LangSmith.SandboxesErrorResponse.FromJson(__content_507, JsonSerializerContext);
+                                    }
+                                    else
+                                    {
+                                        __content_507 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
+
+                                        __value_507 = __content_507 is not { Length: > 0 } ? null : global::LangSmith.SandboxesErrorResponse.FromJson(__content_507, JsonSerializerContext);
+                                    }
+                                }
+                                catch (global::System.Exception __ex)
+                                {
+                                    __exception_507 = __ex;
+                                }
+
+
+                                throw global::LangSmith.ApiException<global::LangSmith.SandboxesErrorResponse>.Create(
+                                    statusCode: __response.StatusCode,
+                                    message: __content_507 is { Length: > 0 } ? __content_507 : __response.ReasonPhrase ?? string.Empty,
+                                    innerException: __exception_507,
+                                    responseBody: __content_507,
+                                    responseObject: __value_507,
+                                    responseHeaders: global::System.Linq.Enumerable.ToDictionary(
+                                        __response.Headers,
+                                        h => h.Key,
+                                        h => h.Value));
+                            }
 
                             if (__effectiveReadResponseAsString)
                             {
@@ -1170,6 +1207,43 @@ namespace LangSmith
                                         h => h.Key,
                                         h => h.Value));
                             }
+                            // Sandbox filesystem is full
+                            if ((int)__response.StatusCode == 507)
+                            {
+                                string? __content_507 = null;
+                                global::System.Exception? __exception_507 = null;
+                                global::LangSmith.SandboxesErrorResponse? __value_507 = null;
+                                try
+                                {
+                                    if (__effectiveReadResponseAsString)
+                                    {
+                                        __content_507 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
+                                        __value_507 = __content_507 is not { Length: > 0 } ? null : global::LangSmith.SandboxesErrorResponse.FromJson(__content_507, JsonSerializerContext);
+                                    }
+                                    else
+                                    {
+                                        __content_507 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
+
+                                        __value_507 = __content_507 is not { Length: > 0 } ? null : global::LangSmith.SandboxesErrorResponse.FromJson(__content_507, JsonSerializerContext);
+                                    }
+                                }
+                                catch (global::System.Exception __ex)
+                                {
+                                    __exception_507 = __ex;
+                                }
+
+
+                                throw global::LangSmith.ApiException<global::LangSmith.SandboxesErrorResponse>.Create(
+                                    statusCode: __response.StatusCode,
+                                    message: __content_507 is { Length: > 0 } ? __content_507 : __response.ReasonPhrase ?? string.Empty,
+                                    innerException: __exception_507,
+                                    responseBody: __content_507,
+                                    responseObject: __value_507,
+                                    responseHeaders: global::System.Linq.Enumerable.ToDictionary(
+                                        __response.Headers,
+                                        h => h.Key,
+                                        h => h.Value));
+                            }
 
                             if (__effectiveReadResponseAsString)
                             {
@@ -1733,6 +1807,43 @@ namespace LangSmith
                                     innerException: __exception_500,
                                     responseBody: __content_500,
                                     responseObject: __value_500,
+                                    responseHeaders: global::System.Linq.Enumerable.ToDictionary(
+                                        __response.Headers,
+                                        h => h.Key,
+                                        h => h.Value));
+                            }
+                            // Sandbox filesystem is full
+                            if ((int)__response.StatusCode == 507)
+                            {
+                                string? __content_507 = null;
+                                global::System.Exception? __exception_507 = null;
+                                global::LangSmith.SandboxesErrorResponse? __value_507 = null;
+                                try
+                                {
+                                    if (__effectiveReadResponseAsString)
+                                    {
+                                        __content_507 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
+                                        __value_507 = __content_507 is not { Length: > 0 } ? null : global::LangSmith.SandboxesErrorResponse.FromJson(__content_507, JsonSerializerContext);
+                                    }
+                                    else
+                                    {
+                                        __content_507 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
+
+                                        __value_507 = __content_507 is not { Length: > 0 } ? null : global::LangSmith.SandboxesErrorResponse.FromJson(__content_507, JsonSerializerContext);
+                                    }
+                                }
+                                catch (global::System.Exception __ex)
+                                {
+                                    __exception_507 = __ex;
+                                }
+
+
+                                throw global::LangSmith.ApiException<global::LangSmith.SandboxesErrorResponse>.Create(
+                                    statusCode: __response.StatusCode,
+                                    message: __content_507 is { Length: > 0 } ? __content_507 : __response.ReasonPhrase ?? string.Empty,
+                                    innerException: __exception_507,
+                                    responseBody: __content_507,
+                                    responseObject: __value_507,
                                     responseHeaders: global::System.Linq.Enumerable.ToDictionary(
                                         __response.Headers,
                                         h => h.Key,

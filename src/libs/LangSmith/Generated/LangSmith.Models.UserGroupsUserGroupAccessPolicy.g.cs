@@ -31,6 +31,14 @@ namespace LangSmith
         public required global::LangSmith.UserGroupsUserGroupAccessPolicyEffect Effect { get; set; }
 
         /// <summary>
+        /// When the policy stops applying. Null means the policy never expires. A policy<br/>
+        /// past its end time stays attached and listed, but no longer grants or denies<br/>
+        /// access.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("expires_at")]
+        public global::System.DateTime? ExpiresAt { get; set; }
+
+        /// <summary>
         ///
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("id")]
@@ -65,6 +73,11 @@ namespace LangSmith
         /// <param name="effect"></param>
         /// <param name="id"></param>
         /// <param name="name"></param>
+        /// <param name="expiresAt">
+        /// When the policy stops applying. Null means the policy never expires. A policy<br/>
+        /// past its end time stays attached and listed, but no longer grants or denies<br/>
+        /// access.
+        /// </param>
         /// <param name="workspaceId">
         /// WorkspaceID is the workspace the policy applies in. It is omitted when the policy applies<br/>
         /// in every workspace an organization-wide user group has access to.
@@ -78,11 +91,13 @@ namespace LangSmith
             global::LangSmith.UserGroupsUserGroupAccessPolicyEffect effect,
             global::System.Guid id,
             string name,
+            global::System.DateTime? expiresAt,
             global::System.Guid? workspaceId)
         {
             this.AttachedAt = attachedAt ?? throw new global::System.ArgumentNullException(nameof(attachedAt));
             this.Description = description ?? throw new global::System.ArgumentNullException(nameof(description));
             this.Effect = effect;
+            this.ExpiresAt = expiresAt;
             this.Id = id;
             this.Name = name ?? throw new global::System.ArgumentNullException(nameof(name));
             this.WorkspaceId = workspaceId;

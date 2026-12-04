@@ -27,6 +27,13 @@ namespace LangSmith
         public string? Effect { get; set; }
 
         /// <summary>
+        /// When the policy stops applying. Must be in the future. Omit or send null<br/>
+        /// for a policy that never expires.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("expires_at")]
+        public global::System.DateTime? ExpiresAt { get; set; }
+
+        /// <summary>
         ///
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("name")]
@@ -50,6 +57,10 @@ namespace LangSmith
         /// <param name="conditionGroups"></param>
         /// <param name="description"></param>
         /// <param name="effect"></param>
+        /// <param name="expiresAt">
+        /// When the policy stops applying. Must be in the future. Omit or send null<br/>
+        /// for a policy that never expires.
+        /// </param>
         /// <param name="name"></param>
         /// <param name="roleIds">
         /// if present, attach to the specified roles
@@ -61,12 +72,14 @@ namespace LangSmith
             global::System.Collections.Generic.IList<global::LangSmith.AuthzInternalConditionGroup>? conditionGroups,
             string? description,
             string? effect,
+            global::System.DateTime? expiresAt,
             string? name,
             global::System.Collections.Generic.IList<string>? roleIds)
         {
             this.ConditionGroups = conditionGroups;
             this.Description = description;
             this.Effect = effect;
+            this.ExpiresAt = expiresAt;
             this.Name = name;
             this.RoleIds = roleIds;
         }

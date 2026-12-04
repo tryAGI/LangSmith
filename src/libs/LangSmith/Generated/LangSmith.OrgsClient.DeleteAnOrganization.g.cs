@@ -375,7 +375,7 @@ namespace LangSmith
                                         h => h.Key,
                                         h => h.Value));
                             }
-                            // The organization holds the Agent Builder OAuth providers shared by this installation.
+                            // The organization holds the Agent Builder OAuth providers shared by this installation, or is its default SSO provisioning organization.
                             if ((int)__response.StatusCode == 409)
                             {
                                 string? __content_409 = null;
