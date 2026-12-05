@@ -58,7 +58,7 @@ namespace LangSmith
 
         /// <summary>
         /// Create annotation queue item status<br/>
-        /// Log the caller's reviewer status for a RUN or THREAD annotation queue item. A null status re-shows the item for this reviewer.
+        /// Log the caller's reviewer status for a RUN or THREAD annotation queue item. A null status re-shows the item for this reviewer. `is_archived` in the response is true when this status closed the item. Service accounts are not reviewers. A service account's `completed` closes the item only in a queue with 1 review per item and no assigned reviewers. In every other queue, only people's completions count, and a service account's `completed` returns 409 and records nothing.
         /// </summary>
         /// <param name="queueItemId"></param>
         /// <param name="request"></param>
@@ -84,7 +84,7 @@ namespace LangSmith
         }
         /// <summary>
         /// Create annotation queue item status<br/>
-        /// Log the caller's reviewer status for a RUN or THREAD annotation queue item. A null status re-shows the item for this reviewer.
+        /// Log the caller's reviewer status for a RUN or THREAD annotation queue item. A null status re-shows the item for this reviewer. `is_archived` in the response is true when this status closed the item. Service accounts are not reviewers. A service account's `completed` closes the item only in a queue with 1 review per item and no assigned reviewers. In every other queue, only people's completions count, and a service account's `completed` returns 409 and records nothing.
         /// </summary>
         /// <param name="queueItemId"></param>
         /// <param name="request"></param>
@@ -472,6 +472,43 @@ namespace LangSmith
                                         h => h.Key,
                                         h => h.Value));
                             }
+                            // Conflict
+                            if ((int)__response.StatusCode == 409)
+                            {
+                                string? __content_409 = null;
+                                global::System.Exception? __exception_409 = null;
+                                global::LangSmith.SharedProblemDetails? __value_409 = null;
+                                try
+                                {
+                                    if (__effectiveReadResponseAsString)
+                                    {
+                                        __content_409 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
+                                        __value_409 = __content_409 is not { Length: > 0 } ? null : global::LangSmith.SharedProblemDetails.FromJson(__content_409, JsonSerializerContext);
+                                    }
+                                    else
+                                    {
+                                        __content_409 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
+
+                                        __value_409 = __content_409 is not { Length: > 0 } ? null : global::LangSmith.SharedProblemDetails.FromJson(__content_409, JsonSerializerContext);
+                                    }
+                                }
+                                catch (global::System.Exception __ex)
+                                {
+                                    __exception_409 = __ex;
+                                }
+
+
+                                throw global::LangSmith.ApiException<global::LangSmith.SharedProblemDetails>.Create(
+                                    statusCode: __response.StatusCode,
+                                    message: __content_409 is { Length: > 0 } ? __content_409 : __response.ReasonPhrase ?? string.Empty,
+                                    innerException: __exception_409,
+                                    responseBody: __content_409,
+                                    responseObject: __value_409,
+                                    responseHeaders: global::System.Linq.Enumerable.ToDictionary(
+                                        __response.Headers,
+                                        h => h.Key,
+                                        h => h.Value));
+                            }
                             // Unprocessable Entity
                             if ((int)__response.StatusCode == 422)
                             {
@@ -607,7 +644,7 @@ namespace LangSmith
         }
         /// <summary>
         /// Create annotation queue item status<br/>
-        /// Log the caller's reviewer status for a RUN or THREAD annotation queue item. A null status re-shows the item for this reviewer.
+        /// Log the caller's reviewer status for a RUN or THREAD annotation queue item. A null status re-shows the item for this reviewer. `is_archived` in the response is true when this status closed the item. Service accounts are not reviewers. A service account's `completed` closes the item only in a queue with 1 review per item and no assigned reviewers. In every other queue, only people's completions count, and a service account's `completed` returns 409 and records nothing.
         /// </summary>
         /// <param name="queueItemId"></param>
         /// <param name="overrideAddedAt"></param>

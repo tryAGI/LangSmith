@@ -4,11 +4,15 @@
 namespace LangSmith
 {
     /// <summary>
-    /// typesafe for Jev and SemIf, typesafe_compatible for a TypeSafe-compatible endpoint, or openai_decisions.<br/>
+    /// typesafe for Jev and SemIf, typesafe_compatible for a TypeSafe-compatible endpoint, openai_decisions, or azure_openai_decisions for the Decisions API on an Azure OpenAI resource.<br/>
     /// Default Value: typesafe
     /// </summary>
     public enum DecisionModelRuleCreateSchemaProvider
     {
+        /// <summary>
+        ///
+        /// </summary>
+        AzureOpenaiDecisions,
         /// <summary>
         ///
         /// </summary>
@@ -35,6 +39,7 @@ namespace LangSmith
         {
             return value switch
             {
+                DecisionModelRuleCreateSchemaProvider.AzureOpenaiDecisions => "azure_openai_decisions",
                 DecisionModelRuleCreateSchemaProvider.OpenaiDecisions => "openai_decisions",
                 DecisionModelRuleCreateSchemaProvider.Typesafe => "typesafe",
                 DecisionModelRuleCreateSchemaProvider.TypesafeCompatible => "typesafe_compatible",
@@ -48,6 +53,7 @@ namespace LangSmith
         {
             return value switch
             {
+                "azure_openai_decisions" => DecisionModelRuleCreateSchemaProvider.AzureOpenaiDecisions,
                 "openai_decisions" => DecisionModelRuleCreateSchemaProvider.OpenaiDecisions,
                 "typesafe" => DecisionModelRuleCreateSchemaProvider.Typesafe,
                 "typesafe_compatible" => DecisionModelRuleCreateSchemaProvider.TypesafeCompatible,
