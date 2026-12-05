@@ -81,7 +81,7 @@ namespace LangSmith
         /// `limits` must be non-empty; each `metric`/`window` pair may appear at most once. `value` is 1..1000000000000000.<br/>
         /// **subject_matchers** is a list of `{key, value}` pairs. Built-in<br/>
         /// keys are `organization_id`, `user_group_id`, `workspace_id`, `agent_uuid`,<br/>
-        /// `agent_environment`, `user_id`, `api_key_id`, and `run_rule_id`.<br/>
+        /// `agent_environment`, `obo_user_id`, `user_id`, `api_key_id`, and `run_rule_id`.<br/>
         /// Values under the same key are ORed; distinct keys are ANDed.<br/>
         /// `user_group_id` must be an organization-level User Group UUID, not a workspace child User Group UUID.<br/>
         /// Membership in a workspace child User Group matches its organization parent User Group ID. User Group IDs are not checked for existence.<br/>
@@ -91,8 +91,11 @@ namespace LangSmith
         /// every Agent in those environments, and both together target those<br/>
         /// Agents in those environments. `agent_uuid` can't be combined with<br/>
         /// `workspace_id`; `agent_environment` alone may add one `workspace_id`.<br/>
-        /// Agent keys are<br/>
-        /// not supported in default policies. A default policy uses an empty built-in matcher value so<br/>
+        /// An Agent default gives each user an Agent acts on behalf of (OBO) their own limit: one `agent_uuid`,<br/>
+        /// `obo_user_id` with an empty value, and optionally one `agent_environment` and one custom<br/>
+        /// metadata key with the value requests must send. `obo_user_id` is the user the Agent<br/>
+        /// acts on behalf of (OBO). Each child names its user; editing a child makes it that user's<br/>
+        /// override. `obo_user_id` is valid only in Agent spend caps and rate limits. A default policy uses an empty built-in matcher value so<br/>
         /// the runtime materializes a child for each subject it sees. A<br/>
         /// `default_spend_cap` and `default_rate_limit` may add one empty custom<br/>
         /// metadata key to bucket each subject by the corresponding<br/>
@@ -167,7 +170,7 @@ namespace LangSmith
         /// `limits` must be non-empty; each `metric`/`window` pair may appear at most once. `value` is 1..1000000000000000.<br/>
         /// **subject_matchers** is a list of `{key, value}` pairs. Built-in<br/>
         /// keys are `organization_id`, `user_group_id`, `workspace_id`, `agent_uuid`,<br/>
-        /// `agent_environment`, `user_id`, `api_key_id`, and `run_rule_id`.<br/>
+        /// `agent_environment`, `obo_user_id`, `user_id`, `api_key_id`, and `run_rule_id`.<br/>
         /// Values under the same key are ORed; distinct keys are ANDed.<br/>
         /// `user_group_id` must be an organization-level User Group UUID, not a workspace child User Group UUID.<br/>
         /// Membership in a workspace child User Group matches its organization parent User Group ID. User Group IDs are not checked for existence.<br/>
@@ -177,8 +180,11 @@ namespace LangSmith
         /// every Agent in those environments, and both together target those<br/>
         /// Agents in those environments. `agent_uuid` can't be combined with<br/>
         /// `workspace_id`; `agent_environment` alone may add one `workspace_id`.<br/>
-        /// Agent keys are<br/>
-        /// not supported in default policies. A default policy uses an empty built-in matcher value so<br/>
+        /// An Agent default gives each user an Agent acts on behalf of (OBO) their own limit: one `agent_uuid`,<br/>
+        /// `obo_user_id` with an empty value, and optionally one `agent_environment` and one custom<br/>
+        /// metadata key with the value requests must send. `obo_user_id` is the user the Agent<br/>
+        /// acts on behalf of (OBO). Each child names its user; editing a child makes it that user's<br/>
+        /// override. `obo_user_id` is valid only in Agent spend caps and rate limits. A default policy uses an empty built-in matcher value so<br/>
         /// the runtime materializes a child for each subject it sees. A<br/>
         /// `default_spend_cap` and `default_rate_limit` may add one empty custom<br/>
         /// metadata key to bucket each subject by the corresponding<br/>
@@ -786,7 +792,7 @@ namespace LangSmith
         /// `limits` must be non-empty; each `metric`/`window` pair may appear at most once. `value` is 1..1000000000000000.<br/>
         /// **subject_matchers** is a list of `{key, value}` pairs. Built-in<br/>
         /// keys are `organization_id`, `user_group_id`, `workspace_id`, `agent_uuid`,<br/>
-        /// `agent_environment`, `user_id`, `api_key_id`, and `run_rule_id`.<br/>
+        /// `agent_environment`, `obo_user_id`, `user_id`, `api_key_id`, and `run_rule_id`.<br/>
         /// Values under the same key are ORed; distinct keys are ANDed.<br/>
         /// `user_group_id` must be an organization-level User Group UUID, not a workspace child User Group UUID.<br/>
         /// Membership in a workspace child User Group matches its organization parent User Group ID. User Group IDs are not checked for existence.<br/>
@@ -796,8 +802,11 @@ namespace LangSmith
         /// every Agent in those environments, and both together target those<br/>
         /// Agents in those environments. `agent_uuid` can't be combined with<br/>
         /// `workspace_id`; `agent_environment` alone may add one `workspace_id`.<br/>
-        /// Agent keys are<br/>
-        /// not supported in default policies. A default policy uses an empty built-in matcher value so<br/>
+        /// An Agent default gives each user an Agent acts on behalf of (OBO) their own limit: one `agent_uuid`,<br/>
+        /// `obo_user_id` with an empty value, and optionally one `agent_environment` and one custom<br/>
+        /// metadata key with the value requests must send. `obo_user_id` is the user the Agent<br/>
+        /// acts on behalf of (OBO). Each child names its user; editing a child makes it that user's<br/>
+        /// override. `obo_user_id` is valid only in Agent spend caps and rate limits. A default policy uses an empty built-in matcher value so<br/>
         /// the runtime materializes a child for each subject it sees. A<br/>
         /// `default_spend_cap` and `default_rate_limit` may add one empty custom<br/>
         /// metadata key to bucket each subject by the corresponding<br/>

@@ -55,7 +55,7 @@ namespace LangSmith
         public required global::System.Collections.Generic.Dictionary<string, global::LangSmith.DecisionModelQuestion> Questions { get; set; }
 
         /// <summary>
-        /// typesafe for Jev and SemIf, typesafe_compatible for a TypeSafe-compatible endpoint, or openai_decisions.<br/>
+        /// typesafe for Jev and SemIf, typesafe_compatible for a TypeSafe-compatible endpoint, openai_decisions, or azure_openai_decisions for the Decisions API on an Azure OpenAI resource.<br/>
         /// Default Value: typesafe
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("provider")]
@@ -63,13 +63,13 @@ namespace LangSmith
         public global::LangSmith.DecisionModelRuleCreateSchemaProvider? Provider { get; set; }
 
         /// <summary>
-        /// Defaults to jev-latest for typesafe and gpt-6-luna for openai_decisions. Use semif-qwen3.5-4b for SemIf.
+        /// Defaults to jev-latest for typesafe and gpt-6-luna for openai_decisions. Use semif-qwen3.5-4b for SemIf. For azure_openai_decisions, the deployment name (required).
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("model")]
         public string? Model { get; set; }
 
         /// <summary>
-        /// Call this endpoint directly instead of through the LangSmith gateway, with the workspace's TYPESAFE_API_KEY or OPENAI_API_KEY secret. Required for typesafe_compatible.
+        /// Call this endpoint directly instead of through the LangSmith gateway, with the workspace's TYPESAFE_API_KEY or OPENAI_API_KEY secret. Required for typesafe_compatible. For azure_openai_decisions, the Azure OpenAI resource endpoint (required), called with the AZURE_OPENAI_API_KEY secret.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("base_url")]
         public string? BaseUrl { get; set; }
@@ -81,13 +81,13 @@ namespace LangSmith
         public global::System.Collections.Generic.Dictionary<string, string>? ModelHeaders { get; set; }
 
         /// <summary>
-        /// Seconds to wait for each model call. openai_decisions only.
+        /// Seconds to wait for each model call. openai_decisions and azure_openai_decisions only.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("timeout_seconds")]
         public int? TimeoutSeconds { get; set; }
 
         /// <summary>
-        /// How many times to retry a failed model call. openai_decisions only.
+        /// How many times to retry a failed model call. openai_decisions and azure_openai_decisions only.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("max_retries")]
         public int? MaxRetries { get; set; }
@@ -148,23 +148,23 @@ namespace LangSmith
         /// Maps the prompt's variables to run fields.
         /// </param>
         /// <param name="provider">
-        /// typesafe for Jev and SemIf, typesafe_compatible for a TypeSafe-compatible endpoint, or openai_decisions.<br/>
+        /// typesafe for Jev and SemIf, typesafe_compatible for a TypeSafe-compatible endpoint, openai_decisions, or azure_openai_decisions for the Decisions API on an Azure OpenAI resource.<br/>
         /// Default Value: typesafe
         /// </param>
         /// <param name="model">
-        /// Defaults to jev-latest for typesafe and gpt-6-luna for openai_decisions. Use semif-qwen3.5-4b for SemIf.
+        /// Defaults to jev-latest for typesafe and gpt-6-luna for openai_decisions. Use semif-qwen3.5-4b for SemIf. For azure_openai_decisions, the deployment name (required).
         /// </param>
         /// <param name="baseUrl">
-        /// Call this endpoint directly instead of through the LangSmith gateway, with the workspace's TYPESAFE_API_KEY or OPENAI_API_KEY secret. Required for typesafe_compatible.
+        /// Call this endpoint directly instead of through the LangSmith gateway, with the workspace's TYPESAFE_API_KEY or OPENAI_API_KEY secret. Required for typesafe_compatible. For azure_openai_decisions, the Azure OpenAI resource endpoint (required), called with the AZURE_OPENAI_API_KEY secret.
         /// </param>
         /// <param name="modelHeaders">
         /// Headers sent with each model call. They are saved in the evaluator's prompt as given, so do not put API keys here.
         /// </param>
         /// <param name="timeoutSeconds">
-        /// Seconds to wait for each model call. openai_decisions only.
+        /// Seconds to wait for each model call. openai_decisions and azure_openai_decisions only.
         /// </param>
         /// <param name="maxRetries">
-        /// How many times to retry a failed model call. openai_decisions only.
+        /// How many times to retry a failed model call. openai_decisions and azure_openai_decisions only.
         /// </param>
         /// <param name="playgroundSettingsId">
         /// A saved model configuration to start from: its model, endpoint, key and settings apply unless set here.
