@@ -32,8 +32,13 @@ namespace LangSmith
         /// Regular expression matched against the run's model name, for example `^gpt-4o-mini$`.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("match_pattern")]
-        [global::System.Text.Json.Serialization.JsonRequired]
-        public required string MatchPattern { get; set; }
+        public string? MatchPattern { get; set; }
+
+        /// <summary>
+        /// Saved model configuration this price belongs to. It prices only runs made through that configuration, such as LLM gateway requests, and takes precedence over prices matched by model name. Set exactly one of this and `match_pattern`; a request with both or neither is rejected with 422.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("model_config_id")]
+        public global::System.Guid? ModelConfigId { get; set; }
 
         /// <summary>
         /// Cost in US dollars per input (prompt) token.
@@ -87,9 +92,6 @@ namespace LangSmith
         /// <param name="name">
         /// Display name for the entry, usually the model name.
         /// </param>
-        /// <param name="matchPattern">
-        /// Regular expression matched against the run's model name, for example `^gpt-4o-mini$`.
-        /// </param>
         /// <param name="promptCost">
         /// Cost in US dollars per input (prompt) token.
         /// </param>
@@ -102,6 +104,12 @@ namespace LangSmith
         /// <param name="matchPath">
         /// Invocation parameter keys checked, in order, for the model name when the run does not report `ls_model_name` metadata.<br/>
         /// Default Value: [model, model_name, model_id, model_path, endpoint_name]
+        /// </param>
+        /// <param name="matchPattern">
+        /// Regular expression matched against the run's model name, for example `^gpt-4o-mini$`.
+        /// </param>
+        /// <param name="modelConfigId">
+        /// Saved model configuration this price belongs to. It prices only runs made through that configuration, such as LLM gateway requests, and takes precedence over prices matched by model name. Set exactly one of this and `match_pattern`; a request with both or neither is rejected with 422.
         /// </param>
         /// <param name="promptCostDetails">
         /// Cost in US dollars per input token for specific token types, keyed by the token detail name the run reports, for example `cache_read`. Input tokens not covered here are priced at `prompt_cost`.
@@ -120,11 +128,12 @@ namespace LangSmith
 #endif
         public ModelPriceMapUpdateSchema(
             string name,
-            string matchPattern,
             global::LangSmith.AnyOf<double?, string> promptCost,
             global::LangSmith.AnyOf<double?, string> completionCost,
             global::System.DateTime? startTime,
             global::System.Collections.Generic.IList<string>? matchPath,
+            string? matchPattern,
+            global::System.Guid? modelConfigId,
             object? promptCostDetails,
             object? completionCostDetails,
             string? provider,
@@ -133,7 +142,8 @@ namespace LangSmith
             this.Name = name ?? throw new global::System.ArgumentNullException(nameof(name));
             this.StartTime = startTime;
             this.MatchPath = matchPath;
-            this.MatchPattern = matchPattern ?? throw new global::System.ArgumentNullException(nameof(matchPattern));
+            this.MatchPattern = matchPattern;
+            this.ModelConfigId = modelConfigId;
             this.PromptCost = promptCost;
             this.CompletionCost = completionCost;
             this.PromptCostDetails = promptCostDetails;

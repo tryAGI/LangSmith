@@ -45,7 +45,8 @@ namespace LangSmith
             ref string? q,
             global::System.Collections.Generic.IList<string>? provider,
             ref string? sortBy,
-            ref global::LangSmith.ReadModelPriceMapApiV1ModelPriceMapGetSortOrder? sortOrder);
+            ref global::LangSmith.ReadModelPriceMapApiV1ModelPriceMapGetSortOrder? sortOrder,
+            global::System.Collections.Generic.IList<global::System.Guid>? modelConfigId);
         partial void PrepareListModelPricesRequest(
             global::System.Net.Http.HttpClient httpClient,
             global::System.Net.Http.HttpRequestMessage httpRequestMessage,
@@ -54,7 +55,8 @@ namespace LangSmith
             string? q,
             global::System.Collections.Generic.IList<string>? provider,
             string? sortBy,
-            global::LangSmith.ReadModelPriceMapApiV1ModelPriceMapGetSortOrder? sortOrder);
+            global::LangSmith.ReadModelPriceMapApiV1ModelPriceMapGetSortOrder? sortOrder,
+            global::System.Collections.Generic.IList<global::System.Guid>? modelConfigId);
         partial void ProcessListModelPricesResponse(
             global::System.Net.Http.HttpClient httpClient,
             global::System.Net.Http.HttpResponseMessage httpResponseMessage);
@@ -96,6 +98,9 @@ namespace LangSmith
         /// Sort direction for sort_by. Unset start dates sort last.<br/>
         /// Default Value: desc
         /// </param>
+        /// <param name="modelConfigId">
+        /// Only return the prices of these saved model configurations. Without it, prices that belong to a model configuration are left out.
+        /// </param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::LangSmith.ApiException"></exception>
@@ -106,6 +111,7 @@ namespace LangSmith
             global::System.Collections.Generic.IList<string>? provider = default,
             string? sortBy = default,
             global::LangSmith.ReadModelPriceMapApiV1ModelPriceMapGetSortOrder? sortOrder = default,
+            global::System.Collections.Generic.IList<global::System.Guid>? modelConfigId = default,
             global::LangSmith.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
         {
@@ -116,6 +122,7 @@ namespace LangSmith
                 provider: provider,
                 sortBy: sortBy,
                 sortOrder: sortOrder,
+                modelConfigId: modelConfigId,
                 requestOptions: requestOptions,
                 cancellationToken: cancellationToken
             ).ConfigureAwait(false);
@@ -154,6 +161,9 @@ namespace LangSmith
         /// Sort direction for sort_by. Unset start dates sort last.<br/>
         /// Default Value: desc
         /// </param>
+        /// <param name="modelConfigId">
+        /// Only return the prices of these saved model configurations. Without it, prices that belong to a model configuration are left out.
+        /// </param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::LangSmith.ApiException"></exception>
@@ -164,6 +174,7 @@ namespace LangSmith
             global::System.Collections.Generic.IList<string>? provider = default,
             string? sortBy = default,
             global::LangSmith.ReadModelPriceMapApiV1ModelPriceMapGetSortOrder? sortOrder = default,
+            global::System.Collections.Generic.IList<global::System.Guid>? modelConfigId = default,
             global::LangSmith.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
         {
@@ -176,7 +187,8 @@ namespace LangSmith
                 q: ref q,
                 provider: provider,
                 sortBy: ref sortBy,
-                sortOrder: ref sortOrder);
+                sortOrder: ref sortOrder,
+                modelConfigId: modelConfigId);
 
 
             var __authorizations = global::LangSmith.EndPointSecurityResolver.ResolveAuthorizations(
@@ -213,6 +225,7 @@ namespace LangSmith
                                 .AddOptionalParameter("provider", provider, delimiter: ",", explode: true)
                                 .AddOptionalParameter("sort_by", sortBy)
                                 .AddOptionalParameter("sort_order", sortOrder?.ToValueString())
+                                .AddOptionalParameter("model_config_id", modelConfigId, selector: static x => x.ToString() ?? throw new global::System.InvalidOperationException("A required query parameter returned null from ToString()."), delimiter: ",", explode: true)
                                 ;
                             var __path = __pathBuilder.ToString();
                 __path = global::LangSmith.AutoSDKRequestOptionsSupport.AppendQueryParameters(
@@ -259,7 +272,8 @@ namespace LangSmith
                     q: q,
                     provider: provider,
                     sortBy: sortBy,
-                    sortOrder: sortOrder);
+                    sortOrder: sortOrder,
+                    modelConfigId: modelConfigId);
 
                 return __httpRequest;
             }

@@ -13,7 +13,12 @@ namespace LangSmith
         /// Costs are in US dollars per token.<br/>
         /// Returns 409 if the workspace already has an entry with the same name,<br/>
         /// match pattern, match path, provider, start time, and prompt token<br/>
-        /// threshold.
+        /// threshold.<br/>
+        /// To price one saved model configuration instead of a model name, set<br/>
+        /// `model_config_id` and leave out `match_pattern`. The configuration must<br/>
+        /// belong to this workspace, and the caller also needs permission to edit<br/>
+        /// it: `prompts:update`, plus `workspaces:manage-model-configs` for a simple<br/>
+        /// configuration.
         /// </summary>
         /// <param name="request"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
@@ -33,7 +38,12 @@ namespace LangSmith
         /// Costs are in US dollars per token.<br/>
         /// Returns 409 if the workspace already has an entry with the same name,<br/>
         /// match pattern, match path, provider, start time, and prompt token<br/>
-        /// threshold.
+        /// threshold.<br/>
+        /// To price one saved model configuration instead of a model name, set<br/>
+        /// `model_config_id` and leave out `match_pattern`. The configuration must<br/>
+        /// belong to this workspace, and the caller also needs permission to edit<br/>
+        /// it: `prompts:update`, plus `workspaces:manage-model-configs` for a simple<br/>
+        /// configuration.
         /// </summary>
         /// <param name="request"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
@@ -53,7 +63,12 @@ namespace LangSmith
         /// Costs are in US dollars per token.<br/>
         /// Returns 409 if the workspace already has an entry with the same name,<br/>
         /// match pattern, match path, provider, start time, and prompt token<br/>
-        /// threshold.
+        /// threshold.<br/>
+        /// To price one saved model configuration instead of a model name, set<br/>
+        /// `model_config_id` and leave out `match_pattern`. The configuration must<br/>
+        /// belong to this workspace, and the caller also needs permission to edit<br/>
+        /// it: `prompts:update`, plus `workspaces:manage-model-configs` for a simple<br/>
+        /// configuration.
         /// </summary>
         /// <param name="name">
         /// Display name for the entry, usually the model name.
@@ -67,6 +82,9 @@ namespace LangSmith
         /// </param>
         /// <param name="matchPattern">
         /// Regular expression matched against the run's model name, for example `^gpt-4o-mini$`.
+        /// </param>
+        /// <param name="modelConfigId">
+        /// Saved model configuration this price belongs to. It prices only runs made through that configuration, such as LLM gateway requests, and takes precedence over prices matched by model name. Set exactly one of this and `match_pattern`; a request with both or neither is rejected with 422.
         /// </param>
         /// <param name="promptCost">
         /// Cost in US dollars per input (prompt) token.
@@ -91,11 +109,12 @@ namespace LangSmith
         /// <exception cref="global::System.InvalidOperationException"></exception>
         global::System.Threading.Tasks.Task<global::LangSmith.ModelPriceMapSchema> CreateAModelPriceAsync(
             string name,
-            string matchPattern,
             global::LangSmith.AnyOf<double?, string> promptCost,
             global::LangSmith.AnyOf<double?, string> completionCost,
             global::System.DateTime? startTime = default,
             global::System.Collections.Generic.IList<string>? matchPath = default,
+            string? matchPattern = default,
+            global::System.Guid? modelConfigId = default,
             object? promptCostDetails = default,
             object? completionCostDetails = default,
             string? provider = default,

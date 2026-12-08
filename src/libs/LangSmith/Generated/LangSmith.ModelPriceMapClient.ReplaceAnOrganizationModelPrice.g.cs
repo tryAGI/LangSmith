@@ -61,7 +61,9 @@ namespace LangSmith
         /// Replace every field of a model price this organization has set.<br/>
         /// The request body is the full entry, not a partial update: omitted<br/>
         /// optional fields are reset to their defaults. Costs already recorded on<br/>
-        /// existing runs are not recomputed.
+        /// existing runs are not recomputed. A model config's price keeps its<br/>
+        /// `model_config_id`, and updating it also needs<br/>
+        /// `organization:manage-model-configs`.
         /// </summary>
         /// <param name="id"></param>
         /// <param name="request"></param>
@@ -90,7 +92,9 @@ namespace LangSmith
         /// Replace every field of a model price this organization has set.<br/>
         /// The request body is the full entry, not a partial update: omitted<br/>
         /// optional fields are reset to their defaults. Costs already recorded on<br/>
-        /// existing runs are not recomputed.
+        /// existing runs are not recomputed. A model config's price keeps its<br/>
+        /// `model_config_id`, and updating it also needs<br/>
+        /// `organization:manage-model-configs`.
         /// </summary>
         /// <param name="id"></param>
         /// <param name="request"></param>
@@ -404,6 +408,43 @@ namespace LangSmith
                                         h => h.Key,
                                         h => h.Value));
                             }
+                            // The entry belongs to a model config, and the caller can't edit model configs.
+                            if ((int)__response.StatusCode == 403)
+                            {
+                                string? __content_403 = null;
+                                global::System.Exception? __exception_403 = null;
+                                global::LangSmith.ProblemDetails? __value_403 = null;
+                                try
+                                {
+                                    if (__effectiveReadResponseAsString)
+                                    {
+                                        __content_403 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
+                                        __value_403 = __content_403 is not { Length: > 0 } ? null : global::LangSmith.ProblemDetails.FromJson(__content_403, JsonSerializerContext);
+                                    }
+                                    else
+                                    {
+                                        __content_403 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
+
+                                        __value_403 = __content_403 is not { Length: > 0 } ? null : global::LangSmith.ProblemDetails.FromJson(__content_403, JsonSerializerContext);
+                                    }
+                                }
+                                catch (global::System.Exception __ex)
+                                {
+                                    __exception_403 = __ex;
+                                }
+
+
+                                throw global::LangSmith.ApiException<global::LangSmith.ProblemDetails>.Create(
+                                    statusCode: __response.StatusCode,
+                                    message: __content_403 is { Length: > 0 } ? __content_403 : __response.ReasonPhrase ?? string.Empty,
+                                    innerException: __exception_403,
+                                    responseBody: __content_403,
+                                    responseObject: __value_403,
+                                    responseHeaders: global::System.Linq.Enumerable.ToDictionary(
+                                        __response.Headers,
+                                        h => h.Key,
+                                        h => h.Value));
+                            }
                             // No entry with this ID belongs to this organization. An ID that exists as a workspace or LangSmith default entry is also a 404 here.
                             if ((int)__response.StatusCode == 404)
                             {
@@ -616,7 +657,9 @@ namespace LangSmith
         /// Replace every field of a model price this organization has set.<br/>
         /// The request body is the full entry, not a partial update: omitted<br/>
         /// optional fields are reset to their defaults. Costs already recorded on<br/>
-        /// existing runs are not recomputed.
+        /// existing runs are not recomputed. A model config's price keeps its<br/>
+        /// `model_config_id`, and updating it also needs<br/>
+        /// `organization:manage-model-configs`.
         /// </summary>
         /// <param name="id"></param>
         /// <param name="name">
@@ -631,6 +674,9 @@ namespace LangSmith
         /// </param>
         /// <param name="matchPattern">
         /// Regular expression matched against the run's model name, for example `^gpt-4o-mini$`.
+        /// </param>
+        /// <param name="modelConfigId">
+        /// Saved model configuration this price belongs to. It prices only runs made through that configuration, such as LLM gateway requests, and takes precedence over prices matched by model name. Set exactly one of this and `match_pattern`; a request with both or neither is rejected with 422.
         /// </param>
         /// <param name="promptCost">
         /// Cost in US dollars per input (prompt) token.
@@ -656,11 +702,12 @@ namespace LangSmith
         public async global::System.Threading.Tasks.Task<global::LangSmith.ModelPriceMapSchema> ReplaceAnOrganizationModelPriceAsync(
             global::System.Guid id,
             string name,
-            string matchPattern,
             global::LangSmith.AnyOf<double?, string> promptCost,
             global::LangSmith.AnyOf<double?, string> completionCost,
             global::System.DateTime? startTime = default,
             global::System.Collections.Generic.IList<string>? matchPath = default,
+            string? matchPattern = default,
+            global::System.Guid? modelConfigId = default,
             object? promptCostDetails = default,
             object? completionCostDetails = default,
             string? provider = default,
@@ -674,6 +721,7 @@ namespace LangSmith
                 StartTime = startTime,
                 MatchPath = matchPath,
                 MatchPattern = matchPattern,
+                ModelConfigId = modelConfigId,
                 PromptCost = promptCost,
                 CompletionCost = completionCost,
                 PromptCostDetails = promptCostDetails,

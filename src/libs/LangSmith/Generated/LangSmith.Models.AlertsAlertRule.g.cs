@@ -50,6 +50,13 @@ namespace LangSmith
         public string? Filter { get; set; }
 
         /// <summary>
+        /// HistoryStartedAt is when the rule began collecting the data it is<br/>
+        /// evaluated on. Edits that change what is counted move it forward.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("history_started_at")]
+        public string? HistoryStartedAt { get; set; }
+
+        /// <summary>
         ///
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("id")]
@@ -115,7 +122,7 @@ namespace LangSmith
         public string? UpdatedAt { get; set; }
 
         /// <summary>
-        /// 1-60 minutes for alert rule
+        /// threshold rules: up to 60; change rules: up to 1440
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("window_minutes")]
         [global::System.Text.Json.Serialization.JsonRequired]
@@ -137,11 +144,15 @@ namespace LangSmith
         /// <param name="operator"></param>
         /// <param name="type"></param>
         /// <param name="windowMinutes">
-        /// 1-60 minutes for alert rule
+        /// threshold rules: up to 60; change rules: up to 1440
         /// </param>
         /// <param name="createdAt"></param>
         /// <param name="denominatorFilter"></param>
         /// <param name="filter"></param>
+        /// <param name="historyStartedAt">
+        /// HistoryStartedAt is when the rule began collecting the data it is<br/>
+        /// evaluated on. Edits that change what is counted move it forward.
+        /// </param>
         /// <param name="id"></param>
         /// <param name="sessionId"></param>
         /// <param name="sessionName"></param>
@@ -163,6 +174,7 @@ namespace LangSmith
             string? createdAt,
             string? denominatorFilter,
             string? filter,
+            string? historyStartedAt,
             string? id,
             string? sessionId,
             string? sessionName,
@@ -177,6 +189,7 @@ namespace LangSmith
             this.DenominatorFilter = denominatorFilter;
             this.Description = description ?? throw new global::System.ArgumentNullException(nameof(description));
             this.Filter = filter;
+            this.HistoryStartedAt = historyStartedAt;
             this.Id = id;
             this.Name = name ?? throw new global::System.ArgumentNullException(nameof(name));
             this.Operator = @operator;
