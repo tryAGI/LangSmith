@@ -13,7 +13,9 @@ namespace LangSmith
         /// recorded on existing runs are not recomputed.<br/>
         /// Returns 404 if the workspace has no entry with this ID, including<br/>
         /// LangSmith default entries. Returns 409 if the change would duplicate<br/>
-        /// another entry's match conditions.
+        /// another entry's match conditions.<br/>
+        /// A model config's price keeps its `model_config_id`, and updating it also<br/>
+        /// needs permission to edit that configuration.
         /// </summary>
         /// <param name="id"></param>
         /// <param name="request"></param>
@@ -35,7 +37,9 @@ namespace LangSmith
         /// recorded on existing runs are not recomputed.<br/>
         /// Returns 404 if the workspace has no entry with this ID, including<br/>
         /// LangSmith default entries. Returns 409 if the change would duplicate<br/>
-        /// another entry's match conditions.
+        /// another entry's match conditions.<br/>
+        /// A model config's price keeps its `model_config_id`, and updating it also<br/>
+        /// needs permission to edit that configuration.
         /// </summary>
         /// <param name="id"></param>
         /// <param name="request"></param>
@@ -57,7 +61,9 @@ namespace LangSmith
         /// recorded on existing runs are not recomputed.<br/>
         /// Returns 404 if the workspace has no entry with this ID, including<br/>
         /// LangSmith default entries. Returns 409 if the change would duplicate<br/>
-        /// another entry's match conditions.
+        /// another entry's match conditions.<br/>
+        /// A model config's price keeps its `model_config_id`, and updating it also<br/>
+        /// needs permission to edit that configuration.
         /// </summary>
         /// <param name="id"></param>
         /// <param name="name">
@@ -72,6 +78,9 @@ namespace LangSmith
         /// </param>
         /// <param name="matchPattern">
         /// Regular expression matched against the run's model name, for example `^gpt-4o-mini$`.
+        /// </param>
+        /// <param name="modelConfigId">
+        /// Saved model configuration this price belongs to. It prices only runs made through that configuration, such as LLM gateway requests, and takes precedence over prices matched by model name. Set exactly one of this and `match_pattern`; a request with both or neither is rejected with 422.
         /// </param>
         /// <param name="promptCost">
         /// Cost in US dollars per input (prompt) token.
@@ -97,11 +106,12 @@ namespace LangSmith
         global::System.Threading.Tasks.Task<global::LangSmith.ModelPriceMapSchema> ReplaceAModelPriceAsync(
             global::System.Guid id,
             string name,
-            string matchPattern,
             global::LangSmith.AnyOf<double?, string> promptCost,
             global::LangSmith.AnyOf<double?, string> completionCost,
             global::System.DateTime? startTime = default,
             global::System.Collections.Generic.IList<string>? matchPath = default,
+            string? matchPattern = default,
+            global::System.Guid? modelConfigId = default,
             object? promptCostDetails = default,
             object? completionCostDetails = default,
             string? provider = default,

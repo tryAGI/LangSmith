@@ -36,6 +36,9 @@ namespace LangSmith
         /// Sort direction for sort_by. Unset start dates sort last.<br/>
         /// Default Value: desc
         /// </param>
+        /// <param name="modelConfigId">
+        /// Only return the prices of these saved model configurations. Without it, prices that belong to a model configuration are left out.
+        /// </param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::LangSmith.ApiException"></exception>
@@ -46,6 +49,7 @@ namespace LangSmith
             global::System.Collections.Generic.IList<string>? provider = default,
             string? sortBy = default,
             global::LangSmith.ReadModelPriceMapApiV1ModelPriceMapGetSortOrder? sortOrder = default,
+            global::System.Collections.Generic.IList<global::System.Guid>? modelConfigId = default,
             global::LangSmith.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
@@ -80,6 +84,9 @@ namespace LangSmith
         /// Sort direction for sort_by. Unset start dates sort last.<br/>
         /// Default Value: desc
         /// </param>
+        /// <param name="modelConfigId">
+        /// Only return the prices of these saved model configurations. Without it, prices that belong to a model configuration are left out.
+        /// </param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::LangSmith.ApiException"></exception>
@@ -90,6 +97,7 @@ namespace LangSmith
             global::System.Collections.Generic.IList<string>? provider = default,
             string? sortBy = default,
             global::LangSmith.ReadModelPriceMapApiV1ModelPriceMapGetSortOrder? sortOrder = default,
+            global::System.Collections.Generic.IList<global::System.Guid>? modelConfigId = default,
             global::LangSmith.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default);
     }

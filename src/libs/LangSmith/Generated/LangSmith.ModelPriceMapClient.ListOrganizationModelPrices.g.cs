@@ -41,12 +41,14 @@ namespace LangSmith
         partial void PrepareListOrganizationModelPricesArguments(
             global::System.Net.Http.HttpClient httpClient,
             ref int? pageSize,
-            ref string? cursor);
+            ref string? cursor,
+            global::System.Collections.Generic.IList<global::System.Guid>? modelConfigId);
         partial void PrepareListOrganizationModelPricesRequest(
             global::System.Net.Http.HttpClient httpClient,
             global::System.Net.Http.HttpRequestMessage httpRequestMessage,
             int? pageSize,
-            string? cursor);
+            string? cursor,
+            global::System.Collections.Generic.IList<global::System.Guid>? modelConfigId);
         partial void ProcessListOrganizationModelPricesResponse(
             global::System.Net.Http.HttpClient httpClient,
             global::System.Net.Http.HttpResponseMessage httpResponseMessage);
@@ -70,18 +72,23 @@ namespace LangSmith
         /// <param name="cursor">
         /// `next_cursor` from the previous page. Treat as opaque.
         /// </param>
+        /// <param name="modelConfigId">
+        /// Only return the prices of these saved model configurations. Without it, prices that belong to a model configuration are left out.
+        /// </param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::LangSmith.ApiException"></exception>
         public async global::System.Threading.Tasks.Task<global::LangSmith.ModelPriceMapListResponse> ListOrganizationModelPricesAsync(
             int? pageSize = default,
             string? cursor = default,
+            global::System.Collections.Generic.IList<global::System.Guid>? modelConfigId = default,
             global::LangSmith.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
         {
             var __response = await ListOrganizationModelPricesAsResponseAsync(
                 pageSize: pageSize,
                 cursor: cursor,
+                modelConfigId: modelConfigId,
                 requestOptions: requestOptions,
                 cancellationToken: cancellationToken
             ).ConfigureAwait(false);
@@ -102,12 +109,16 @@ namespace LangSmith
         /// <param name="cursor">
         /// `next_cursor` from the previous page. Treat as opaque.
         /// </param>
+        /// <param name="modelConfigId">
+        /// Only return the prices of these saved model configurations. Without it, prices that belong to a model configuration are left out.
+        /// </param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::LangSmith.ApiException"></exception>
         public async global::System.Threading.Tasks.Task<global::LangSmith.AutoSDKHttpResponse<global::LangSmith.ModelPriceMapListResponse>> ListOrganizationModelPricesAsResponseAsync(
             int? pageSize = default,
             string? cursor = default,
+            global::System.Collections.Generic.IList<global::System.Guid>? modelConfigId = default,
             global::LangSmith.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
         {
@@ -116,7 +127,8 @@ namespace LangSmith
             PrepareListOrganizationModelPricesArguments(
                 httpClient: HttpClient,
                 pageSize: ref pageSize,
-                cursor: ref cursor);
+                cursor: ref cursor,
+                modelConfigId: modelConfigId);
 
 
             var __authorizations = global::LangSmith.EndPointSecurityResolver.ResolveAuthorizations(
@@ -149,6 +161,7 @@ namespace LangSmith
                             __pathBuilder
                                 .AddOptionalParameter("page_size", pageSize?.ToString())
                                 .AddOptionalParameter("cursor", cursor)
+                                .AddOptionalParameter("model_config_id", modelConfigId, selector: static x => x.ToString() ?? throw new global::System.InvalidOperationException("A required query parameter returned null from ToString()."), delimiter: ",", explode: true)
                                 ;
                             var __path = __pathBuilder.ToString();
                 __path = global::LangSmith.AutoSDKRequestOptionsSupport.AppendQueryParameters(
@@ -191,7 +204,8 @@ namespace LangSmith
                     httpClient: HttpClient,
                     httpRequestMessage: __httpRequest,
                     pageSize: pageSize,
-                    cursor: cursor);
+                    cursor: cursor,
+                    modelConfigId: modelConfigId);
 
                 return __httpRequest;
             }

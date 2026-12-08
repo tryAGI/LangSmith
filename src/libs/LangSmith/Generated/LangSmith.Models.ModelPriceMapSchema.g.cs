@@ -62,6 +62,12 @@ namespace LangSmith
         public required string MatchPattern { get; set; }
 
         /// <summary>
+        /// Saved model configuration this price belongs to. It prices only runs made through that configuration, such as LLM gateway requests, and takes precedence over prices matched by model name. Set exactly one of this and `match_pattern`; a request with both or neither is rejected with 422.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("model_config_id")]
+        public global::System.Guid? ModelConfigId { get; set; }
+
+        /// <summary>
         /// Cost in US dollars per input (prompt) token.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("prompt_cost")]
@@ -140,6 +146,9 @@ namespace LangSmith
         /// Invocation parameter keys checked, in order, for the model name when the run does not report `ls_model_name` metadata.<br/>
         /// Default Value: [model, model_name, model_id, model_path, endpoint_name]
         /// </param>
+        /// <param name="modelConfigId">
+        /// Saved model configuration this price belongs to. It prices only runs made through that configuration, such as LLM gateway requests, and takes precedence over prices matched by model name. Set exactly one of this and `match_pattern`; a request with both or neither is rejected with 422.
+        /// </param>
         /// <param name="promptCostDetails">
         /// Cost in US dollars per input token for specific token types, keyed by the token detail name the run reports, for example `cache_read`. Input tokens not covered here are priced at `prompt_cost`.
         /// </param>
@@ -166,6 +175,7 @@ namespace LangSmith
             global::System.Guid? organizationId,
             global::LangSmith.ModelPriceMapSchemaScope? scope,
             global::System.Collections.Generic.IList<string>? matchPath,
+            global::System.Guid? modelConfigId,
             global::System.Collections.Generic.Dictionary<string, string>? promptCostDetails,
             global::System.Collections.Generic.Dictionary<string, string>? completionCostDetails,
             string? provider,
@@ -179,6 +189,7 @@ namespace LangSmith
             this.Scope = scope;
             this.MatchPath = matchPath;
             this.MatchPattern = matchPattern ?? throw new global::System.ArgumentNullException(nameof(matchPattern));
+            this.ModelConfigId = modelConfigId;
             this.PromptCost = promptCost ?? throw new global::System.ArgumentNullException(nameof(promptCost));
             this.CompletionCost = completionCost ?? throw new global::System.ArgumentNullException(nameof(completionCost));
             this.PromptCostDetails = promptCostDetails;

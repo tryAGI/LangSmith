@@ -428,7 +428,7 @@ namespace LangSmith
                                         h => h.Key,
                                         h => h.Value));
                             }
-                            // Insufficient permission or reads unavailable for this workspace
+                            // Insufficient permission
                             if ((int)__response.StatusCode == 403)
                             {
                                 string? __content_403 = null;

@@ -9,7 +9,9 @@ namespace LangSmith
         /// Replace every field of a model price this organization has set.<br/>
         /// The request body is the full entry, not a partial update: omitted<br/>
         /// optional fields are reset to their defaults. Costs already recorded on<br/>
-        /// existing runs are not recomputed.
+        /// existing runs are not recomputed. A model config's price keeps its<br/>
+        /// `model_config_id`, and updating it also needs<br/>
+        /// `organization:manage-model-configs`.
         /// </summary>
         /// <param name="id"></param>
         /// <param name="request"></param>
@@ -27,7 +29,9 @@ namespace LangSmith
         /// Replace every field of a model price this organization has set.<br/>
         /// The request body is the full entry, not a partial update: omitted<br/>
         /// optional fields are reset to their defaults. Costs already recorded on<br/>
-        /// existing runs are not recomputed.
+        /// existing runs are not recomputed. A model config's price keeps its<br/>
+        /// `model_config_id`, and updating it also needs<br/>
+        /// `organization:manage-model-configs`.
         /// </summary>
         /// <param name="id"></param>
         /// <param name="request"></param>
@@ -45,7 +49,9 @@ namespace LangSmith
         /// Replace every field of a model price this organization has set.<br/>
         /// The request body is the full entry, not a partial update: omitted<br/>
         /// optional fields are reset to their defaults. Costs already recorded on<br/>
-        /// existing runs are not recomputed.
+        /// existing runs are not recomputed. A model config's price keeps its<br/>
+        /// `model_config_id`, and updating it also needs<br/>
+        /// `organization:manage-model-configs`.
         /// </summary>
         /// <param name="id"></param>
         /// <param name="name">
@@ -60,6 +66,9 @@ namespace LangSmith
         /// </param>
         /// <param name="matchPattern">
         /// Regular expression matched against the run's model name, for example `^gpt-4o-mini$`.
+        /// </param>
+        /// <param name="modelConfigId">
+        /// Saved model configuration this price belongs to. It prices only runs made through that configuration, such as LLM gateway requests, and takes precedence over prices matched by model name. Set exactly one of this and `match_pattern`; a request with both or neither is rejected with 422.
         /// </param>
         /// <param name="promptCost">
         /// Cost in US dollars per input (prompt) token.
@@ -85,11 +94,12 @@ namespace LangSmith
         global::System.Threading.Tasks.Task<global::LangSmith.ModelPriceMapSchema> ReplaceAnOrganizationModelPriceAsync(
             global::System.Guid id,
             string name,
-            string matchPattern,
             global::LangSmith.AnyOf<double?, string> promptCost,
             global::LangSmith.AnyOf<double?, string> completionCost,
             global::System.DateTime? startTime = default,
             global::System.Collections.Generic.IList<string>? matchPath = default,
+            string? matchPattern = default,
+            global::System.Guid? modelConfigId = default,
             object? promptCostDetails = default,
             object? completionCostDetails = default,
             string? provider = default,

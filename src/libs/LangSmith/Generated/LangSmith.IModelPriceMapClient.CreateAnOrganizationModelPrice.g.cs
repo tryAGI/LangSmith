@@ -6,7 +6,10 @@ namespace LangSmith
     {
         /// <summary>
         /// Create an organization model price<br/>
-        /// Price a model for every workspace in the organization.
+        /// Price a model for every workspace in the organization.<br/>
+        /// To price one of the organization's saved model configurations instead,<br/>
+        /// set `model_config_id` and leave out `match_pattern`. The caller also needs<br/>
+        /// `organization:manage-model-configs`.
         /// </summary>
         /// <param name="request"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
@@ -19,7 +22,10 @@ namespace LangSmith
             global::System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Create an organization model price<br/>
-        /// Price a model for every workspace in the organization.
+        /// Price a model for every workspace in the organization.<br/>
+        /// To price one of the organization's saved model configurations instead,<br/>
+        /// set `model_config_id` and leave out `match_pattern`. The caller also needs<br/>
+        /// `organization:manage-model-configs`.
         /// </summary>
         /// <param name="request"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
@@ -32,7 +38,10 @@ namespace LangSmith
             global::System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Create an organization model price<br/>
-        /// Price a model for every workspace in the organization.
+        /// Price a model for every workspace in the organization.<br/>
+        /// To price one of the organization's saved model configurations instead,<br/>
+        /// set `model_config_id` and leave out `match_pattern`. The caller also needs<br/>
+        /// `organization:manage-model-configs`.
         /// </summary>
         /// <param name="name">
         /// Display name for the entry, usually the model name.
@@ -46,6 +55,9 @@ namespace LangSmith
         /// </param>
         /// <param name="matchPattern">
         /// Regular expression matched against the run's model name, for example `^gpt-4o-mini$`.
+        /// </param>
+        /// <param name="modelConfigId">
+        /// Saved model configuration this price belongs to. It prices only runs made through that configuration, such as LLM gateway requests, and takes precedence over prices matched by model name. Set exactly one of this and `match_pattern`; a request with both or neither is rejected with 422.
         /// </param>
         /// <param name="promptCost">
         /// Cost in US dollars per input (prompt) token.
@@ -70,11 +82,12 @@ namespace LangSmith
         /// <exception cref="global::System.InvalidOperationException"></exception>
         global::System.Threading.Tasks.Task<global::LangSmith.ModelPriceMapSchema> CreateAnOrganizationModelPriceAsync(
             string name,
-            string matchPattern,
             global::LangSmith.AnyOf<double?, string> promptCost,
             global::LangSmith.AnyOf<double?, string> completionCost,
             global::System.DateTime? startTime = default,
             global::System.Collections.Generic.IList<string>? matchPath = default,
+            string? matchPattern = default,
+            global::System.Guid? modelConfigId = default,
             object? promptCostDetails = default,
             object? completionCostDetails = default,
             string? provider = default,

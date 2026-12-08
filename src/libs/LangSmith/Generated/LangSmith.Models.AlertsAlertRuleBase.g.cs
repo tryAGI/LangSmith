@@ -91,7 +91,7 @@ namespace LangSmith
         public required global::LangSmith.AlertsAlertRuleBaseType Type { get; set; }
 
         /// <summary>
-        /// 1-60 minutes for alert rule
+        /// threshold rules: up to 60; change rules: up to 1440
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("window_minutes")]
         [global::System.Text.Json.Serialization.JsonRequired]
@@ -113,7 +113,7 @@ namespace LangSmith
         /// <param name="operator"></param>
         /// <param name="type"></param>
         /// <param name="windowMinutes">
-        /// 1-60 minutes for alert rule
+        /// threshold rules: up to 60; change rules: up to 1440
         /// </param>
         /// <param name="denominatorFilter"></param>
         /// <param name="filter"></param>

@@ -6,7 +6,9 @@ namespace LangSmith
     {
         /// <summary>
         /// Delete an organization model price<br/>
-        /// Delete an organization model price, whether or not it exists.
+        /// Delete an organization model price, whether or not it exists.<br/>
+        /// Deleting a model config's price also needs<br/>
+        /// `organization:manage-model-configs`.
         /// </summary>
         /// <param name="id"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
@@ -18,7 +20,9 @@ namespace LangSmith
             global::System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Delete an organization model price<br/>
-        /// Delete an organization model price, whether or not it exists.
+        /// Delete an organization model price, whether or not it exists.<br/>
+        /// Deleting a model config's price also needs<br/>
+        /// `organization:manage-model-configs`.
         /// </summary>
         /// <param name="id"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>

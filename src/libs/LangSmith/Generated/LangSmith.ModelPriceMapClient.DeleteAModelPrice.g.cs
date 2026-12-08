@@ -59,7 +59,9 @@ namespace LangSmith
         /// Delete a custom model price from this workspace.<br/>
         /// Only the workspace's own entries can be deleted; LangSmith default entries<br/>
         /// cannot. Deleting an ID that does not belong to the workspace succeeds<br/>
-        /// without changing anything. Existing run costs are not recomputed.
+        /// without changing anything. Existing run costs are not recomputed.<br/>
+        /// Deleting a model config's price also needs permission to edit that<br/>
+        /// configuration.
         /// </summary>
         /// <param name="id"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
@@ -83,7 +85,9 @@ namespace LangSmith
         /// Delete a custom model price from this workspace.<br/>
         /// Only the workspace's own entries can be deleted; LangSmith default entries<br/>
         /// cannot. Deleting an ID that does not belong to the workspace succeeds<br/>
-        /// without changing anything. Existing run costs are not recomputed.
+        /// without changing anything. Existing run costs are not recomputed.<br/>
+        /// Deleting a model config's price also needs permission to edit that<br/>
+        /// configuration.
         /// </summary>
         /// <param name="id"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
@@ -347,6 +351,43 @@ namespace LangSmith
                                 retryReason: global::System.String.Empty,
                                 cancellationToken: __effectiveCancellationToken)).ConfigureAwait(false);
                 }
+                            // The entry belongs to a model config, and the caller can't edit model configs.
+                            if ((int)__response.StatusCode == 403)
+                            {
+                                string? __content_403 = null;
+                                global::System.Exception? __exception_403 = null;
+                                global::LangSmith.ProblemDetails? __value_403 = null;
+                                try
+                                {
+                                    if (__effectiveReadResponseAsString)
+                                    {
+                                        __content_403 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
+                                        __value_403 = __content_403 is not { Length: > 0 } ? null : global::LangSmith.ProblemDetails.FromJson(__content_403, JsonSerializerContext);
+                                    }
+                                    else
+                                    {
+                                        __content_403 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
+
+                                        __value_403 = __content_403 is not { Length: > 0 } ? null : global::LangSmith.ProblemDetails.FromJson(__content_403, JsonSerializerContext);
+                                    }
+                                }
+                                catch (global::System.Exception __ex)
+                                {
+                                    __exception_403 = __ex;
+                                }
+
+
+                                throw global::LangSmith.ApiException<global::LangSmith.ProblemDetails>.Create(
+                                    statusCode: __response.StatusCode,
+                                    message: __content_403 is { Length: > 0 } ? __content_403 : __response.ReasonPhrase ?? string.Empty,
+                                    innerException: __exception_403,
+                                    responseBody: __content_403,
+                                    responseObject: __value_403,
+                                    responseHeaders: global::System.Linq.Enumerable.ToDictionary(
+                                        __response.Headers,
+                                        h => h.Key,
+                                        h => h.Value));
+                            }
                             // Validation Error
                             if ((int)__response.StatusCode == 422)
                             {
