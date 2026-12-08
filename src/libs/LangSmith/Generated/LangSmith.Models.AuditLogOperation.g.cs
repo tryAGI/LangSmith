@@ -91,6 +91,10 @@ namespace LangSmith
         /// <summary>
         ///
         /// </summary>
+        CancelTasksetBuild,
+        /// <summary>
+        ///
+        /// </summary>
         CancelTasksetRun,
         /// <summary>
         ///
@@ -447,6 +451,14 @@ namespace LangSmith
         /// <summary>
         ///
         /// </summary>
+        CreateRedTeamRun,
+        /// <summary>
+        ///
+        /// </summary>
+        CreateRedTeamTarget,
+        /// <summary>
+        ///
+        /// </summary>
         CreateRedactionRule,
         /// <summary>
         ///
@@ -528,6 +540,10 @@ namespace LangSmith
         ///
         /// </summary>
         CreateTaskset,
+        /// <summary>
+        ///
+        /// </summary>
+        CreateTasksetBuildReply,
         /// <summary>
         ///
         /// </summary>
@@ -1783,6 +1799,14 @@ namespace LangSmith
         /// <summary>
         ///
         /// </summary>
+        ResolveTasksetBuildBlocker,
+        /// <summary>
+        ///
+        /// </summary>
+        ResolveTasksetBuildFlag,
+        /// <summary>
+        ///
+        /// </summary>
         RetireSandboxCluster,
         /// <summary>
         ///
@@ -2434,6 +2458,7 @@ namespace LangSmith
                 AuditLogOperation.BulkDeleteEvaluators => "bulk_delete_evaluators",
                 AuditLogOperation.CancelBulkExport => "cancel_bulk_export",
                 AuditLogOperation.CancelDeploymentRuns => "cancel_deployment_runs",
+                AuditLogOperation.CancelTasksetBuild => "cancel_taskset_build",
                 AuditLogOperation.CancelTasksetRun => "cancel_taskset_run",
                 AuditLogOperation.CaptureSandboxSnapshot => "capture_sandbox_snapshot",
                 AuditLogOperation.ClaimPendingOrganizationInvite => "claim_pending_organization_invite",
@@ -2523,6 +2548,8 @@ namespace LangSmith
                 AuditLogOperation.CreatePromptCanvasQuickAction => "create_prompt_canvas_quick_action",
                 AuditLogOperation.CreatePromptWebhook => "create_prompt_webhook",
                 AuditLogOperation.CreateProvisionedSaasOrg => "create_provisioned_saas_org",
+                AuditLogOperation.CreateRedTeamRun => "create_red_team_run",
+                AuditLogOperation.CreateRedTeamTarget => "create_red_team_target",
                 AuditLogOperation.CreateRedactionRule => "create_redaction_rule",
                 AuditLogOperation.CreateResourceGrant => "create_resource_grant",
                 AuditLogOperation.CreateRole => "create_role",
@@ -2544,6 +2571,7 @@ namespace LangSmith
                 AuditLogOperation.CreateTagValue => "create_tag_value",
                 AuditLogOperation.CreateTagging => "create_tagging",
                 AuditLogOperation.CreateTaskset => "create_taskset",
+                AuditLogOperation.CreateTasksetBuildReply => "create_taskset_build_reply",
                 AuditLogOperation.CreateTasksetRun => "create_taskset_run",
                 AuditLogOperation.CreateTasksetTask => "create_taskset_task",
                 AuditLogOperation.CreateTasksetTaskVersion => "create_taskset_task_version",
@@ -2857,6 +2885,8 @@ namespace LangSmith
                 AuditLogOperation.RenameFilterView => "rename_filter_view",
                 AuditLogOperation.ResolveAgentAuthAgent => "resolve_agent_auth_agent",
                 AuditLogOperation.ResolveAnnotationQueueRun => "resolve_annotation_queue_run",
+                AuditLogOperation.ResolveTasksetBuildBlocker => "resolve_taskset_build_blocker",
+                AuditLogOperation.ResolveTasksetBuildFlag => "resolve_taskset_build_flag",
                 AuditLogOperation.RetireSandboxCluster => "retire_sandbox_cluster",
                 AuditLogOperation.RevokeOauthGrant => "revoke_oauth_grant",
                 AuditLogOperation.RevokePersonalAccessToken => "revoke_personal_access_token",
@@ -3042,6 +3072,7 @@ namespace LangSmith
                 "bulk_delete_evaluators" => AuditLogOperation.BulkDeleteEvaluators,
                 "cancel_bulk_export" => AuditLogOperation.CancelBulkExport,
                 "cancel_deployment_runs" => AuditLogOperation.CancelDeploymentRuns,
+                "cancel_taskset_build" => AuditLogOperation.CancelTasksetBuild,
                 "cancel_taskset_run" => AuditLogOperation.CancelTasksetRun,
                 "capture_sandbox_snapshot" => AuditLogOperation.CaptureSandboxSnapshot,
                 "claim_pending_organization_invite" => AuditLogOperation.ClaimPendingOrganizationInvite,
@@ -3131,6 +3162,8 @@ namespace LangSmith
                 "create_prompt_canvas_quick_action" => AuditLogOperation.CreatePromptCanvasQuickAction,
                 "create_prompt_webhook" => AuditLogOperation.CreatePromptWebhook,
                 "create_provisioned_saas_org" => AuditLogOperation.CreateProvisionedSaasOrg,
+                "create_red_team_run" => AuditLogOperation.CreateRedTeamRun,
+                "create_red_team_target" => AuditLogOperation.CreateRedTeamTarget,
                 "create_redaction_rule" => AuditLogOperation.CreateRedactionRule,
                 "create_resource_grant" => AuditLogOperation.CreateResourceGrant,
                 "create_role" => AuditLogOperation.CreateRole,
@@ -3152,6 +3185,7 @@ namespace LangSmith
                 "create_tag_value" => AuditLogOperation.CreateTagValue,
                 "create_tagging" => AuditLogOperation.CreateTagging,
                 "create_taskset" => AuditLogOperation.CreateTaskset,
+                "create_taskset_build_reply" => AuditLogOperation.CreateTasksetBuildReply,
                 "create_taskset_run" => AuditLogOperation.CreateTasksetRun,
                 "create_taskset_task" => AuditLogOperation.CreateTasksetTask,
                 "create_taskset_task_version" => AuditLogOperation.CreateTasksetTaskVersion,
@@ -3465,6 +3499,8 @@ namespace LangSmith
                 "rename_filter_view" => AuditLogOperation.RenameFilterView,
                 "resolve_agent_auth_agent" => AuditLogOperation.ResolveAgentAuthAgent,
                 "resolve_annotation_queue_run" => AuditLogOperation.ResolveAnnotationQueueRun,
+                "resolve_taskset_build_blocker" => AuditLogOperation.ResolveTasksetBuildBlocker,
+                "resolve_taskset_build_flag" => AuditLogOperation.ResolveTasksetBuildFlag,
                 "retire_sandbox_cluster" => AuditLogOperation.RetireSandboxCluster,
                 "revoke_oauth_grant" => AuditLogOperation.RevokeOauthGrant,
                 "revoke_personal_access_token" => AuditLogOperation.RevokePersonalAccessToken,
