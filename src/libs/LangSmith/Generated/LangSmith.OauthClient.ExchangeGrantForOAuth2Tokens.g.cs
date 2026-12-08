@@ -206,6 +206,22 @@ namespace LangSmith
                                     name: "\"refresh_token\"");
 
                             }
+                            if (request.ClientAssertionType != default)
+                            {
+
+                                __httpRequestContent.Add(
+                                    content: new global::System.Net.Http.StringContent(request.ClientAssertionType ?? string.Empty),
+                                    name: "\"client_assertion_type\"");
+
+                            }
+                            if (request.ClientAssertion != default)
+                            {
+
+                                __httpRequestContent.Add(
+                                    content: new global::System.Net.Http.StringContent(request.ClientAssertion ?? string.Empty),
+                                    name: "\"client_assertion\"");
+
+                            }
 
                             __httpRequest.Content = __httpRequestContent;
 
@@ -594,6 +610,12 @@ namespace LangSmith
         /// <param name="refreshToken">
         /// Refresh token (refresh_token grant)
         /// </param>
+        /// <param name="clientAssertionType">
+        /// Client assertion type for clients that authenticate with a JWT (urn:ietf:params:oauth:client-assertion-type:jwt-bearer). client_id is still required and identifies the client the assertion must match.
+        /// </param>
+        /// <param name="clientAssertion">
+        /// Client assertion JWT. Sent with client_id, not instead of it.
+        /// </param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::System.InvalidOperationException"></exception>
@@ -605,6 +627,8 @@ namespace LangSmith
             string? redirectUri = default,
             string? deviceCode = default,
             string? refreshToken = default,
+            string? clientAssertionType = default,
+            string? clientAssertion = default,
             global::LangSmith.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
         {
@@ -617,6 +641,8 @@ namespace LangSmith
                 RedirectUri = redirectUri,
                 DeviceCode = deviceCode,
                 RefreshToken = refreshToken,
+                ClientAssertionType = clientAssertionType,
+                ClientAssertion = clientAssertion,
             };
 
             return await ExchangeGrantForOAuth2TokensAsync(

@@ -53,6 +53,18 @@ namespace LangSmith
         public string? RefreshToken { get; set; }
 
         /// <summary>
+        /// Client assertion type for clients that authenticate with a JWT (urn:ietf:params:oauth:client-assertion-type:jwt-bearer). client_id is still required and identifies the client the assertion must match.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("client_assertion_type")]
+        public string? ClientAssertionType { get; set; }
+
+        /// <summary>
+        /// Client assertion JWT. Sent with client_id, not instead of it.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("client_assertion")]
+        public string? ClientAssertion { get; set; }
+
+        /// <summary>
         /// Additional properties that are not explicitly defined in the schema
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -82,6 +94,12 @@ namespace LangSmith
         /// <param name="refreshToken">
         /// Refresh token (refresh_token grant)
         /// </param>
+        /// <param name="clientAssertionType">
+        /// Client assertion type for clients that authenticate with a JWT (urn:ietf:params:oauth:client-assertion-type:jwt-bearer). client_id is still required and identifies the client the assertion must match.
+        /// </param>
+        /// <param name="clientAssertion">
+        /// Client assertion JWT. Sent with client_id, not instead of it.
+        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
@@ -92,7 +110,9 @@ namespace LangSmith
             string? codeVerifier,
             string? redirectUri,
             string? deviceCode,
-            string? refreshToken)
+            string? refreshToken,
+            string? clientAssertionType,
+            string? clientAssertion)
         {
             this.GrantType = grantType ?? throw new global::System.ArgumentNullException(nameof(grantType));
             this.ClientId = clientId ?? throw new global::System.ArgumentNullException(nameof(clientId));
@@ -101,6 +121,8 @@ namespace LangSmith
             this.RedirectUri = redirectUri;
             this.DeviceCode = deviceCode;
             this.RefreshToken = refreshToken;
+            this.ClientAssertionType = clientAssertionType;
+            this.ClientAssertion = clientAssertion;
         }
 
         /// <summary>
