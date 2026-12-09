@@ -15,7 +15,7 @@ namespace LangSmith
         public global::LangSmith.SandboxapiGitMountRefSpec? Ref { get; set; }
 
         /// <summary>
-        ///
+        /// RefreshIntervalSeconds is equivalent to the mount's refresh_interval_seconds. Set only one of the two.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("refresh_interval_seconds")]
         public int? RefreshIntervalSeconds { get; set; }
@@ -38,7 +38,9 @@ namespace LangSmith
         /// </summary>
         /// <param name="remoteUrl"></param>
         /// <param name="ref"></param>
-        /// <param name="refreshIntervalSeconds"></param>
+        /// <param name="refreshIntervalSeconds">
+        /// RefreshIntervalSeconds is equivalent to the mount's refresh_interval_seconds. Set only one of the two.
+        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif

@@ -43,6 +43,10 @@ namespace LangSmith
         /// <summary>
         ///
         /// </summary>
+        AnnotationQueuesExport,
+        /// <summary>
+        ///
+        /// </summary>
         AnnotationQueuesRead,
         /// <summary>
         ///
@@ -758,6 +762,7 @@ namespace LangSmith
                 AuthzInternalPermission.AgentAuthCredentialsUse => "agent-auth-credentials:use",
                 AuthzInternalPermission.AnnotationQueuesCreate => "annotation-queues:create",
                 AuthzInternalPermission.AnnotationQueuesDelete => "annotation-queues:delete",
+                AuthzInternalPermission.AnnotationQueuesExport => "annotation-queues:export",
                 AuthzInternalPermission.AnnotationQueuesRead => "annotation-queues:read",
                 AuthzInternalPermission.AnnotationQueuesUpdate => "annotation-queues:update",
                 AuthzInternalPermission.BulkExportsManage => "bulk-exports:manage",
@@ -950,6 +955,7 @@ namespace LangSmith
                 "agent-auth-credentials:use" => AuthzInternalPermission.AgentAuthCredentialsUse,
                 "annotation-queues:create" => AuthzInternalPermission.AnnotationQueuesCreate,
                 "annotation-queues:delete" => AuthzInternalPermission.AnnotationQueuesDelete,
+                "annotation-queues:export" => AuthzInternalPermission.AnnotationQueuesExport,
                 "annotation-queues:read" => AuthzInternalPermission.AnnotationQueuesRead,
                 "annotation-queues:update" => AuthzInternalPermission.AnnotationQueuesUpdate,
                 "bulk-exports:manage" => AuthzInternalPermission.BulkExportsManage,

@@ -51,6 +51,12 @@ namespace LangSmith
         public required global::System.Collections.Generic.IList<global::System.Guid> DefaultWorkspaceIds { get; set; }
 
         /// <summary>
+        /// Organization role JIT provisioning gives new members. Null means Organization User.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("default_organization_role_id")]
+        public global::System.Guid? DefaultOrganizationRoleId { get; set; }
+
+        /// <summary>
         ///
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("metadata_url")]
@@ -139,6 +145,9 @@ namespace LangSmith
         /// <param name="providerType">
         /// Default Value: saml
         /// </param>
+        /// <param name="defaultOrganizationRoleId">
+        /// Organization role JIT provisioning gives new members. Null means Organization User.
+        /// </param>
         /// <param name="metadataUrl"></param>
         /// <param name="metadataXml"></param>
         /// <param name="oidcIssuerUrl"></param>
@@ -169,6 +178,7 @@ namespace LangSmith
             global::System.Guid defaultWorkspaceRoleId,
             global::System.Collections.Generic.IList<global::System.Guid> defaultWorkspaceIds,
             global::LangSmith.SSOProviderType? providerType,
+            global::System.Guid? defaultOrganizationRoleId,
             string? metadataUrl,
             string? metadataXml,
             string? oidcIssuerUrl,
@@ -188,6 +198,7 @@ namespace LangSmith
             this.ProviderType = providerType;
             this.DefaultWorkspaceRoleId = defaultWorkspaceRoleId;
             this.DefaultWorkspaceIds = defaultWorkspaceIds ?? throw new global::System.ArgumentNullException(nameof(defaultWorkspaceIds));
+            this.DefaultOrganizationRoleId = defaultOrganizationRoleId;
             this.MetadataUrl = metadataUrl;
             this.MetadataXml = metadataXml;
             this.OidcIssuerUrl = oidcIssuerUrl;

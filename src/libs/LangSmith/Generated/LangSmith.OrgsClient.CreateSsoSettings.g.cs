@@ -491,6 +491,9 @@ namespace LangSmith
         /// </summary>
         /// <param name="defaultWorkspaceRoleId"></param>
         /// <param name="defaultWorkspaceIds"></param>
+        /// <param name="defaultOrganizationRoleId">
+        /// Organization role JIT provisioning gives new members: a built-in or custom organization role other than Organization Admin or Organization Operator. Omit it for Organization User.
+        /// </param>
         /// <param name="metadataXml"></param>
         /// <param name="metadataUrl"></param>
         /// <param name="attributeMapping"></param>
@@ -512,6 +515,7 @@ namespace LangSmith
         public async global::System.Threading.Tasks.Task<global::LangSmith.SSOProvider> CreateSsoSettingsAsync(
             global::System.Guid defaultWorkspaceRoleId,
             global::System.Collections.Generic.IList<global::System.Guid> defaultWorkspaceIds,
+            global::System.Guid? defaultOrganizationRoleId = default,
             string? metadataXml = default,
             string? metadataUrl = default,
             global::LangSmith.SupabaseAttributeMapping? attributeMapping = default,
@@ -526,6 +530,7 @@ namespace LangSmith
             {
                 DefaultWorkspaceRoleId = defaultWorkspaceRoleId,
                 DefaultWorkspaceIds = defaultWorkspaceIds,
+                DefaultOrganizationRoleId = defaultOrganizationRoleId,
                 MetadataXml = metadataXml,
                 MetadataUrl = metadataUrl,
                 AttributeMapping = attributeMapping,
