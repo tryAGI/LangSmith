@@ -34,6 +34,12 @@ namespace LangSmith
         public string? MaintenanceWindow { get; set; }
 
         /// <summary>
+        /// SandboxHosts changes the sandbox host pool size. AWS only; fails when sandboxes are off. Omitted fields keep their value.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("sandbox_hosts")]
+        public global::LangSmith.DataPlanesUpdateDataPlaneSandboxHostSettings? SandboxHosts { get; set; }
+
+        /// <summary>
         /// TTL changes blob retention. Not supported for GCP data planes. Omitted fields keep their value.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("ttl")]
@@ -61,6 +67,9 @@ namespace LangSmith
         /// <param name="maintenanceWindow">
         /// MaintenanceWindow is a weekly UTC window such as sun:02:00-sun:04:00, starting on the hour. It lasts 2 hours on AWS and GCP, or 4 hours on Azure.
         /// </param>
+        /// <param name="sandboxHosts">
+        /// SandboxHosts changes the sandbox host pool size. AWS only; fails when sandboxes are off. Omitted fields keep their value.
+        /// </param>
         /// <param name="ttl">
         /// TTL changes blob retention. Not supported for GCP data planes. Omitted fields keep their value.
         /// </param>
@@ -72,12 +81,14 @@ namespace LangSmith
             global::LangSmith.DataPlanesUpdateDataPlaneFleetOIDCSettings? fleetOidc,
             global::LangSmith.DataPlanesDataPlaneIngressSettings? ingress,
             string? maintenanceWindow,
+            global::LangSmith.DataPlanesUpdateDataPlaneSandboxHostSettings? sandboxHosts,
             global::LangSmith.DataPlanesUpdateDataPlaneTTLSettings? ttl)
         {
             this.Firewall = firewall;
             this.FleetOidc = fleetOidc;
             this.Ingress = ingress;
             this.MaintenanceWindow = maintenanceWindow;
+            this.SandboxHosts = sandboxHosts;
             this.Ttl = ttl;
         }
 
