@@ -69,6 +69,12 @@ namespace LangSmith
         public string? Region { get; set; }
 
         /// <summary>
+        /// SandboxHosts sizes the pool of hosts that run sandboxes. AWS only; omitted when sandboxes are off.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("sandbox_hosts")]
+        public global::LangSmith.DataPlanesDataPlaneSandboxHostSettings? SandboxHosts { get; set; }
+
+        /// <summary>
         ///
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("status")]
@@ -112,6 +118,9 @@ namespace LangSmith
         /// <param name="name"></param>
         /// <param name="provisioningSettings"></param>
         /// <param name="region"></param>
+        /// <param name="sandboxHosts">
+        /// SandboxHosts sizes the pool of hosts that run sandboxes. AWS only; omitted when sandboxes are off.
+        /// </param>
         /// <param name="status"></param>
         /// <param name="statusUpdatedAt"></param>
         /// <param name="ttl"></param>
@@ -130,6 +139,7 @@ namespace LangSmith
             string? name,
             global::LangSmith.DataPlanesDataPlaneProvisioningSettings? provisioningSettings,
             string? region,
+            global::LangSmith.DataPlanesDataPlaneSandboxHostSettings? sandboxHosts,
             global::LangSmith.DataPlanesStatus? status,
             string? statusUpdatedAt,
             global::LangSmith.DataPlanesDataPlaneTTLSettings? ttl,
@@ -145,6 +155,7 @@ namespace LangSmith
             this.Name = name;
             this.ProvisioningSettings = provisioningSettings;
             this.Region = region;
+            this.SandboxHosts = sandboxHosts;
             this.Status = status;
             this.StatusUpdatedAt = statusUpdatedAt;
             this.Ttl = ttl;

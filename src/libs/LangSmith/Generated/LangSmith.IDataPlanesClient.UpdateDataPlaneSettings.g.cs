@@ -52,6 +52,9 @@ namespace LangSmith
         /// <param name="maintenanceWindow">
         /// MaintenanceWindow is a weekly UTC window such as sun:02:00-sun:04:00, starting on the hour. It lasts 2 hours on AWS and GCP, or 4 hours on Azure.
         /// </param>
+        /// <param name="sandboxHosts">
+        /// SandboxHosts changes the sandbox host pool size. AWS only; fails when sandboxes are off. Omitted fields keep their value.
+        /// </param>
         /// <param name="ttl">
         /// TTL changes blob retention. Not supported for GCP data planes. Omitted fields keep their value.
         /// </param>
@@ -64,6 +67,7 @@ namespace LangSmith
             global::LangSmith.DataPlanesUpdateDataPlaneFleetOIDCSettings? fleetOidc = default,
             global::LangSmith.DataPlanesDataPlaneIngressSettings? ingress = default,
             string? maintenanceWindow = default,
+            global::LangSmith.DataPlanesUpdateDataPlaneSandboxHostSettings? sandboxHosts = default,
             global::LangSmith.DataPlanesUpdateDataPlaneTTLSettings? ttl = default,
             global::LangSmith.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default);

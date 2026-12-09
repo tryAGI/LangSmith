@@ -91,6 +91,10 @@ namespace LangSmith
         /// <summary>
         ///
         /// </summary>
+        CancelRedTeamRun,
+        /// <summary>
+        ///
+        /// </summary>
         CancelTasksetBuild,
         /// <summary>
         ///
@@ -1707,6 +1711,10 @@ namespace LangSmith
         /// <summary>
         ///
         /// </summary>
+        ReadFleetAgentWithOversight,
+        /// <summary>
+        ///
+        /// </summary>
         ReadModelPriceMap,
         /// <summary>
         ///
@@ -2458,6 +2466,7 @@ namespace LangSmith
                 AuditLogOperation.BulkDeleteEvaluators => "bulk_delete_evaluators",
                 AuditLogOperation.CancelBulkExport => "cancel_bulk_export",
                 AuditLogOperation.CancelDeploymentRuns => "cancel_deployment_runs",
+                AuditLogOperation.CancelRedTeamRun => "cancel_red_team_run",
                 AuditLogOperation.CancelTasksetBuild => "cancel_taskset_build",
                 AuditLogOperation.CancelTasksetRun => "cancel_taskset_run",
                 AuditLogOperation.CaptureSandboxSnapshot => "capture_sandbox_snapshot",
@@ -2862,6 +2871,7 @@ namespace LangSmith
                 AuditLogOperation.ReadExamples => "read_examples",
                 AuditLogOperation.ReadFeedback => "read_feedback",
                 AuditLogOperation.ReadFeedbacks => "read_feedbacks",
+                AuditLogOperation.ReadFleetAgentWithOversight => "read_fleet_agent_with_oversight",
                 AuditLogOperation.ReadModelPriceMap => "read_model_price_map",
                 AuditLogOperation.ReadOrgEncryptedSecrets => "read_org_encrypted_secrets",
                 AuditLogOperation.ReadRoleAccessPolicies => "read_role_access_policies",
@@ -3072,6 +3082,7 @@ namespace LangSmith
                 "bulk_delete_evaluators" => AuditLogOperation.BulkDeleteEvaluators,
                 "cancel_bulk_export" => AuditLogOperation.CancelBulkExport,
                 "cancel_deployment_runs" => AuditLogOperation.CancelDeploymentRuns,
+                "cancel_red_team_run" => AuditLogOperation.CancelRedTeamRun,
                 "cancel_taskset_build" => AuditLogOperation.CancelTasksetBuild,
                 "cancel_taskset_run" => AuditLogOperation.CancelTasksetRun,
                 "capture_sandbox_snapshot" => AuditLogOperation.CaptureSandboxSnapshot,
@@ -3476,6 +3487,7 @@ namespace LangSmith
                 "read_examples" => AuditLogOperation.ReadExamples,
                 "read_feedback" => AuditLogOperation.ReadFeedback,
                 "read_feedbacks" => AuditLogOperation.ReadFeedbacks,
+                "read_fleet_agent_with_oversight" => AuditLogOperation.ReadFleetAgentWithOversight,
                 "read_model_price_map" => AuditLogOperation.ReadModelPriceMap,
                 "read_org_encrypted_secrets" => AuditLogOperation.ReadOrgEncryptedSecrets,
                 "read_role_access_policies" => AuditLogOperation.ReadRoleAccessPolicies,
