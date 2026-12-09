@@ -501,6 +501,9 @@ namespace LangSmith
         /// <param name="id"></param>
         /// <param name="defaultWorkspaceRoleId"></param>
         /// <param name="defaultWorkspaceIds"></param>
+        /// <param name="defaultOrganizationRoleId">
+        /// Organization role JIT provisioning gives new members: a built-in or custom organization role other than Organization Admin or Organization Operator. Null resets it to Organization User.
+        /// </param>
         /// <param name="metadataUrl"></param>
         /// <param name="metadataXml"></param>
         /// <param name="ssoGroupsEnabled"></param>
@@ -515,6 +518,7 @@ namespace LangSmith
             global::System.Guid id,
             global::System.Guid? defaultWorkspaceRoleId = default,
             global::System.Collections.Generic.IList<global::System.Guid>? defaultWorkspaceIds = default,
+            global::System.Guid? defaultOrganizationRoleId = default,
             string? metadataUrl = default,
             string? metadataXml = default,
             bool? ssoGroupsEnabled = default,
@@ -529,6 +533,7 @@ namespace LangSmith
             {
                 DefaultWorkspaceRoleId = defaultWorkspaceRoleId,
                 DefaultWorkspaceIds = defaultWorkspaceIds,
+                DefaultOrganizationRoleId = defaultOrganizationRoleId,
                 MetadataUrl = metadataUrl,
                 MetadataXml = metadataXml,
                 SsoGroupsEnabled = ssoGroupsEnabled,

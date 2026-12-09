@@ -21,6 +21,12 @@ namespace LangSmith
         public global::System.Collections.Generic.IList<global::System.Guid>? DefaultWorkspaceIds { get; set; }
 
         /// <summary>
+        /// Organization role JIT provisioning gives new members: a built-in or custom organization role other than Organization Admin or Organization Operator. Null resets it to Organization User.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("default_organization_role_id")]
+        public global::System.Guid? DefaultOrganizationRoleId { get; set; }
+
+        /// <summary>
         ///
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("metadata_url")]
@@ -73,6 +79,9 @@ namespace LangSmith
         /// </summary>
         /// <param name="defaultWorkspaceRoleId"></param>
         /// <param name="defaultWorkspaceIds"></param>
+        /// <param name="defaultOrganizationRoleId">
+        /// Organization role JIT provisioning gives new members: a built-in or custom organization role other than Organization Admin or Organization Operator. Null resets it to Organization User.
+        /// </param>
         /// <param name="metadataUrl"></param>
         /// <param name="metadataXml"></param>
         /// <param name="ssoGroupsEnabled"></param>
@@ -86,6 +95,7 @@ namespace LangSmith
         public SSOSettingsUpdate(
             global::System.Guid? defaultWorkspaceRoleId,
             global::System.Collections.Generic.IList<global::System.Guid>? defaultWorkspaceIds,
+            global::System.Guid? defaultOrganizationRoleId,
             string? metadataUrl,
             string? metadataXml,
             bool? ssoGroupsEnabled,
@@ -96,6 +106,7 @@ namespace LangSmith
         {
             this.DefaultWorkspaceRoleId = defaultWorkspaceRoleId;
             this.DefaultWorkspaceIds = defaultWorkspaceIds;
+            this.DefaultOrganizationRoleId = defaultOrganizationRoleId;
             this.MetadataUrl = metadataUrl;
             this.MetadataXml = metadataXml;
             this.SsoGroupsEnabled = ssoGroupsEnabled;

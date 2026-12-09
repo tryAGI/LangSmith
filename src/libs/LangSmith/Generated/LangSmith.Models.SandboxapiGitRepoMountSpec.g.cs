@@ -36,6 +36,13 @@ namespace LangSmith
         public bool? ReadOnly { get; set; }
 
         /// <summary>
+        /// RefreshIntervalSeconds is the longest a bucket or git mount goes without picking up a change made at its source, such as an object another client added to the bucket.<br/>
+        /// Defaults to 300 for bucket mounts and 30 for git mounts. A bucket mount lists each directory it reads again once per interval, so a short interval on a very large directory slows access to it.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("refresh_interval_seconds")]
+        public int? RefreshIntervalSeconds { get; set; }
+
+        /// <summary>
         ///
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
@@ -57,6 +64,10 @@ namespace LangSmith
         /// <param name="mountPath"></param>
         /// <param name="type"></param>
         /// <param name="readOnly"></param>
+        /// <param name="refreshIntervalSeconds">
+        /// RefreshIntervalSeconds is the longest a bucket or git mount goes without picking up a change made at its source, such as an object another client added to the bucket.<br/>
+        /// Defaults to 300 for bucket mounts and 30 for git mounts. A bucket mount lists each directory it reads again once per interval, so a short interval on a very large directory slows access to it.
+        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
@@ -65,12 +76,14 @@ namespace LangSmith
             string id,
             string mountPath,
             global::LangSmith.SandboxapiMountKind type,
-            bool? readOnly)
+            bool? readOnly,
+            int? refreshIntervalSeconds)
         {
             this.Git = git ?? throw new global::System.ArgumentNullException(nameof(git));
             this.Id = id ?? throw new global::System.ArgumentNullException(nameof(id));
             this.MountPath = mountPath ?? throw new global::System.ArgumentNullException(nameof(mountPath));
             this.ReadOnly = readOnly;
+            this.RefreshIntervalSeconds = refreshIntervalSeconds;
             this.Type = type;
         }
 
