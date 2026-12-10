@@ -100,6 +100,12 @@ namespace LangSmith
         public bool? CanUsePerResourceGrants { get; set; }
 
         /// <summary>
+        /// Default Value: false
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("can_use_approvals")]
+        public bool? CanUseApprovals { get; set; }
+
+        /// <summary>
         /// Default Value: true
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("can_add_seats")]
@@ -598,6 +604,9 @@ namespace LangSmith
         /// <param name="canUsePerResourceGrants">
         /// Default Value: false
         /// </param>
+        /// <param name="canUseApprovals">
+        /// Default Value: false
+        /// </param>
         /// <param name="canAddSeats">
         /// Default Value: true
         /// </param>
@@ -829,6 +838,7 @@ namespace LangSmith
             bool? canUseAuditLogs,
             bool? canUseTeams,
             bool? canUsePerResourceGrants,
+            bool? canUseApprovals,
             bool? canAddSeats,
             string? startupPlanApprovalDate,
             string? partnerPlanApprovalDate,
@@ -920,6 +930,7 @@ namespace LangSmith
             this.CanUseAuditLogs = canUseAuditLogs;
             this.CanUseTeams = canUseTeams;
             this.CanUsePerResourceGrants = canUsePerResourceGrants;
+            this.CanUseApprovals = canUseApprovals;
             this.CanAddSeats = canAddSeats;
             this.StartupPlanApprovalDate = startupPlanApprovalDate;
             this.PartnerPlanApprovalDate = partnerPlanApprovalDate;

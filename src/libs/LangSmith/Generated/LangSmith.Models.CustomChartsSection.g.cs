@@ -42,6 +42,12 @@ namespace LangSmith
         public global::System.Guid? SessionId { get; set; }
 
         /// <summary>
+        /// Display name of the dashboard creator, when visible.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("created_by")]
+        public string? CreatedBy { get; set; }
+
+        /// <summary>
         ///
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("charts")]
@@ -75,6 +81,9 @@ namespace LangSmith
         /// <param name="description"></param>
         /// <param name="index"></param>
         /// <param name="sessionId"></param>
+        /// <param name="createdBy">
+        /// Display name of the dashboard creator, when visible.
+        /// </param>
         /// <param name="subSections"></param>
         /// <param name="layout"></param>
 #if NET7_0_OR_GREATER
@@ -87,6 +96,7 @@ namespace LangSmith
             string? description,
             int? index,
             global::System.Guid? sessionId,
+            string? createdBy,
             global::System.Collections.Generic.IList<global::LangSmith.SingleCustomChartSubSectionResponse>? subSections,
             global::LangSmith.DashboardLayoutOutput? layout)
         {
@@ -95,6 +105,7 @@ namespace LangSmith
             this.Index = index;
             this.Id = id;
             this.SessionId = sessionId;
+            this.CreatedBy = createdBy;
             this.Charts = charts ?? throw new global::System.ArgumentNullException(nameof(charts));
             this.SubSections = subSections;
             this.Layout = layout;

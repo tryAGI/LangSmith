@@ -11,6 +11,10 @@ namespace LangSmith
         /// <summary>
         ///
         /// </summary>
+        AccessResourceWithOversight,
+        /// <summary>
+        ///
+        /// </summary>
         ActivateSandboxCluster,
         /// <summary>
         ///
@@ -216,6 +220,10 @@ namespace LangSmith
         ///
         /// </summary>
         CreateApiKey,
+        /// <summary>
+        ///
+        /// </summary>
+        CreateApprovalRule,
         /// <summary>
         ///
         /// </summary>
@@ -527,6 +535,10 @@ namespace LangSmith
         /// <summary>
         ///
         /// </summary>
+        CreateSimulation,
+        /// <summary>
+        ///
+        /// </summary>
         CreateSsoSettings,
         /// <summary>
         ///
@@ -668,6 +680,10 @@ namespace LangSmith
         ///
         /// </summary>
         DeleteApiKey,
+        /// <summary>
+        ///
+        /// </summary>
+        DeleteApprovalRule,
         /// <summary>
         ///
         /// </summary>
@@ -963,6 +979,10 @@ namespace LangSmith
         /// <summary>
         ///
         /// </summary>
+        DeleteSimulation,
+        /// <summary>
+        ///
+        /// </summary>
         DeleteSlackAppConfiguration,
         /// <summary>
         ///
@@ -1076,6 +1096,10 @@ namespace LangSmith
         ///
         /// </summary>
         DownloadDataset,
+        /// <summary>
+        ///
+        /// </summary>
+        DownloadSimulationBundle,
         /// <summary>
         ///
         /// </summary>
@@ -1352,6 +1376,10 @@ namespace LangSmith
         ///
         /// </summary>
         GetSharedTokens,
+        /// <summary>
+        ///
+        /// </summary>
+        GetSimulationFileContent,
         /// <summary>
         ///
         /// </summary>
@@ -1711,10 +1739,6 @@ namespace LangSmith
         /// <summary>
         ///
         /// </summary>
-        ReadFleetAgentWithOversight,
-        /// <summary>
-        ///
-        /// </summary>
         ReadModelPriceMap,
         /// <summary>
         ///
@@ -2008,6 +2032,10 @@ namespace LangSmith
         ///
         /// </summary>
         UpdateAnnotationQueueRun,
+        /// <summary>
+        ///
+        /// </summary>
+        UpdateApprovalRule,
         /// <summary>
         ///
         /// </summary>
@@ -2319,6 +2347,10 @@ namespace LangSmith
         /// <summary>
         ///
         /// </summary>
+        UpdateSimulation,
+        /// <summary>
+        ///
+        /// </summary>
         UpdateSsoLoginProtocol,
         /// <summary>
         ///
@@ -2446,6 +2478,7 @@ namespace LangSmith
         {
             return value switch
             {
+                AuditLogOperation.AccessResourceWithOversight => "access_resource_with_oversight",
                 AuditLogOperation.ActivateSandboxCluster => "activate_sandbox_cluster",
                 AuditLogOperation.AddAnnotationQueueReviewer => "add_annotation_queue_reviewer",
                 AuditLogOperation.AddBasicAuthUsersToOrg => "add_basic_auth_users_to_org",
@@ -2498,6 +2531,7 @@ namespace LangSmith
                 AuditLogOperation.CreateAnnotationQueueItemStatus => "create_annotation_queue_item_status",
                 AuditLogOperation.CreateAnnotationQueueRunStatus => "create_annotation_queue_run_status",
                 AuditLogOperation.CreateApiKey => "create_api_key",
+                AuditLogOperation.CreateApprovalRule => "create_approval_rule",
                 AuditLogOperation.CreateBulkExport => "create_bulk_export",
                 AuditLogOperation.CreateBulkExportDestination => "create_bulk_export_destination",
                 AuditLogOperation.CreateChannelSubscription => "create_channel_subscription",
@@ -2575,6 +2609,7 @@ namespace LangSmith
                 AuditLogOperation.CreateSelfHostedCustomer => "create_self_hosted_customer",
                 AuditLogOperation.CreateServiceAccount => "create_service_account",
                 AuditLogOperation.CreateServiceKey => "create_service_key",
+                AuditLogOperation.CreateSimulation => "create_simulation",
                 AuditLogOperation.CreateSsoSettings => "create_sso_settings",
                 AuditLogOperation.CreateTagKey => "create_tag_key",
                 AuditLogOperation.CreateTagValue => "create_tag_value",
@@ -2611,6 +2646,7 @@ namespace LangSmith
                 AuditLogOperation.DeleteAnnotationQueueRuns => "delete_annotation_queue_runs",
                 AuditLogOperation.DeleteAnnotationQueues => "delete_annotation_queues",
                 AuditLogOperation.DeleteApiKey => "delete_api_key",
+                AuditLogOperation.DeleteApprovalRule => "delete_approval_rule",
                 AuditLogOperation.DeleteBulkExportDestination => "delete_bulk_export_destination",
                 AuditLogOperation.DeleteChannelSubscription => "delete_channel_subscription",
                 AuditLogOperation.DeleteChart => "delete_chart",
@@ -2684,6 +2720,7 @@ namespace LangSmith
                 AuditLogOperation.DeleteScimUser => "delete_scim_user",
                 AuditLogOperation.DeleteServiceAccount => "delete_service_account",
                 AuditLogOperation.DeleteServiceKey => "delete_service_key",
+                AuditLogOperation.DeleteSimulation => "delete_simulation",
                 AuditLogOperation.DeleteSlackAppConfiguration => "delete_slack_app_configuration",
                 AuditLogOperation.DeleteSsoSettings => "delete_sso_settings",
                 AuditLogOperation.DeleteTagKey => "delete_tag_key",
@@ -2713,6 +2750,7 @@ namespace LangSmith
                 AuditLogOperation.DisconnectGatewayVendorAdminKey => "disconnect_gateway_vendor_admin_key",
                 AuditLogOperation.DownloadCustomAppSource => "download_custom_app_source",
                 AuditLogOperation.DownloadDataset => "download_dataset",
+                AuditLogOperation.DownloadSimulationBundle => "download_simulation_bundle",
                 AuditLogOperation.DownloadTasksetBundle => "download_taskset_bundle",
                 AuditLogOperation.DownloadTasksetRunArtifacts => "download_taskset_run_artifacts",
                 AuditLogOperation.EnableAgentEnvironment => "enable_agent_environment",
@@ -2782,6 +2820,7 @@ namespace LangSmith
                 AuditLogOperation.GetSelfHostedCustomer => "get_self_hosted_customer",
                 AuditLogOperation.GetSharedExamplesCount => "get_shared_examples_count",
                 AuditLogOperation.GetSharedTokens => "get_shared_tokens",
+                AuditLogOperation.GetSimulationFileContent => "get_simulation_file_content",
                 AuditLogOperation.GetSsoSettings => "get_sso_settings",
                 AuditLogOperation.GetSsoSettingsCurrent => "get_sso_settings_current",
                 AuditLogOperation.GetTagKey => "get_tag_key",
@@ -2871,7 +2910,6 @@ namespace LangSmith
                 AuditLogOperation.ReadExamples => "read_examples",
                 AuditLogOperation.ReadFeedback => "read_feedback",
                 AuditLogOperation.ReadFeedbacks => "read_feedbacks",
-                AuditLogOperation.ReadFleetAgentWithOversight => "read_fleet_agent_with_oversight",
                 AuditLogOperation.ReadModelPriceMap => "read_model_price_map",
                 AuditLogOperation.ReadOrgEncryptedSecrets => "read_org_encrypted_secrets",
                 AuditLogOperation.ReadRoleAccessPolicies => "read_role_access_policies",
@@ -2946,6 +2984,7 @@ namespace LangSmith
                 AuditLogOperation.UpdateAnnotationQueueItem => "update_annotation_queue_item",
                 AuditLogOperation.UpdateAnnotationQueueItemReview => "update_annotation_queue_item_review",
                 AuditLogOperation.UpdateAnnotationQueueRun => "update_annotation_queue_run",
+                AuditLogOperation.UpdateApprovalRule => "update_approval_rule",
                 AuditLogOperation.UpdateBasicAuthUser => "update_basic_auth_user",
                 AuditLogOperation.UpdateBulkExportDestination => "update_bulk_export_destination",
                 AuditLogOperation.UpdateBusinessInfo => "update_business_info",
@@ -3023,6 +3062,7 @@ namespace LangSmith
                 AuditLogOperation.UpdateSelfHostedCustomer => "update_self_hosted_customer",
                 AuditLogOperation.UpdateSelfHostedLicense => "update_self_hosted_license",
                 AuditLogOperation.UpdateServiceKey => "update_service_key",
+                AuditLogOperation.UpdateSimulation => "update_simulation",
                 AuditLogOperation.UpdateSsoLoginProtocol => "update_sso_login_protocol",
                 AuditLogOperation.UpdateSsoSettings => "update_sso_settings",
                 AuditLogOperation.UpdateTagKey => "update_tag_key",
@@ -3062,6 +3102,7 @@ namespace LangSmith
         {
             return value switch
             {
+                "access_resource_with_oversight" => AuditLogOperation.AccessResourceWithOversight,
                 "activate_sandbox_cluster" => AuditLogOperation.ActivateSandboxCluster,
                 "add_annotation_queue_reviewer" => AuditLogOperation.AddAnnotationQueueReviewer,
                 "add_basic_auth_users_to_org" => AuditLogOperation.AddBasicAuthUsersToOrg,
@@ -3114,6 +3155,7 @@ namespace LangSmith
                 "create_annotation_queue_item_status" => AuditLogOperation.CreateAnnotationQueueItemStatus,
                 "create_annotation_queue_run_status" => AuditLogOperation.CreateAnnotationQueueRunStatus,
                 "create_api_key" => AuditLogOperation.CreateApiKey,
+                "create_approval_rule" => AuditLogOperation.CreateApprovalRule,
                 "create_bulk_export" => AuditLogOperation.CreateBulkExport,
                 "create_bulk_export_destination" => AuditLogOperation.CreateBulkExportDestination,
                 "create_channel_subscription" => AuditLogOperation.CreateChannelSubscription,
@@ -3191,6 +3233,7 @@ namespace LangSmith
                 "create_self_hosted_customer" => AuditLogOperation.CreateSelfHostedCustomer,
                 "create_service_account" => AuditLogOperation.CreateServiceAccount,
                 "create_service_key" => AuditLogOperation.CreateServiceKey,
+                "create_simulation" => AuditLogOperation.CreateSimulation,
                 "create_sso_settings" => AuditLogOperation.CreateSsoSettings,
                 "create_tag_key" => AuditLogOperation.CreateTagKey,
                 "create_tag_value" => AuditLogOperation.CreateTagValue,
@@ -3227,6 +3270,7 @@ namespace LangSmith
                 "delete_annotation_queue_runs" => AuditLogOperation.DeleteAnnotationQueueRuns,
                 "delete_annotation_queues" => AuditLogOperation.DeleteAnnotationQueues,
                 "delete_api_key" => AuditLogOperation.DeleteApiKey,
+                "delete_approval_rule" => AuditLogOperation.DeleteApprovalRule,
                 "delete_bulk_export_destination" => AuditLogOperation.DeleteBulkExportDestination,
                 "delete_channel_subscription" => AuditLogOperation.DeleteChannelSubscription,
                 "delete_chart" => AuditLogOperation.DeleteChart,
@@ -3300,6 +3344,7 @@ namespace LangSmith
                 "delete_scim_user" => AuditLogOperation.DeleteScimUser,
                 "delete_service_account" => AuditLogOperation.DeleteServiceAccount,
                 "delete_service_key" => AuditLogOperation.DeleteServiceKey,
+                "delete_simulation" => AuditLogOperation.DeleteSimulation,
                 "delete_slack_app_configuration" => AuditLogOperation.DeleteSlackAppConfiguration,
                 "delete_sso_settings" => AuditLogOperation.DeleteSsoSettings,
                 "delete_tag_key" => AuditLogOperation.DeleteTagKey,
@@ -3329,6 +3374,7 @@ namespace LangSmith
                 "disconnect_gateway_vendor_admin_key" => AuditLogOperation.DisconnectGatewayVendorAdminKey,
                 "download_custom_app_source" => AuditLogOperation.DownloadCustomAppSource,
                 "download_dataset" => AuditLogOperation.DownloadDataset,
+                "download_simulation_bundle" => AuditLogOperation.DownloadSimulationBundle,
                 "download_taskset_bundle" => AuditLogOperation.DownloadTasksetBundle,
                 "download_taskset_run_artifacts" => AuditLogOperation.DownloadTasksetRunArtifacts,
                 "enable_agent_environment" => AuditLogOperation.EnableAgentEnvironment,
@@ -3398,6 +3444,7 @@ namespace LangSmith
                 "get_self_hosted_customer" => AuditLogOperation.GetSelfHostedCustomer,
                 "get_shared_examples_count" => AuditLogOperation.GetSharedExamplesCount,
                 "get_shared_tokens" => AuditLogOperation.GetSharedTokens,
+                "get_simulation_file_content" => AuditLogOperation.GetSimulationFileContent,
                 "get_sso_settings" => AuditLogOperation.GetSsoSettings,
                 "get_sso_settings_current" => AuditLogOperation.GetSsoSettingsCurrent,
                 "get_tag_key" => AuditLogOperation.GetTagKey,
@@ -3487,7 +3534,6 @@ namespace LangSmith
                 "read_examples" => AuditLogOperation.ReadExamples,
                 "read_feedback" => AuditLogOperation.ReadFeedback,
                 "read_feedbacks" => AuditLogOperation.ReadFeedbacks,
-                "read_fleet_agent_with_oversight" => AuditLogOperation.ReadFleetAgentWithOversight,
                 "read_model_price_map" => AuditLogOperation.ReadModelPriceMap,
                 "read_org_encrypted_secrets" => AuditLogOperation.ReadOrgEncryptedSecrets,
                 "read_role_access_policies" => AuditLogOperation.ReadRoleAccessPolicies,
@@ -3562,6 +3608,7 @@ namespace LangSmith
                 "update_annotation_queue_item" => AuditLogOperation.UpdateAnnotationQueueItem,
                 "update_annotation_queue_item_review" => AuditLogOperation.UpdateAnnotationQueueItemReview,
                 "update_annotation_queue_run" => AuditLogOperation.UpdateAnnotationQueueRun,
+                "update_approval_rule" => AuditLogOperation.UpdateApprovalRule,
                 "update_basic_auth_user" => AuditLogOperation.UpdateBasicAuthUser,
                 "update_bulk_export_destination" => AuditLogOperation.UpdateBulkExportDestination,
                 "update_business_info" => AuditLogOperation.UpdateBusinessInfo,
@@ -3639,6 +3686,7 @@ namespace LangSmith
                 "update_self_hosted_customer" => AuditLogOperation.UpdateSelfHostedCustomer,
                 "update_self_hosted_license" => AuditLogOperation.UpdateSelfHostedLicense,
                 "update_service_key" => AuditLogOperation.UpdateServiceKey,
+                "update_simulation" => AuditLogOperation.UpdateSimulation,
                 "update_sso_login_protocol" => AuditLogOperation.UpdateSsoLoginProtocol,
                 "update_sso_settings" => AuditLogOperation.UpdateSsoSettings,
                 "update_tag_key" => AuditLogOperation.UpdateTagKey,

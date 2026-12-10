@@ -48,6 +48,12 @@ namespace LangSmith
         public required global::System.Guid Id { get; set; }
 
         /// <summary>
+        /// Display name of the dashboard creator, when visible.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("created_by")]
+        public string? CreatedBy { get; set; }
+
+        /// <summary>
         ///
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("chart_count")]
@@ -82,6 +88,9 @@ namespace LangSmith
         /// Default Value: workspace
         /// </param>
         /// <param name="tenantId"></param>
+        /// <param name="createdBy">
+        /// Display name of the dashboard creator, when visible.
+        /// </param>
         /// <param name="chartCount"></param>
         /// <param name="createdAt"></param>
         /// <param name="modifiedAt"></param>
@@ -95,6 +104,7 @@ namespace LangSmith
             int? index,
             global::LangSmith.AccessScope? accessScope,
             global::System.Guid? tenantId,
+            string? createdBy,
             int? chartCount,
             global::System.DateTime? createdAt,
             global::System.DateTime? modifiedAt)
@@ -105,6 +115,7 @@ namespace LangSmith
             this.AccessScope = accessScope;
             this.TenantId = tenantId;
             this.Id = id;
+            this.CreatedBy = createdBy;
             this.ChartCount = chartCount;
             this.CreatedAt = createdAt;
             this.ModifiedAt = modifiedAt;
