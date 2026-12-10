@@ -16,7 +16,10 @@ namespace LangSmith
         public required global::System.Collections.Generic.IList<global::System.Guid> ProjectIds { get; set; }
 
         /// <summary>
-        /// Query is a single read-only SQL statement. Queries over runs need a start_time lower bound.
+        /// Query is a single read-only SQL statement in PostgreSQL-style syntax. Queries over runs need a `start_time` lower bound.<br/>
+        /// Read JSON fields such as metadata with `-&gt;` and `-&gt;&gt;`, e.g. `metadata-&gt;&gt;'key'`; `-&gt;&gt;` also reads JSON stored as text,<br/>
+        /// e.g. `(outputs-&gt;&gt;'content')-&gt;&gt;'status'`. Count conditionally with `count(*) FILTER (WHERE ...)`. inputs, outputs<br/>
+        /// and error can be selected but not used in conditions; match text in them with `SEARCH(column, 'text')` in `WHERE`.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("query")]
         [global::System.Text.Json.Serialization.JsonRequired]
@@ -35,7 +38,10 @@ namespace LangSmith
         /// ProjectIDs are the tracing projects the query can read.
         /// </param>
         /// <param name="query">
-        /// Query is a single read-only SQL statement. Queries over runs need a start_time lower bound.
+        /// Query is a single read-only SQL statement in PostgreSQL-style syntax. Queries over runs need a `start_time` lower bound.<br/>
+        /// Read JSON fields such as metadata with `-&gt;` and `-&gt;&gt;`, e.g. `metadata-&gt;&gt;'key'`; `-&gt;&gt;` also reads JSON stored as text,<br/>
+        /// e.g. `(outputs-&gt;&gt;'content')-&gt;&gt;'status'`. Count conditionally with `count(*) FILTER (WHERE ...)`. inputs, outputs<br/>
+        /// and error can be selected but not used in conditions; match text in them with `SEARCH(column, 'text')` in `WHERE`.
         /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
