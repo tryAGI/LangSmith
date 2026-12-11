@@ -15,6 +15,10 @@ namespace LangSmith
         /// <summary>
         ///
         /// </summary>
+        ActOnDeploymentOnBehalfOf,
+        /// <summary>
+        ///
+        /// </summary>
         ActivateSandboxCluster,
         /// <summary>
         ///
@@ -1823,6 +1827,10 @@ namespace LangSmith
         /// <summary>
         ///
         /// </summary>
+        RefreshRedTeamDiscovery,
+        /// <summary>
+        ///
+        /// </summary>
         RegisterMcpServerOauth,
         /// <summary>
         ///
@@ -1884,6 +1892,10 @@ namespace LangSmith
         ///
         /// </summary>
         RotateSandboxClusterSecret,
+        /// <summary>
+        ///
+        /// </summary>
+        RunDeploymentOnBehalfOf,
         /// <summary>
         ///
         /// </summary>
@@ -1980,6 +1992,10 @@ namespace LangSmith
         ///
         /// </summary>
         TestPromptWebhook,
+        /// <summary>
+        ///
+        /// </summary>
+        TestRedTeamConnection,
         /// <summary>
         ///
         /// </summary>
@@ -2140,6 +2156,10 @@ namespace LangSmith
         ///
         /// </summary>
         UpdateDeployment,
+        /// <summary>
+        ///
+        /// </summary>
+        UpdateDeploymentRunOnBehalfOf,
         /// <summary>
         ///
         /// </summary>
@@ -2543,6 +2563,7 @@ namespace LangSmith
             return value switch
             {
                 AuditLogOperation.AccessResourceWithOversight => "access_resource_with_oversight",
+                AuditLogOperation.ActOnDeploymentOnBehalfOf => "act_on_deployment_on_behalf_of",
                 AuditLogOperation.ActivateSandboxCluster => "activate_sandbox_cluster",
                 AuditLogOperation.AddAnnotationQueueReviewer => "add_annotation_queue_reviewer",
                 AuditLogOperation.AddBasicAuthUsersToOrg => "add_basic_auth_users_to_org",
@@ -2995,6 +3016,7 @@ namespace LangSmith
                 AuditLogOperation.ReadWorkspaceEncryptedSecrets => "read_workspace_encrypted_secrets",
                 AuditLogOperation.ReadWorkspaceSecrets => "read_workspace_secrets",
                 AuditLogOperation.RefreshMcpGatewayTools => "refresh_mcp_gateway_tools",
+                AuditLogOperation.RefreshRedTeamDiscovery => "refresh_red_team_discovery",
                 AuditLogOperation.RegisterMcpServerOauth => "register_mcp_server_oauth",
                 AuditLogOperation.RegisterSandboxCluster => "register_sandbox_cluster",
                 AuditLogOperation.ReinstatePersonalAccessToken => "reinstate_personal_access_token",
@@ -3011,6 +3033,7 @@ namespace LangSmith
                 AuditLogOperation.RevokePersonalAccessToken => "revoke_personal_access_token",
                 AuditLogOperation.RotateOauthClientSecret => "rotate_oauth_client_secret",
                 AuditLogOperation.RotateSandboxClusterSecret => "rotate_sandbox_cluster_secret",
+                AuditLogOperation.RunDeploymentOnBehalfOf => "run_deployment_on_behalf_of",
                 AuditLogOperation.SendSsoEmailConfirmation => "send_sso_email_confirmation",
                 AuditLogOperation.SetAnnotationQueueItemFinal => "set_annotation_queue_item_final",
                 AuditLogOperation.SetSandboxClusterDefault => "set_sandbox_cluster_default",
@@ -3035,6 +3058,7 @@ namespace LangSmith
                 AuditLogOperation.TestFleetWebhook => "test_fleet_webhook",
                 AuditLogOperation.TestOpGeneric => "test_op_generic",
                 AuditLogOperation.TestPromptWebhook => "test_prompt_webhook",
+                AuditLogOperation.TestRedTeamConnection => "test_red_team_connection",
                 AuditLogOperation.TestWebhookDestination => "test_webhook_destination",
                 AuditLogOperation.TriggerFleetManagedToolsMigration => "trigger_fleet_managed_tools_migration",
                 AuditLogOperation.TriggerForgeConfiguration => "trigger_forge_configuration",
@@ -3075,6 +3099,7 @@ namespace LangSmith
                 AuditLogOperation.UpdateDatasetVersion => "update_dataset_version",
                 AuditLogOperation.UpdateDefaultSsoProvisionOrganization => "update_default_sso_provision_organization",
                 AuditLogOperation.UpdateDeployment => "update_deployment",
+                AuditLogOperation.UpdateDeploymentRunOnBehalfOf => "update_deployment_run_on_behalf_of",
                 AuditLogOperation.UpdateEntitlements => "update_entitlements",
                 AuditLogOperation.UpdateEvaluator => "update_evaluator",
                 AuditLogOperation.UpdateExample => "update_example",
@@ -3183,6 +3208,7 @@ namespace LangSmith
             return value switch
             {
                 "access_resource_with_oversight" => AuditLogOperation.AccessResourceWithOversight,
+                "act_on_deployment_on_behalf_of" => AuditLogOperation.ActOnDeploymentOnBehalfOf,
                 "activate_sandbox_cluster" => AuditLogOperation.ActivateSandboxCluster,
                 "add_annotation_queue_reviewer" => AuditLogOperation.AddAnnotationQueueReviewer,
                 "add_basic_auth_users_to_org" => AuditLogOperation.AddBasicAuthUsersToOrg,
@@ -3635,6 +3661,7 @@ namespace LangSmith
                 "read_workspace_encrypted_secrets" => AuditLogOperation.ReadWorkspaceEncryptedSecrets,
                 "read_workspace_secrets" => AuditLogOperation.ReadWorkspaceSecrets,
                 "refresh_mcp_gateway_tools" => AuditLogOperation.RefreshMcpGatewayTools,
+                "refresh_red_team_discovery" => AuditLogOperation.RefreshRedTeamDiscovery,
                 "register_mcp_server_oauth" => AuditLogOperation.RegisterMcpServerOauth,
                 "register_sandbox_cluster" => AuditLogOperation.RegisterSandboxCluster,
                 "reinstate_personal_access_token" => AuditLogOperation.ReinstatePersonalAccessToken,
@@ -3651,6 +3678,7 @@ namespace LangSmith
                 "revoke_personal_access_token" => AuditLogOperation.RevokePersonalAccessToken,
                 "rotate_oauth_client_secret" => AuditLogOperation.RotateOauthClientSecret,
                 "rotate_sandbox_cluster_secret" => AuditLogOperation.RotateSandboxClusterSecret,
+                "run_deployment_on_behalf_of" => AuditLogOperation.RunDeploymentOnBehalfOf,
                 "send_sso_email_confirmation" => AuditLogOperation.SendSsoEmailConfirmation,
                 "set_annotation_queue_item_final" => AuditLogOperation.SetAnnotationQueueItemFinal,
                 "set_sandbox_cluster_default" => AuditLogOperation.SetSandboxClusterDefault,
@@ -3675,6 +3703,7 @@ namespace LangSmith
                 "test_fleet_webhook" => AuditLogOperation.TestFleetWebhook,
                 "test_op_generic" => AuditLogOperation.TestOpGeneric,
                 "test_prompt_webhook" => AuditLogOperation.TestPromptWebhook,
+                "test_red_team_connection" => AuditLogOperation.TestRedTeamConnection,
                 "test_webhook_destination" => AuditLogOperation.TestWebhookDestination,
                 "trigger_fleet_managed_tools_migration" => AuditLogOperation.TriggerFleetManagedToolsMigration,
                 "trigger_forge_configuration" => AuditLogOperation.TriggerForgeConfiguration,
@@ -3715,6 +3744,7 @@ namespace LangSmith
                 "update_dataset_version" => AuditLogOperation.UpdateDatasetVersion,
                 "update_default_sso_provision_organization" => AuditLogOperation.UpdateDefaultSsoProvisionOrganization,
                 "update_deployment" => AuditLogOperation.UpdateDeployment,
+                "update_deployment_run_on_behalf_of" => AuditLogOperation.UpdateDeploymentRunOnBehalfOf,
                 "update_entitlements" => AuditLogOperation.UpdateEntitlements,
                 "update_evaluator" => AuditLogOperation.UpdateEvaluator,
                 "update_example" => AuditLogOperation.UpdateExample,

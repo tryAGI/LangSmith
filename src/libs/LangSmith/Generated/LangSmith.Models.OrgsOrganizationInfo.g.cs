@@ -249,6 +249,15 @@ namespace LangSmith
         public bool? PublicSharingDisabled { get; set; }
 
         /// <summary>
+        /// RavenEnabled is whether the organization has opted in to raven-1, LangChain's<br/>
+        /// hosted evaluator model. Off by default. raven-1 evaluators only run once an<br/>
+        /// organization admin turns this on and accepts the raven-1 data terms.<br/>
+        /// Default Value: false
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("raven_enabled")]
+        public bool? RavenEnabled { get; set; }
+
+        /// <summary>
         ///
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("reached_max_workspaces")]
@@ -374,6 +383,12 @@ namespace LangSmith
         /// <param name="patCreationDisabled"></param>
         /// <param name="permissions"></param>
         /// <param name="publicSharingDisabled"></param>
+        /// <param name="ravenEnabled">
+        /// RavenEnabled is whether the organization has opted in to raven-1, LangChain's<br/>
+        /// hosted evaluator model. Off by default. raven-1 evaluators only run once an<br/>
+        /// organization admin turns this on and accepts the raven-1 data terms.<br/>
+        /// Default Value: false
+        /// </param>
         /// <param name="reachedMaxWorkspaces"></param>
         /// <param name="restrictBrowserSecrets">
         /// Default Value: false
@@ -431,6 +446,7 @@ namespace LangSmith
             bool? patCreationDisabled,
             global::System.Collections.Generic.IList<string>? permissions,
             bool? publicSharingDisabled,
+            bool? ravenEnabled,
             bool? reachedMaxWorkspaces,
             bool? restrictBrowserSecrets,
             string? scimGroupNameSeparator,
@@ -481,6 +497,7 @@ namespace LangSmith
             this.PatCreationDisabled = patCreationDisabled;
             this.Permissions = permissions;
             this.PublicSharingDisabled = publicSharingDisabled;
+            this.RavenEnabled = ravenEnabled;
             this.ReachedMaxWorkspaces = reachedMaxWorkspaces;
             this.RestrictBrowserSecrets = restrictBrowserSecrets;
             this.ScimGroupNameSeparator = scimGroupNameSeparator;
