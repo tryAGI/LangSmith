@@ -153,6 +153,13 @@ namespace LangSmith
         public bool? TopicSearchEnabled { get; set; }
 
         /// <summary>
+        /// Whether the organization has opted in to raven-1, LangChain's hosted evaluator model. Off by default. raven-1 evaluators only run once an organization admin turns this on and accepts the raven-1 data terms.<br/>
+        /// Default Value: false
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("raven_enabled")]
+        public bool? RavenEnabled { get; set; }
+
+        /// <summary>
         ///
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("engine_enabled")]
@@ -202,6 +209,10 @@ namespace LangSmith
         /// <param name="topicSearchEnabled">
         /// Default Value: false
         /// </param>
+        /// <param name="ravenEnabled">
+        /// Whether the organization has opted in to raven-1, LangChain's hosted evaluator model. Off by default. raven-1 evaluators only run once an organization admin turns this on and accepts the raven-1 data terms.<br/>
+        /// Default Value: false
+        /// </param>
         /// <param name="engineEnabled"></param>
         /// <param name="engineLcuSpendLimitMonthly"></param>
 #if NET7_0_OR_GREATER
@@ -232,6 +243,7 @@ namespace LangSmith
             bool? byocCreateSaasWorkspaceEnabled,
             global::System.Collections.Generic.IList<string>? llmAuthProxyAllowedUrls,
             bool? topicSearchEnabled,
+            bool? ravenEnabled,
             bool? engineEnabled,
             global::LangSmith.AnyOf<double?, string>? engineLcuSpendLimitMonthly)
         {
@@ -259,6 +271,7 @@ namespace LangSmith
             this.ByocCreateSaasWorkspaceEnabled = byocCreateSaasWorkspaceEnabled;
             this.LlmAuthProxyAllowedUrls = llmAuthProxyAllowedUrls;
             this.TopicSearchEnabled = topicSearchEnabled;
+            this.RavenEnabled = ravenEnabled;
             this.EngineEnabled = engineEnabled;
             this.EngineLcuSpendLimitMonthly = engineLcuSpendLimitMonthly;
         }

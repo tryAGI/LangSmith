@@ -139,6 +139,10 @@ namespace LangSmith
         /// <summary>
         ///
         /// </summary>
+        DeploymentsActForUser,
+        /// <summary>
+        ///
+        /// </summary>
         DeploymentsCancelRuns,
         /// <summary>
         ///
@@ -786,6 +790,7 @@ namespace LangSmith
                 AuthzInternalPermission.DatasetsShare => "datasets:share",
                 AuthzInternalPermission.DatasetsTagOnCreate => "datasets:tag-on-create",
                 AuthzInternalPermission.DatasetsUpdate => "datasets:update",
+                AuthzInternalPermission.DeploymentsActForUser => "deployments:act-for-user",
                 AuthzInternalPermission.DeploymentsCancelRuns => "deployments:cancel-runs",
                 AuthzInternalPermission.DeploymentsCreate => "deployments:create",
                 AuthzInternalPermission.DeploymentsDelete => "deployments:delete",
@@ -979,6 +984,7 @@ namespace LangSmith
                 "datasets:share" => AuthzInternalPermission.DatasetsShare,
                 "datasets:tag-on-create" => AuthzInternalPermission.DatasetsTagOnCreate,
                 "datasets:update" => AuthzInternalPermission.DatasetsUpdate,
+                "deployments:act-for-user" => AuthzInternalPermission.DeploymentsActForUser,
                 "deployments:cancel-runs" => AuthzInternalPermission.DeploymentsCancelRuns,
                 "deployments:create" => AuthzInternalPermission.DeploymentsCreate,
                 "deployments:delete" => AuthzInternalPermission.DeploymentsDelete,

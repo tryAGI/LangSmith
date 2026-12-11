@@ -514,6 +514,10 @@ namespace LangSmith
         /// <param name="topicSearchEnabled">
         /// Default Value: false
         /// </param>
+        /// <param name="ravenEnabled">
+        /// Whether the organization has opted in to raven-1, LangChain's hosted evaluator model. Off by default. raven-1 evaluators only run once an organization admin turns this on and accepts the raven-1 data terms.<br/>
+        /// Default Value: false
+        /// </param>
         /// <param name="engineEnabled"></param>
         /// <param name="engineLcuSpendLimitMonthly"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
@@ -544,6 +548,7 @@ namespace LangSmith
             bool? byocCreateSaasWorkspaceEnabled = default,
             global::System.Collections.Generic.IList<string>? llmAuthProxyAllowedUrls = default,
             bool? topicSearchEnabled = default,
+            bool? ravenEnabled = default,
             bool? engineEnabled = default,
             global::LangSmith.AnyOf<double?, string>? engineLcuSpendLimitMonthly = default,
             global::LangSmith.AutoSDKRequestOptions? requestOptions = default,
@@ -575,6 +580,7 @@ namespace LangSmith
                 ByocCreateSaasWorkspaceEnabled = byocCreateSaasWorkspaceEnabled,
                 LlmAuthProxyAllowedUrls = llmAuthProxyAllowedUrls,
                 TopicSearchEnabled = topicSearchEnabled,
+                RavenEnabled = ravenEnabled,
                 EngineEnabled = engineEnabled,
                 EngineLcuSpendLimitMonthly = engineLcuSpendLimitMonthly,
             };
