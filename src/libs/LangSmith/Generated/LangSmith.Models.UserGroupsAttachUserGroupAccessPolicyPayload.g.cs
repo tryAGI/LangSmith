@@ -9,7 +9,7 @@ namespace LangSmith
     public sealed partial class UserGroupsAttachUserGroupAccessPolicyPayload
     {
         /// <summary>
-        ///
+        /// AccessPolicyID is an existing access policy in this organization. Attaching one that is already attached returns it with 200.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("access_policy_id")]
         [global::System.Text.Json.Serialization.JsonRequired]
@@ -32,7 +32,9 @@ namespace LangSmith
         /// <summary>
         /// Initializes a new instance of the <see cref="UserGroupsAttachUserGroupAccessPolicyPayload" /> class.
         /// </summary>
-        /// <param name="accessPolicyId"></param>
+        /// <param name="accessPolicyId">
+        /// AccessPolicyID is an existing access policy in this organization. Attaching one that is already attached returns it with 200.
+        /// </param>
         /// <param name="workspaceId">
         /// WorkspaceID limits an organization-wide user group's policy to one workspace. Omit it to apply<br/>
         /// the policy in every workspace the user group has access to. A workspace user group's policy always<br/>

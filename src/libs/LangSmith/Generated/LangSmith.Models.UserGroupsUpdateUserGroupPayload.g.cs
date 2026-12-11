@@ -27,7 +27,7 @@ namespace LangSmith
         public bool? IdpSyncEnabled { get; set; }
 
         /// <summary>
-        ///
+        /// Name is the new name. It must be unique among the organization's organization-wide user groups.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("name")]
         public string? Name { get; set; }
@@ -50,7 +50,9 @@ namespace LangSmith
         /// <param name="idpSyncEnabled">
         /// IdpSyncEnabled can be true only while the user group has an IdpGroupName.
         /// </param>
-        /// <param name="name"></param>
+        /// <param name="name">
+        /// Name is the new name. It must be unique among the organization's organization-wide user groups.
+        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif

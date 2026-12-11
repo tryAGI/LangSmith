@@ -32,6 +32,17 @@ namespace LangSmith
         public global::LangSmith.DataPlanesDataPlaneBYOIAMSettings? Byoiam { get; set; }
 
         /// <summary>
+        /// CustomHostname is the data plane hostname, such as langsmith.example.com.<br/>
+        /// Write the certificate chain and the unencrypted PKCS#8 key as one PEM<br/>
+        /// secret, langsmith-tls, in the data plane Key Vault. Point the hostname and<br/>
+        /// *.hostname at the ingress address. LangSmith makes no DNS records and no<br/>
+        /// certificates for it. It cannot change after creation. Omit it for<br/>
+        /// &lt;data plane ID&gt;.&lt;LangSmith BYOC zone&gt;.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("custom_hostname")]
+        public string? CustomHostname { get; set; }
+
+        /// <summary>
         /// Name is 1 to 24 lowercase letters, digits or hyphens, starting and ending with a letter or digit, not starting with internal, and unique in the organization. On GCP: at most 21 characters, starting with a letter.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("name")]
@@ -111,6 +122,14 @@ namespace LangSmith
         /// module with byo_iam = true. LangSmith then needs no User Access<br/>
         /// Administrator assignment on the resource group.
         /// </param>
+        /// <param name="customHostname">
+        /// CustomHostname is the data plane hostname, such as langsmith.example.com.<br/>
+        /// Write the certificate chain and the unencrypted PKCS#8 key as one PEM<br/>
+        /// secret, langsmith-tls, in the data plane Key Vault. Point the hostname and<br/>
+        /// *.hostname at the ingress address. LangSmith makes no DNS records and no<br/>
+        /// certificates for it. It cannot change after creation. Omit it for<br/>
+        /// &lt;data plane ID&gt;.&lt;LangSmith BYOC zone&gt;.
+        /// </param>
         /// <param name="privateLink">
         /// PrivateLink adds an Azure Private Link Service, so private endpoints in other VNets reach the data plane without peering. Requires a private load balancer. Defaults to false.
         /// </param>
@@ -128,12 +147,14 @@ namespace LangSmith
             string vpcCidr,
             global::System.Collections.Generic.IList<global::LangSmith.AzureResourceTag>? additionalTags,
             global::LangSmith.DataPlanesDataPlaneBYOIAMSettings? byoiam,
+            string? customHostname,
             bool? privateLink,
             bool? publicLoadBalancer)
         {
             this.AdditionalTags = additionalTags;
             this.AzureEntraTenantId = azureEntraTenantId ?? throw new global::System.ArgumentNullException(nameof(azureEntraTenantId));
             this.Byoiam = byoiam;
+            this.CustomHostname = customHostname;
             this.Name = name ?? throw new global::System.ArgumentNullException(nameof(name));
             this.PrivateLink = privateLink;
             this.PublicLoadBalancer = publicLoadBalancer;

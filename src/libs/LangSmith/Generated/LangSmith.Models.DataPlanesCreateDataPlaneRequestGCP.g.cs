@@ -15,6 +15,29 @@ namespace LangSmith
         public bool? ByoiamEnabled { get; set; }
 
         /// <summary>
+        /// CertificateSecretID is a Secret Manager secret in gcp_project_id, whose ID<br/>
+        /// starts with ls- and is at most 100 characters, with the customer's<br/>
+        /// certificate for custom_hostname and *.custom_hostname: the certificate<br/>
+        /// chain and the unencrypted private key as one PEM. The data plane reads its<br/>
+        /// latest version every hour, so the customer renews it by adding a version.<br/>
+        /// The data plane does not wait for it. Required with custom_hostname. It<br/>
+        /// cannot change after creation.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("certificate_secret_id")]
+        public string? CertificateSecretId { get; set; }
+
+        /// <summary>
+        /// CustomHostname is the data plane hostname, such as langsmith.example.com.<br/>
+        /// Requires certificate_secret_id. The data plane lists the DNS records to<br/>
+        /// add: the hostname, and *.hostname for scale-to-zero deployments, to the<br/>
+        /// ingress address. LangSmith makes no public DNS records and no certificate<br/>
+        /// for it. It cannot change after creation. Omit it for<br/>
+        /// &lt;data plane ID&gt;.&lt;LangSmith BYOC zone&gt;.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("custom_hostname")]
+        public string? CustomHostname { get; set; }
+
+        /// <summary>
         /// ProjectID is the customer project that hosts the data plane.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("gcp_project_id")]
@@ -99,6 +122,23 @@ namespace LangSmith
         /// <param name="byoiamEnabled">
         /// Use customer-managed service accounts created by the LangSmith GCP BYOC Terraform module with byo_iam = true.
         /// </param>
+        /// <param name="certificateSecretId">
+        /// CertificateSecretID is a Secret Manager secret in gcp_project_id, whose ID<br/>
+        /// starts with ls- and is at most 100 characters, with the customer's<br/>
+        /// certificate for custom_hostname and *.custom_hostname: the certificate<br/>
+        /// chain and the unencrypted private key as one PEM. The data plane reads its<br/>
+        /// latest version every hour, so the customer renews it by adding a version.<br/>
+        /// The data plane does not wait for it. Required with custom_hostname. It<br/>
+        /// cannot change after creation.
+        /// </param>
+        /// <param name="customHostname">
+        /// CustomHostname is the data plane hostname, such as langsmith.example.com.<br/>
+        /// Requires certificate_secret_id. The data plane lists the DNS records to<br/>
+        /// add: the hostname, and *.hostname for scale-to-zero deployments, to the<br/>
+        /// ingress address. LangSmith makes no public DNS records and no certificate<br/>
+        /// for it. It cannot change after creation. Omit it for<br/>
+        /// &lt;data plane ID&gt;.&lt;LangSmith BYOC zone&gt;.
+        /// </param>
         /// <param name="mtuBytes">
         /// MTUBytes is the VPC network's MTU, 1300 to 8896, for example 1440 to match<br/>
         /// a peered network or interconnect. Defaults to GCP's 1460.
@@ -119,11 +159,15 @@ namespace LangSmith
             string region,
             string vpcCidr,
             bool? byoiamEnabled,
+            string? certificateSecretId,
+            string? customHostname,
             long? mtuBytes,
             bool? publicLoadBalancer,
             bool? sandboxesEnabled)
         {
             this.ByoiamEnabled = byoiamEnabled;
+            this.CertificateSecretId = certificateSecretId;
+            this.CustomHostname = customHostname;
             this.GcpProjectId = gcpProjectId ?? throw new global::System.ArgumentNullException(nameof(gcpProjectId));
             this.MtuBytes = mtuBytes;
             this.Name = name ?? throw new global::System.ArgumentNullException(nameof(name));

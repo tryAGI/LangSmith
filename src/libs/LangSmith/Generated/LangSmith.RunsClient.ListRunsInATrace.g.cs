@@ -42,9 +42,11 @@ namespace LangSmith
             global::System.Net.Http.HttpClient httpClient,
             ref string? accept,
             ref global::System.Guid traceId,
+            ref string? cursor,
             ref string? filter,
             ref global::System.DateTime? maxStartTime,
             ref global::System.DateTime? minStartTime,
+            ref int? pageSize,
             ref global::System.Guid projectId,
             global::System.Collections.Generic.IList<global::LangSmith.GetTracesRunsSelect>? selects);
         partial void PrepareListRunsInATraceRequest(
@@ -52,9 +54,11 @@ namespace LangSmith
             global::System.Net.Http.HttpRequestMessage httpRequestMessage,
             string? accept,
             global::System.Guid traceId,
+            string? cursor,
             string? filter,
             global::System.DateTime? maxStartTime,
             global::System.DateTime? minStartTime,
+            int? pageSize,
             global::System.Guid projectId,
             global::System.Collections.Generic.IList<global::LangSmith.GetTracesRunsSelect>? selects);
         partial void ProcessListRunsInATraceResponse(
@@ -69,13 +73,16 @@ namespace LangSmith
         /// <summary>
         /// List runs in a trace<br/>
         /// Returns runs for a trace ID within min/max start time. Optional `filter`; repeatable `selects` to select fields to return.<br/>
+        /// Without `page_size` or `cursor`, every run in the trace is returned in one response. Set `page_size` to get pages of runs, then pass each response's `next_cursor` as `cursor` until it is null.<br/>
         /// Self-hosted deployments require LangSmith `v0.16` or later.
         /// </summary>
         /// <param name="accept"></param>
         /// <param name="traceId"></param>
+        /// <param name="cursor"></param>
         /// <param name="filter"></param>
         /// <param name="maxStartTime"></param>
         /// <param name="minStartTime"></param>
+        /// <param name="pageSize"></param>
         /// <param name="projectId"></param>
         /// <param name="selects"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
@@ -85,9 +92,11 @@ namespace LangSmith
             global::System.Guid traceId,
             global::System.Guid projectId,
             string? accept = default,
+            string? cursor = default,
             string? filter = default,
             global::System.DateTime? maxStartTime = default,
             global::System.DateTime? minStartTime = default,
+            int? pageSize = default,
             global::System.Collections.Generic.IList<global::LangSmith.GetTracesRunsSelect>? selects = default,
             global::LangSmith.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
@@ -96,9 +105,11 @@ namespace LangSmith
                 traceId: traceId,
                 projectId: projectId,
                 accept: accept,
+                cursor: cursor,
                 filter: filter,
                 maxStartTime: maxStartTime,
                 minStartTime: minStartTime,
+                pageSize: pageSize,
                 selects: selects,
                 requestOptions: requestOptions,
                 cancellationToken: cancellationToken
@@ -109,13 +120,16 @@ namespace LangSmith
         /// <summary>
         /// List runs in a trace<br/>
         /// Returns runs for a trace ID within min/max start time. Optional `filter`; repeatable `selects` to select fields to return.<br/>
+        /// Without `page_size` or `cursor`, every run in the trace is returned in one response. Set `page_size` to get pages of runs, then pass each response's `next_cursor` as `cursor` until it is null.<br/>
         /// Self-hosted deployments require LangSmith `v0.16` or later.
         /// </summary>
         /// <param name="accept"></param>
         /// <param name="traceId"></param>
+        /// <param name="cursor"></param>
         /// <param name="filter"></param>
         /// <param name="maxStartTime"></param>
         /// <param name="minStartTime"></param>
+        /// <param name="pageSize"></param>
         /// <param name="projectId"></param>
         /// <param name="selects"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
@@ -125,9 +139,11 @@ namespace LangSmith
             global::System.Guid traceId,
             global::System.Guid projectId,
             string? accept = default,
+            string? cursor = default,
             string? filter = default,
             global::System.DateTime? maxStartTime = default,
             global::System.DateTime? minStartTime = default,
+            int? pageSize = default,
             global::System.Collections.Generic.IList<global::LangSmith.GetTracesRunsSelect>? selects = default,
             global::LangSmith.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
@@ -138,9 +154,11 @@ namespace LangSmith
                 httpClient: HttpClient,
                 accept: ref accept,
                 traceId: ref traceId,
+                cursor: ref cursor,
                 filter: ref filter,
                 maxStartTime: ref maxStartTime,
                 minStartTime: ref minStartTime,
+                pageSize: ref pageSize,
                 projectId: ref projectId,
                 selects: selects);
 
@@ -173,9 +191,11 @@ namespace LangSmith
                                 servers: s_ListRunsInATraceServers,
                                 defaultBaseUrl: "https://api.smith.langchain.com/"));
                             __pathBuilder
+                                .AddOptionalParameter("cursor", cursor)
                                 .AddOptionalParameter("filter", filter)
                                 .AddOptionalParameter("max_start_time", maxStartTime?.ToString("yyyy-MM-ddTHH:mm:ssZ"))
                                 .AddOptionalParameter("min_start_time", minStartTime?.ToString("yyyy-MM-ddTHH:mm:ssZ"))
+                                .AddOptionalParameter("page_size", pageSize?.ToString())
                                 .AddRequiredParameter("project_id", projectId.ToString() ?? throw new global::System.InvalidOperationException("A required query parameter returned null from ToString()."))
                                 .AddOptionalParameter("selects", selects, selector: static x => x.ToValueString(), delimiter: ",", explode: true)
                                 ;
@@ -227,9 +247,11 @@ namespace LangSmith
                     httpRequestMessage: __httpRequest,
                     accept: accept,
                     traceId: traceId,
+                    cursor: cursor,
                     filter: filter,
                     maxStartTime: maxStartTime,
                     minStartTime: minStartTime,
+                    pageSize: pageSize,
                     projectId: projectId,
                     selects: selects);
 
