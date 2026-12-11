@@ -16,7 +16,7 @@ namespace LangSmith
         public required global::System.Guid RoleId { get; set; }
 
         /// <summary>
-        ///
+        /// WorkspaceID is a workspace in this organization that the user group has no access to yet.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("workspace_id")]
         [global::System.Text.Json.Serialization.JsonRequired]
@@ -34,7 +34,9 @@ namespace LangSmith
         /// <param name="roleId">
         /// RoleID is a workspace role: a built-in one, or a custom one in this organization.
         /// </param>
-        /// <param name="workspaceId"></param>
+        /// <param name="workspaceId">
+        /// WorkspaceID is a workspace in this organization that the user group has no access to yet.
+        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif

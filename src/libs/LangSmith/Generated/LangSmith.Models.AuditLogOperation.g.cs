@@ -99,6 +99,10 @@ namespace LangSmith
         /// <summary>
         ///
         /// </summary>
+        CancelSimulationRun,
+        /// <summary>
+        ///
+        /// </summary>
         CancelTasksetBuild,
         /// <summary>
         ///
@@ -539,6 +543,10 @@ namespace LangSmith
         /// <summary>
         ///
         /// </summary>
+        CreateSimulationRun,
+        /// <summary>
+        ///
+        /// </summary>
         CreateSsoSettings,
         /// <summary>
         ///
@@ -620,6 +628,10 @@ namespace LangSmith
         ///
         /// </summary>
         CreateWorkspace,
+        /// <summary>
+        ///
+        /// </summary>
+        DecideApprovalRequest,
         /// <summary>
         ///
         /// </summary>
@@ -983,6 +995,14 @@ namespace LangSmith
         /// <summary>
         ///
         /// </summary>
+        DeleteSimulationRunTask,
+        /// <summary>
+        ///
+        /// </summary>
+        DeleteSimulationTask,
+        /// <summary>
+        ///
+        /// </summary>
         DeleteSlackAppConfiguration,
         /// <summary>
         ///
@@ -1100,6 +1120,10 @@ namespace LangSmith
         ///
         /// </summary>
         DownloadSimulationBundle,
+        /// <summary>
+        ///
+        /// </summary>
+        DownloadSimulationRunBundle,
         /// <summary>
         ///
         /// </summary>
@@ -1631,6 +1655,10 @@ namespace LangSmith
         /// <summary>
         ///
         /// </summary>
+        PublishSimulationVersion,
+        /// <summary>
+        ///
+        /// </summary>
         PurchasePrepaidGatewayProviderCredits,
         /// <summary>
         ///
@@ -1896,6 +1924,10 @@ namespace LangSmith
         ///
         /// </summary>
         StartSandboxClaim,
+        /// <summary>
+        ///
+        /// </summary>
+        StartSimulationRun,
         /// <summary>
         ///
         /// </summary>
@@ -2279,6 +2311,14 @@ namespace LangSmith
         /// <summary>
         ///
         /// </summary>
+        UpdateRedTeamIssue,
+        /// <summary>
+        ///
+        /// </summary>
+        UpdateRedTeamTarget,
+        /// <summary>
+        ///
+        /// </summary>
         UpdateRedactionRule,
         /// <summary>
         ///
@@ -2427,6 +2467,30 @@ namespace LangSmith
         /// <summary>
         ///
         /// </summary>
+        UploadSimulationAgentServiceGraph,
+        /// <summary>
+        ///
+        /// </summary>
+        UploadSimulationRunAgentServiceGraph,
+        /// <summary>
+        ///
+        /// </summary>
+        UploadSimulationRunTask,
+        /// <summary>
+        ///
+        /// </summary>
+        UploadSimulationRunWorld,
+        /// <summary>
+        ///
+        /// </summary>
+        UploadSimulationTask,
+        /// <summary>
+        ///
+        /// </summary>
+        UploadSimulationWorld,
+        /// <summary>
+        ///
+        /// </summary>
         UploadTasksetRunArtifacts,
         /// <summary>
         ///
@@ -2500,6 +2564,7 @@ namespace LangSmith
                 AuditLogOperation.CancelBulkExport => "cancel_bulk_export",
                 AuditLogOperation.CancelDeploymentRuns => "cancel_deployment_runs",
                 AuditLogOperation.CancelRedTeamRun => "cancel_red_team_run",
+                AuditLogOperation.CancelSimulationRun => "cancel_simulation_run",
                 AuditLogOperation.CancelTasksetBuild => "cancel_taskset_build",
                 AuditLogOperation.CancelTasksetRun => "cancel_taskset_run",
                 AuditLogOperation.CaptureSandboxSnapshot => "capture_sandbox_snapshot",
@@ -2610,6 +2675,7 @@ namespace LangSmith
                 AuditLogOperation.CreateServiceAccount => "create_service_account",
                 AuditLogOperation.CreateServiceKey => "create_service_key",
                 AuditLogOperation.CreateSimulation => "create_simulation",
+                AuditLogOperation.CreateSimulationRun => "create_simulation_run",
                 AuditLogOperation.CreateSsoSettings => "create_sso_settings",
                 AuditLogOperation.CreateTagKey => "create_tag_key",
                 AuditLogOperation.CreateTagValue => "create_tag_value",
@@ -2631,6 +2697,7 @@ namespace LangSmith
                 AuditLogOperation.CreateUserGroupWorkspaceGrant => "create_user_group_workspace_grant",
                 AuditLogOperation.CreateWebhookDestination => "create_webhook_destination",
                 AuditLogOperation.CreateWorkspace => "create_workspace",
+                AuditLogOperation.DecideApprovalRequest => "decide_approval_request",
                 AuditLogOperation.DeleteAccessPolicy => "delete_access_policy",
                 AuditLogOperation.DeleteAgent => "delete_agent",
                 AuditLogOperation.DeleteAgentAuthApp => "delete_agent_auth_app",
@@ -2721,6 +2788,8 @@ namespace LangSmith
                 AuditLogOperation.DeleteServiceAccount => "delete_service_account",
                 AuditLogOperation.DeleteServiceKey => "delete_service_key",
                 AuditLogOperation.DeleteSimulation => "delete_simulation",
+                AuditLogOperation.DeleteSimulationRunTask => "delete_simulation_run_task",
+                AuditLogOperation.DeleteSimulationTask => "delete_simulation_task",
                 AuditLogOperation.DeleteSlackAppConfiguration => "delete_slack_app_configuration",
                 AuditLogOperation.DeleteSsoSettings => "delete_sso_settings",
                 AuditLogOperation.DeleteTagKey => "delete_tag_key",
@@ -2751,6 +2820,7 @@ namespace LangSmith
                 AuditLogOperation.DownloadCustomAppSource => "download_custom_app_source",
                 AuditLogOperation.DownloadDataset => "download_dataset",
                 AuditLogOperation.DownloadSimulationBundle => "download_simulation_bundle",
+                AuditLogOperation.DownloadSimulationRunBundle => "download_simulation_run_bundle",
                 AuditLogOperation.DownloadTasksetBundle => "download_taskset_bundle",
                 AuditLogOperation.DownloadTasksetRunArtifacts => "download_taskset_run_artifacts",
                 AuditLogOperation.EnableAgentEnvironment => "enable_agent_environment",
@@ -2883,6 +2953,7 @@ namespace LangSmith
                 AuditLogOperation.MintAgentAccessToken => "mint_agent_access_token",
                 AuditLogOperation.MintSelfHostedLicense => "mint_self_hosted_license",
                 AuditLogOperation.PopulateAnnotationQueue => "populate_annotation_queue",
+                AuditLogOperation.PublishSimulationVersion => "publish_simulation_version",
                 AuditLogOperation.PurchasePrepaidGatewayProviderCredits => "purchase_prepaid_gateway_provider_credits",
                 AuditLogOperation.QueryGithubThreadOutcomes => "query_github_thread_outcomes",
                 AuditLogOperation.QueryRun => "query_run",
@@ -2950,6 +3021,7 @@ namespace LangSmith
                 AuditLogOperation.StartAgentAuthSecretInput => "start_agent_auth_secret_input",
                 AuditLogOperation.StartOauthConnection => "start_oauth_connection",
                 AuditLogOperation.StartSandboxClaim => "start_sandbox_claim",
+                AuditLogOperation.StartSimulationRun => "start_simulation_run",
                 AuditLogOperation.StopSandboxClaim => "stop_sandbox_claim",
                 AuditLogOperation.StreamDatasetComparisonView => "stream_dataset_comparison_view",
                 AuditLogOperation.StreamFeedbackDelta => "stream_feedback_delta",
@@ -3045,6 +3117,8 @@ namespace LangSmith
                 AuditLogOperation.UpdatePromptCanvasQuickAction => "update_prompt_canvas_quick_action",
                 AuditLogOperation.UpdatePromptWebhook => "update_prompt_webhook",
                 AuditLogOperation.UpdateProvisionedSaasOrg => "update_provisioned_saas_org",
+                AuditLogOperation.UpdateRedTeamIssue => "update_red_team_issue",
+                AuditLogOperation.UpdateRedTeamTarget => "update_red_team_target",
                 AuditLogOperation.UpdateRedactionRule => "update_redaction_rule",
                 AuditLogOperation.UpdateResourceGrant => "update_resource_grant",
                 AuditLogOperation.UpdateRole => "update_role",
@@ -3082,6 +3156,12 @@ namespace LangSmith
                 AuditLogOperation.UpdateWorkspaceMember => "update_workspace_member",
                 AuditLogOperation.UpdateWorkspacePendingMember => "update_workspace_pending_member",
                 AuditLogOperation.UpdateWorkspaceSecrets => "update_workspace_secrets",
+                AuditLogOperation.UploadSimulationAgentServiceGraph => "upload_simulation_agent_service_graph",
+                AuditLogOperation.UploadSimulationRunAgentServiceGraph => "upload_simulation_run_agent_service_graph",
+                AuditLogOperation.UploadSimulationRunTask => "upload_simulation_run_task",
+                AuditLogOperation.UploadSimulationRunWorld => "upload_simulation_run_world",
+                AuditLogOperation.UploadSimulationTask => "upload_simulation_task",
+                AuditLogOperation.UploadSimulationWorld => "upload_simulation_world",
                 AuditLogOperation.UploadTasksetRunArtifacts => "upload_taskset_run_artifacts",
                 AuditLogOperation.UpsertFeatureDefaultModel => "upsert_feature_default_model",
                 AuditLogOperation.UpsertFeatureDisabledModel => "upsert_feature_disabled_model",
@@ -3124,6 +3204,7 @@ namespace LangSmith
                 "cancel_bulk_export" => AuditLogOperation.CancelBulkExport,
                 "cancel_deployment_runs" => AuditLogOperation.CancelDeploymentRuns,
                 "cancel_red_team_run" => AuditLogOperation.CancelRedTeamRun,
+                "cancel_simulation_run" => AuditLogOperation.CancelSimulationRun,
                 "cancel_taskset_build" => AuditLogOperation.CancelTasksetBuild,
                 "cancel_taskset_run" => AuditLogOperation.CancelTasksetRun,
                 "capture_sandbox_snapshot" => AuditLogOperation.CaptureSandboxSnapshot,
@@ -3234,6 +3315,7 @@ namespace LangSmith
                 "create_service_account" => AuditLogOperation.CreateServiceAccount,
                 "create_service_key" => AuditLogOperation.CreateServiceKey,
                 "create_simulation" => AuditLogOperation.CreateSimulation,
+                "create_simulation_run" => AuditLogOperation.CreateSimulationRun,
                 "create_sso_settings" => AuditLogOperation.CreateSsoSettings,
                 "create_tag_key" => AuditLogOperation.CreateTagKey,
                 "create_tag_value" => AuditLogOperation.CreateTagValue,
@@ -3255,6 +3337,7 @@ namespace LangSmith
                 "create_user_group_workspace_grant" => AuditLogOperation.CreateUserGroupWorkspaceGrant,
                 "create_webhook_destination" => AuditLogOperation.CreateWebhookDestination,
                 "create_workspace" => AuditLogOperation.CreateWorkspace,
+                "decide_approval_request" => AuditLogOperation.DecideApprovalRequest,
                 "delete_access_policy" => AuditLogOperation.DeleteAccessPolicy,
                 "delete_agent" => AuditLogOperation.DeleteAgent,
                 "delete_agent_auth_app" => AuditLogOperation.DeleteAgentAuthApp,
@@ -3345,6 +3428,8 @@ namespace LangSmith
                 "delete_service_account" => AuditLogOperation.DeleteServiceAccount,
                 "delete_service_key" => AuditLogOperation.DeleteServiceKey,
                 "delete_simulation" => AuditLogOperation.DeleteSimulation,
+                "delete_simulation_run_task" => AuditLogOperation.DeleteSimulationRunTask,
+                "delete_simulation_task" => AuditLogOperation.DeleteSimulationTask,
                 "delete_slack_app_configuration" => AuditLogOperation.DeleteSlackAppConfiguration,
                 "delete_sso_settings" => AuditLogOperation.DeleteSsoSettings,
                 "delete_tag_key" => AuditLogOperation.DeleteTagKey,
@@ -3375,6 +3460,7 @@ namespace LangSmith
                 "download_custom_app_source" => AuditLogOperation.DownloadCustomAppSource,
                 "download_dataset" => AuditLogOperation.DownloadDataset,
                 "download_simulation_bundle" => AuditLogOperation.DownloadSimulationBundle,
+                "download_simulation_run_bundle" => AuditLogOperation.DownloadSimulationRunBundle,
                 "download_taskset_bundle" => AuditLogOperation.DownloadTasksetBundle,
                 "download_taskset_run_artifacts" => AuditLogOperation.DownloadTasksetRunArtifacts,
                 "enable_agent_environment" => AuditLogOperation.EnableAgentEnvironment,
@@ -3507,6 +3593,7 @@ namespace LangSmith
                 "mint_agent_access_token" => AuditLogOperation.MintAgentAccessToken,
                 "mint_self_hosted_license" => AuditLogOperation.MintSelfHostedLicense,
                 "populate_annotation_queue" => AuditLogOperation.PopulateAnnotationQueue,
+                "publish_simulation_version" => AuditLogOperation.PublishSimulationVersion,
                 "purchase_prepaid_gateway_provider_credits" => AuditLogOperation.PurchasePrepaidGatewayProviderCredits,
                 "query_github_thread_outcomes" => AuditLogOperation.QueryGithubThreadOutcomes,
                 "query_run" => AuditLogOperation.QueryRun,
@@ -3574,6 +3661,7 @@ namespace LangSmith
                 "start_agent_auth_secret_input" => AuditLogOperation.StartAgentAuthSecretInput,
                 "start_oauth_connection" => AuditLogOperation.StartOauthConnection,
                 "start_sandbox_claim" => AuditLogOperation.StartSandboxClaim,
+                "start_simulation_run" => AuditLogOperation.StartSimulationRun,
                 "stop_sandbox_claim" => AuditLogOperation.StopSandboxClaim,
                 "stream_dataset_comparison_view" => AuditLogOperation.StreamDatasetComparisonView,
                 "stream_feedback_delta" => AuditLogOperation.StreamFeedbackDelta,
@@ -3669,6 +3757,8 @@ namespace LangSmith
                 "update_prompt_canvas_quick_action" => AuditLogOperation.UpdatePromptCanvasQuickAction,
                 "update_prompt_webhook" => AuditLogOperation.UpdatePromptWebhook,
                 "update_provisioned_saas_org" => AuditLogOperation.UpdateProvisionedSaasOrg,
+                "update_red_team_issue" => AuditLogOperation.UpdateRedTeamIssue,
+                "update_red_team_target" => AuditLogOperation.UpdateRedTeamTarget,
                 "update_redaction_rule" => AuditLogOperation.UpdateRedactionRule,
                 "update_resource_grant" => AuditLogOperation.UpdateResourceGrant,
                 "update_role" => AuditLogOperation.UpdateRole,
@@ -3706,6 +3796,12 @@ namespace LangSmith
                 "update_workspace_member" => AuditLogOperation.UpdateWorkspaceMember,
                 "update_workspace_pending_member" => AuditLogOperation.UpdateWorkspacePendingMember,
                 "update_workspace_secrets" => AuditLogOperation.UpdateWorkspaceSecrets,
+                "upload_simulation_agent_service_graph" => AuditLogOperation.UploadSimulationAgentServiceGraph,
+                "upload_simulation_run_agent_service_graph" => AuditLogOperation.UploadSimulationRunAgentServiceGraph,
+                "upload_simulation_run_task" => AuditLogOperation.UploadSimulationRunTask,
+                "upload_simulation_run_world" => AuditLogOperation.UploadSimulationRunWorld,
+                "upload_simulation_task" => AuditLogOperation.UploadSimulationTask,
+                "upload_simulation_world" => AuditLogOperation.UploadSimulationWorld,
                 "upload_taskset_run_artifacts" => AuditLogOperation.UploadTasksetRunArtifacts,
                 "upsert_feature_default_model" => AuditLogOperation.UpsertFeatureDefaultModel,
                 "upsert_feature_disabled_model" => AuditLogOperation.UpsertFeatureDisabledModel,

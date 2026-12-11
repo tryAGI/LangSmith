@@ -43,9 +43,15 @@ namespace LangSmith
         /// workspace creates its workspace scoped user group there, so workspace_id and<br/>
         /// parent_user_group_id return 400.
         /// </summary>
-        /// <param name="description"></param>
-        /// <param name="name"></param>
-        /// <param name="parentUserGroupId"></param>
+        /// <param name="description">
+        /// Description of the user group. Defaults to empty.
+        /// </param>
+        /// <param name="name">
+        /// Name of the user group. It must be unique among the organization's organization-wide user groups.
+        /// </param>
+        /// <param name="parentUserGroupId">
+        /// Rejected with 400 for the same reason as workspace_id.
+        /// </param>
         /// <param name="workspaceId">
         /// Rejected with 400, so a request for a workspace user group does not create an<br/>
         /// organization-wide user group. Granting a user group a workspace creates its workspace user group.

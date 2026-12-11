@@ -665,7 +665,9 @@ namespace LangSmith
         /// for a policy in one workspace the caller must also be a member of that workspace.
         /// </summary>
         /// <param name="userGroupId"></param>
-        /// <param name="accessPolicyId"></param>
+        /// <param name="accessPolicyId">
+        /// AccessPolicyID is an existing access policy in this organization. Attaching one that is already attached returns it with 200.
+        /// </param>
         /// <param name="workspaceId">
         /// WorkspaceID limits an organization-wide user group's policy to one workspace. Omit it to apply<br/>
         /// the policy in every workspace the user group has access to. A workspace user group's policy always<br/>

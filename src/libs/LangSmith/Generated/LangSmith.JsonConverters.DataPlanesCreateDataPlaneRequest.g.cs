@@ -47,6 +47,7 @@ namespace LangSmith.JsonConverters
             if (__jsonProps.Contains("additional_tags")) __score1++;
             if (__jsonProps.Contains("azure_entra_tenant_id")) __score1++;
             if (__jsonProps.Contains("byoiam")) __score1++;
+            if (__jsonProps.Contains("custom_hostname")) __score1++;
             if (__jsonProps.Contains("name")) __score1++;
             if (__jsonProps.Contains("private_link")) __score1++;
             if (__jsonProps.Contains("public_load_balancer")) __score1++;
@@ -55,6 +56,8 @@ namespace LangSmith.JsonConverters
             if (__jsonProps.Contains("vpc_cidr")) __score1++;
             var __score2 = 0;
             if (__jsonProps.Contains("byoiam_enabled")) __score2++;
+            if (__jsonProps.Contains("certificate_secret_id")) __score2++;
+            if (__jsonProps.Contains("custom_hostname")) __score2++;
             if (__jsonProps.Contains("gcp_project_id")) __score2++;
             if (__jsonProps.Contains("mtu_bytes")) __score2++;
             if (__jsonProps.Contains("name")) __score2++;

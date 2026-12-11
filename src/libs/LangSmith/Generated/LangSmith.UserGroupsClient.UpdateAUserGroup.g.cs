@@ -665,7 +665,9 @@ namespace LangSmith
         /// <param name="idpSyncEnabled">
         /// IdpSyncEnabled can be true only while the user group has an IdpGroupName.
         /// </param>
-        /// <param name="name"></param>
+        /// <param name="name">
+        /// Name is the new name. It must be unique among the organization's organization-wide user groups.
+        /// </param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::System.InvalidOperationException"></exception>
