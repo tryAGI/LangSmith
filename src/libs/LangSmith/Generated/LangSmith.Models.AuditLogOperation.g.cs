@@ -547,6 +547,10 @@ namespace LangSmith
         /// <summary>
         ///
         /// </summary>
+        CreateSimulationFlagOrBlocker,
+        /// <summary>
+        ///
+        /// </summary>
         CreateSimulationRun,
         /// <summary>
         ///
@@ -1867,6 +1871,10 @@ namespace LangSmith
         /// <summary>
         ///
         /// </summary>
+        ResolveSimulationFlagOrBlocker,
+        /// <summary>
+        ///
+        /// </summary>
         ResolveTasksetBuildBlocker,
         /// <summary>
         ///
@@ -2696,6 +2704,7 @@ namespace LangSmith
                 AuditLogOperation.CreateServiceAccount => "create_service_account",
                 AuditLogOperation.CreateServiceKey => "create_service_key",
                 AuditLogOperation.CreateSimulation => "create_simulation",
+                AuditLogOperation.CreateSimulationFlagOrBlocker => "create_simulation_flag_or_blocker",
                 AuditLogOperation.CreateSimulationRun => "create_simulation_run",
                 AuditLogOperation.CreateSsoSettings => "create_sso_settings",
                 AuditLogOperation.CreateTagKey => "create_tag_key",
@@ -3026,6 +3035,7 @@ namespace LangSmith
                 AuditLogOperation.RenameFilterView => "rename_filter_view",
                 AuditLogOperation.ResolveAgentAuthAgent => "resolve_agent_auth_agent",
                 AuditLogOperation.ResolveAnnotationQueueRun => "resolve_annotation_queue_run",
+                AuditLogOperation.ResolveSimulationFlagOrBlocker => "resolve_simulation_flag_or_blocker",
                 AuditLogOperation.ResolveTasksetBuildBlocker => "resolve_taskset_build_blocker",
                 AuditLogOperation.ResolveTasksetBuildFlag => "resolve_taskset_build_flag",
                 AuditLogOperation.RetireSandboxCluster => "retire_sandbox_cluster",
@@ -3341,6 +3351,7 @@ namespace LangSmith
                 "create_service_account" => AuditLogOperation.CreateServiceAccount,
                 "create_service_key" => AuditLogOperation.CreateServiceKey,
                 "create_simulation" => AuditLogOperation.CreateSimulation,
+                "create_simulation_flag_or_blocker" => AuditLogOperation.CreateSimulationFlagOrBlocker,
                 "create_simulation_run" => AuditLogOperation.CreateSimulationRun,
                 "create_sso_settings" => AuditLogOperation.CreateSsoSettings,
                 "create_tag_key" => AuditLogOperation.CreateTagKey,
@@ -3671,6 +3682,7 @@ namespace LangSmith
                 "rename_filter_view" => AuditLogOperation.RenameFilterView,
                 "resolve_agent_auth_agent" => AuditLogOperation.ResolveAgentAuthAgent,
                 "resolve_annotation_queue_run" => AuditLogOperation.ResolveAnnotationQueueRun,
+                "resolve_simulation_flag_or_blocker" => AuditLogOperation.ResolveSimulationFlagOrBlocker,
                 "resolve_taskset_build_blocker" => AuditLogOperation.ResolveTasksetBuildBlocker,
                 "resolve_taskset_build_flag" => AuditLogOperation.ResolveTasksetBuildFlag,
                 "retire_sandbox_cluster" => AuditLogOperation.RetireSandboxCluster,
