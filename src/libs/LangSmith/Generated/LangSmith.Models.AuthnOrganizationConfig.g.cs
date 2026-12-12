@@ -230,6 +230,13 @@ namespace LangSmith
         public double? EngineLcuSpendLimitMonthly { get; set; }
 
         /// <summary>
+        /// ExtendedTraceRetentionDisabled requires base retention for new traces and<br/>
+        /// suppresses trace retention upgrades in every workspace of the organization.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("extended_trace_retention_disabled")]
+        public bool? ExtendedTraceRetentionDisabled { get; set; }
+
+        /// <summary>
         /// FleetBuiltinModelsEnabled indicates whether the org can use Fleet's served<br/>
         /// built-in models (the Fast/Pro/Max tiers). Resolved from the Metronome<br/>
         /// plan/customer custom field, falling back to organizations.config; code<br/>
@@ -705,6 +712,10 @@ namespace LangSmith
         /// arrives here. The effective enforced limit is the minimum of this and the org admin<br/>
         /// limit (organizations.engine_lcu_spend_limit_monthly).
         /// </param>
+        /// <param name="extendedTraceRetentionDisabled">
+        /// ExtendedTraceRetentionDisabled requires base retention for new traces and<br/>
+        /// suppresses trace retention upgrades in every workspace of the organization.
+        /// </param>
         /// <param name="fleetBuiltinModelsEnabled">
         /// FleetBuiltinModelsEnabled indicates whether the org can use Fleet's served<br/>
         /// built-in models (the Fast/Pro/Max tiers). Resolved from the Metronome<br/>
@@ -935,6 +946,7 @@ namespace LangSmith
             bool? enableThreadsImprovements,
             bool? engineDefaultEnabled,
             double? engineLcuSpendLimitMonthly,
+            bool? extendedTraceRetentionDisabled,
             bool? fleetBuiltinModelsEnabled,
             double? fleetLcuSpendLimitMonthly,
             bool? fleetUserModelKeysRequired,
@@ -1023,6 +1035,7 @@ namespace LangSmith
             this.EnableThreadsImprovements = enableThreadsImprovements;
             this.EngineDefaultEnabled = engineDefaultEnabled;
             this.EngineLcuSpendLimitMonthly = engineLcuSpendLimitMonthly;
+            this.ExtendedTraceRetentionDisabled = extendedTraceRetentionDisabled;
             this.FleetBuiltinModelsEnabled = fleetBuiltinModelsEnabled;
             this.FleetLcuSpendLimitMonthly = fleetLcuSpendLimitMonthly;
             this.FleetUserModelKeysRequired = fleetUserModelKeysRequired;
