@@ -17,7 +17,7 @@ namespace LangSmith
 
         /// <summary>
         /// Message is the custom instruction after the mention; "" means the default<br/>
-        /// text ("Investigate this issue and open a fix if needed.").
+        /// text ("Investigate this recommendation and open a fix if needed.").
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("message")]
         [global::System.Text.Json.Serialization.JsonRequired]
@@ -35,7 +35,7 @@ namespace LangSmith
         /// <param name="botUserId"></param>
         /// <param name="message">
         /// Message is the custom instruction after the mention; "" means the default<br/>
-        /// text ("Investigate this issue and open a fix if needed.").
+        /// text ("Investigate this recommendation and open a fix if needed.").
         /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
