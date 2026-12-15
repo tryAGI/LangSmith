@@ -47,6 +47,7 @@ namespace LangSmith
             ref global::LangSmith.GetPlatformAnnotationQueuesItemsItemType? itemType,
             ref global::System.DateTime? minStartTime,
             ref global::System.DateTime? maxStartTime,
+            ref global::System.Guid? sourceRuleId,
             ref global::LangSmith.GetPlatformAnnotationQueuesItemsDirection? direction,
             ref global::LangSmith.GetPlatformAnnotationQueuesItemsAgreement? agreement,
             ref bool? hasUnresolvedKeys);
@@ -60,6 +61,7 @@ namespace LangSmith
             global::LangSmith.GetPlatformAnnotationQueuesItemsItemType? itemType,
             global::System.DateTime? minStartTime,
             global::System.DateTime? maxStartTime,
+            global::System.Guid? sourceRuleId,
             global::LangSmith.GetPlatformAnnotationQueuesItemsDirection? direction,
             global::LangSmith.GetPlatformAnnotationQueuesItemsAgreement? agreement,
             bool? hasUnresolvedKeys);
@@ -85,6 +87,7 @@ namespace LangSmith
         /// <param name="itemType"></param>
         /// <param name="minStartTime"></param>
         /// <param name="maxStartTime"></param>
+        /// <param name="sourceRuleId"></param>
         /// <param name="direction">
         /// Default Value: forward
         /// </param>
@@ -101,6 +104,7 @@ namespace LangSmith
             global::LangSmith.GetPlatformAnnotationQueuesItemsItemType? itemType = default,
             global::System.DateTime? minStartTime = default,
             global::System.DateTime? maxStartTime = default,
+            global::System.Guid? sourceRuleId = default,
             global::LangSmith.GetPlatformAnnotationQueuesItemsDirection? direction = default,
             global::LangSmith.GetPlatformAnnotationQueuesItemsAgreement? agreement = default,
             bool? hasUnresolvedKeys = default,
@@ -115,6 +119,7 @@ namespace LangSmith
                 itemType: itemType,
                 minStartTime: minStartTime,
                 maxStartTime: maxStartTime,
+                sourceRuleId: sourceRuleId,
                 direction: direction,
                 agreement: agreement,
                 hasUnresolvedKeys: hasUnresolvedKeys,
@@ -137,6 +142,7 @@ namespace LangSmith
         /// <param name="itemType"></param>
         /// <param name="minStartTime"></param>
         /// <param name="maxStartTime"></param>
+        /// <param name="sourceRuleId"></param>
         /// <param name="direction">
         /// Default Value: forward
         /// </param>
@@ -153,6 +159,7 @@ namespace LangSmith
             global::LangSmith.GetPlatformAnnotationQueuesItemsItemType? itemType = default,
             global::System.DateTime? minStartTime = default,
             global::System.DateTime? maxStartTime = default,
+            global::System.Guid? sourceRuleId = default,
             global::LangSmith.GetPlatformAnnotationQueuesItemsDirection? direction = default,
             global::LangSmith.GetPlatformAnnotationQueuesItemsAgreement? agreement = default,
             bool? hasUnresolvedKeys = default,
@@ -170,6 +177,7 @@ namespace LangSmith
                 itemType: ref itemType,
                 minStartTime: ref minStartTime,
                 maxStartTime: ref maxStartTime,
+                sourceRuleId: ref sourceRuleId,
                 direction: ref direction,
                 agreement: ref agreement,
                 hasUnresolvedKeys: ref hasUnresolvedKeys);
@@ -209,6 +217,7 @@ namespace LangSmith
                                 .AddOptionalParameter("item_type", itemType?.ToValueString())
                                 .AddOptionalParameter("min_start_time", minStartTime?.ToString("yyyy-MM-ddTHH:mm:ssZ"))
                                 .AddOptionalParameter("max_start_time", maxStartTime?.ToString("yyyy-MM-ddTHH:mm:ssZ"))
+                                .AddOptionalParameter("source_rule_id", sourceRuleId?.ToString())
                                 .AddOptionalParameter("direction", direction?.ToValueString())
                                 .AddOptionalParameter("agreement", agreement?.ToValueString())
                                 .AddOptionalParameter("has_unresolved_keys", hasUnresolvedKeys?.ToString().ToLowerInvariant())
@@ -260,6 +269,7 @@ namespace LangSmith
                     itemType: itemType,
                     minStartTime: minStartTime,
                     maxStartTime: maxStartTime,
+                    sourceRuleId: sourceRuleId,
                     direction: direction,
                     agreement: agreement,
                     hasUnresolvedKeys: hasUnresolvedKeys);

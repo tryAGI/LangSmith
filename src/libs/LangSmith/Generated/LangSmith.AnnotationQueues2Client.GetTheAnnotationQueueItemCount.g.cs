@@ -46,6 +46,7 @@ namespace LangSmith
             ref string? endTime,
             ref global::System.DateTime? minStartTime,
             ref global::System.DateTime? maxStartTime,
+            ref global::System.Guid? sourceRuleId,
             ref global::LangSmith.GetPlatformAnnotationQueuesItemsCountAgreement? agreement,
             ref bool? hasUnresolvedKeys);
         partial void PrepareGetTheAnnotationQueueItemCountRequest(
@@ -57,6 +58,7 @@ namespace LangSmith
             string? endTime,
             global::System.DateTime? minStartTime,
             global::System.DateTime? maxStartTime,
+            global::System.Guid? sourceRuleId,
             global::LangSmith.GetPlatformAnnotationQueuesItemsCountAgreement? agreement,
             bool? hasUnresolvedKeys);
         partial void ProcessGetTheAnnotationQueueItemCountResponse(
@@ -78,6 +80,7 @@ namespace LangSmith
         /// <param name="endTime"></param>
         /// <param name="minStartTime"></param>
         /// <param name="maxStartTime"></param>
+        /// <param name="sourceRuleId"></param>
         /// <param name="agreement"></param>
         /// <param name="hasUnresolvedKeys"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
@@ -90,6 +93,7 @@ namespace LangSmith
             string? endTime = default,
             global::System.DateTime? minStartTime = default,
             global::System.DateTime? maxStartTime = default,
+            global::System.Guid? sourceRuleId = default,
             global::LangSmith.GetPlatformAnnotationQueuesItemsCountAgreement? agreement = default,
             bool? hasUnresolvedKeys = default,
             global::LangSmith.AutoSDKRequestOptions? requestOptions = default,
@@ -102,6 +106,7 @@ namespace LangSmith
                 endTime: endTime,
                 minStartTime: minStartTime,
                 maxStartTime: maxStartTime,
+                sourceRuleId: sourceRuleId,
                 agreement: agreement,
                 hasUnresolvedKeys: hasUnresolvedKeys,
                 requestOptions: requestOptions,
@@ -120,6 +125,7 @@ namespace LangSmith
         /// <param name="endTime"></param>
         /// <param name="minStartTime"></param>
         /// <param name="maxStartTime"></param>
+        /// <param name="sourceRuleId"></param>
         /// <param name="agreement"></param>
         /// <param name="hasUnresolvedKeys"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
@@ -132,6 +138,7 @@ namespace LangSmith
             string? endTime = default,
             global::System.DateTime? minStartTime = default,
             global::System.DateTime? maxStartTime = default,
+            global::System.Guid? sourceRuleId = default,
             global::LangSmith.GetPlatformAnnotationQueuesItemsCountAgreement? agreement = default,
             bool? hasUnresolvedKeys = default,
             global::LangSmith.AutoSDKRequestOptions? requestOptions = default,
@@ -147,6 +154,7 @@ namespace LangSmith
                 endTime: ref endTime,
                 minStartTime: ref minStartTime,
                 maxStartTime: ref maxStartTime,
+                sourceRuleId: ref sourceRuleId,
                 agreement: ref agreement,
                 hasUnresolvedKeys: ref hasUnresolvedKeys);
 
@@ -184,6 +192,7 @@ namespace LangSmith
                                 .AddOptionalParameter("end_time", endTime)
                                 .AddOptionalParameter("min_start_time", minStartTime?.ToString("yyyy-MM-ddTHH:mm:ssZ"))
                                 .AddOptionalParameter("max_start_time", maxStartTime?.ToString("yyyy-MM-ddTHH:mm:ssZ"))
+                                .AddOptionalParameter("source_rule_id", sourceRuleId?.ToString())
                                 .AddOptionalParameter("agreement", agreement?.ToValueString())
                                 .AddOptionalParameter("has_unresolved_keys", hasUnresolvedKeys?.ToString().ToLowerInvariant())
                                 ;
@@ -233,6 +242,7 @@ namespace LangSmith
                     endTime: endTime,
                     minStartTime: minStartTime,
                     maxStartTime: maxStartTime,
+                    sourceRuleId: sourceRuleId,
                     agreement: agreement,
                     hasUnresolvedKeys: hasUnresolvedKeys);
 

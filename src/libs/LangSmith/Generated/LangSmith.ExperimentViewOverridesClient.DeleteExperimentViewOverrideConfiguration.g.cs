@@ -135,7 +135,7 @@ namespace LangSmith
             {
 
                             var __pathBuilder = new global::LangSmith.PathBuilder(
-                                path: $"/datasets/{datasetId}/experiment-view-overrides/{id}",
+                                path: $"/api/v1/platform/datasets/{datasetId}/experiment-view-overrides/{id}",
                                 baseUri: ResolveBaseUri(
                                 servers: s_DeleteExperimentViewOverrideConfigurationServers,
                                 defaultBaseUrl: "https://api.smith.langchain.com/"));
@@ -199,7 +199,7 @@ namespace LangSmith
                             context: global::LangSmith.AutoSDKRequestOptionsSupport.CreateHookContext(
                                 operationId: "DeleteExperimentViewOverrideConfiguration",
                                 methodName: "DeleteExperimentViewOverrideConfigurationAsync",
-                                pathTemplate: "$\"/datasets/{datasetId}/experiment-view-overrides/{id}\"",
+                                pathTemplate: "$\"/api/v1/platform/datasets/{datasetId}/experiment-view-overrides/{id}\"",
                                 httpMethod: "DELETE",
                                 baseUri: BaseUri,
                                 request: __httpRequest ?? throw new global::System.InvalidOperationException("The HTTP request was not created before invoking a request hook."),
@@ -233,7 +233,7 @@ namespace LangSmith
                             context: global::LangSmith.AutoSDKRequestOptionsSupport.CreateHookContext(
                                 operationId: "DeleteExperimentViewOverrideConfiguration",
                                 methodName: "DeleteExperimentViewOverrideConfigurationAsync",
-                                pathTemplate: "$\"/datasets/{datasetId}/experiment-view-overrides/{id}\"",
+                                pathTemplate: "$\"/api/v1/platform/datasets/{datasetId}/experiment-view-overrides/{id}\"",
                                 httpMethod: "DELETE",
                                 baseUri: BaseUri,
                                 request: __httpRequest ?? throw new global::System.InvalidOperationException("The HTTP request was not created before invoking a request hook."),
@@ -274,7 +274,7 @@ namespace LangSmith
                             context: global::LangSmith.AutoSDKRequestOptionsSupport.CreateHookContext(
                                 operationId: "DeleteExperimentViewOverrideConfiguration",
                                 methodName: "DeleteExperimentViewOverrideConfigurationAsync",
-                                pathTemplate: "$\"/datasets/{datasetId}/experiment-view-overrides/{id}\"",
+                                pathTemplate: "$\"/api/v1/platform/datasets/{datasetId}/experiment-view-overrides/{id}\"",
                                 httpMethod: "DELETE",
                                 baseUri: BaseUri,
                                 request: __httpRequest ?? throw new global::System.InvalidOperationException("The HTTP request was not created before invoking a request hook."),
@@ -322,7 +322,7 @@ namespace LangSmith
                             context: global::LangSmith.AutoSDKRequestOptionsSupport.CreateHookContext(
                                 operationId: "DeleteExperimentViewOverrideConfiguration",
                                 methodName: "DeleteExperimentViewOverrideConfigurationAsync",
-                                pathTemplate: "$\"/datasets/{datasetId}/experiment-view-overrides/{id}\"",
+                                pathTemplate: "$\"/api/v1/platform/datasets/{datasetId}/experiment-view-overrides/{id}\"",
                                 httpMethod: "DELETE",
                                 baseUri: BaseUri,
                                 request: __httpRequest ?? throw new global::System.InvalidOperationException("The HTTP request was not created before invoking a request hook."),
@@ -344,7 +344,7 @@ namespace LangSmith
                             context: global::LangSmith.AutoSDKRequestOptionsSupport.CreateHookContext(
                                 operationId: "DeleteExperimentViewOverrideConfiguration",
                                 methodName: "DeleteExperimentViewOverrideConfigurationAsync",
-                                pathTemplate: "$\"/datasets/{datasetId}/experiment-view-overrides/{id}\"",
+                                pathTemplate: "$\"/api/v1/platform/datasets/{datasetId}/experiment-view-overrides/{id}\"",
                                 httpMethod: "DELETE",
                                 baseUri: BaseUri,
                                 request: __httpRequest ?? throw new global::System.InvalidOperationException("The HTTP request was not created before invoking a request hook."),
@@ -359,7 +359,7 @@ namespace LangSmith
                                 retryReason: global::System.String.Empty,
                                 cancellationToken: __effectiveCancellationToken)).ConfigureAwait(false);
                 }
-                            // Invalid ID format" example({"error":"invalid experiment view override ID format"})
+                            // Invalid ID format
                             if ((int)__response.StatusCode == 400)
                             {
                                 string? __content_400 = null;
@@ -396,44 +396,7 @@ namespace LangSmith
                                         h => h.Key,
                                         h => h.Value));
                             }
-                            // Unauthorized access" example({"error":"Unauthorized"})
-                            if ((int)__response.StatusCode == 401)
-                            {
-                                string? __content_401 = null;
-                                global::System.Exception? __exception_401 = null;
-                                global::System.Collections.Generic.Dictionary<string, string>? __value_401 = null;
-                                try
-                                {
-                                    if (__effectiveReadResponseAsString)
-                                    {
-                                        __content_401 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
-                                        __value_401 = __content_401 is not { Length: > 0 } ? null : (global::System.Collections.Generic.Dictionary<string, string>?)global::System.Text.Json.JsonSerializer.Deserialize(__content_401, typeof(global::System.Collections.Generic.Dictionary<string, string>), JsonSerializerContext);
-                                    }
-                                    else
-                                    {
-                                        __content_401 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
-
-                                        __value_401 = __content_401 is not { Length: > 0 } ? null : (global::System.Collections.Generic.Dictionary<string, string>?)global::System.Text.Json.JsonSerializer.Deserialize(__content_401, typeof(global::System.Collections.Generic.Dictionary<string, string>), JsonSerializerContext);
-                                    }
-                                }
-                                catch (global::System.Exception __ex)
-                                {
-                                    __exception_401 = __ex;
-                                }
-
-
-                                throw global::LangSmith.ApiException<global::System.Collections.Generic.Dictionary<string, string>>.Create(
-                                    statusCode: __response.StatusCode,
-                                    message: __content_401 is { Length: > 0 } ? __content_401 : __response.ReasonPhrase ?? string.Empty,
-                                    innerException: __exception_401,
-                                    responseBody: __content_401,
-                                    responseObject: __value_401,
-                                    responseHeaders: global::System.Linq.Enumerable.ToDictionary(
-                                        __response.Headers,
-                                        h => h.Key,
-                                        h => h.Value));
-                            }
-                            // Override not found" example({"error":"experiment view override not found"})
+                            // Override not found
                             if ((int)__response.StatusCode == 404)
                             {
                                 string? __content_404 = null;
@@ -465,43 +428,6 @@ namespace LangSmith
                                     innerException: __exception_404,
                                     responseBody: __content_404,
                                     responseObject: __value_404,
-                                    responseHeaders: global::System.Linq.Enumerable.ToDictionary(
-                                        __response.Headers,
-                                        h => h.Key,
-                                        h => h.Value));
-                            }
-                            // Internal server error" example({"error":"internal server error"})
-                            if ((int)__response.StatusCode == 500)
-                            {
-                                string? __content_500 = null;
-                                global::System.Exception? __exception_500 = null;
-                                global::System.Collections.Generic.Dictionary<string, string>? __value_500 = null;
-                                try
-                                {
-                                    if (__effectiveReadResponseAsString)
-                                    {
-                                        __content_500 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
-                                        __value_500 = __content_500 is not { Length: > 0 } ? null : (global::System.Collections.Generic.Dictionary<string, string>?)global::System.Text.Json.JsonSerializer.Deserialize(__content_500, typeof(global::System.Collections.Generic.Dictionary<string, string>), JsonSerializerContext);
-                                    }
-                                    else
-                                    {
-                                        __content_500 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
-
-                                        __value_500 = __content_500 is not { Length: > 0 } ? null : (global::System.Collections.Generic.Dictionary<string, string>?)global::System.Text.Json.JsonSerializer.Deserialize(__content_500, typeof(global::System.Collections.Generic.Dictionary<string, string>), JsonSerializerContext);
-                                    }
-                                }
-                                catch (global::System.Exception __ex)
-                                {
-                                    __exception_500 = __ex;
-                                }
-
-
-                                throw global::LangSmith.ApiException<global::System.Collections.Generic.Dictionary<string, string>>.Create(
-                                    statusCode: __response.StatusCode,
-                                    message: __content_500 is { Length: > 0 } ? __content_500 : __response.ReasonPhrase ?? string.Empty,
-                                    innerException: __exception_500,
-                                    responseBody: __content_500,
-                                    responseObject: __value_500,
                                     responseHeaders: global::System.Linq.Enumerable.ToDictionary(
                                         __response.Headers,
                                         h => h.Key,

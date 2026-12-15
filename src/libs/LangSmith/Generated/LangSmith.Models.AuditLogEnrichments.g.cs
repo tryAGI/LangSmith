@@ -147,6 +147,12 @@ namespace LangSmith
         public global::LangSmith.AuditLogAgentCheck? AgentCheck { get; set; }
 
         /// <summary>
+        /// Memberships SSO just-in-time provisioning created at the user's sign-in. The user is the actor.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("sso_provisioning")]
+        public global::LangSmith.AuditLogSSOProvisioning? SsoProvisioning { get; set; }
+
+        /// <summary>
         /// Additional properties that are not explicitly defined in the schema
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -210,6 +216,9 @@ namespace LangSmith
         /// <param name="agentCheck">
         /// Agent the request was refused for because it is disabled, or whose access token named another agent than the API key.
         /// </param>
+        /// <param name="ssoProvisioning">
+        /// Memberships SSO just-in-time provisioning created at the user's sign-in. The user is the actor.
+        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
@@ -236,7 +245,8 @@ namespace LangSmith
             global::LangSmith.AuditLogServer? server,
             global::LangSmith.AuditLogAgentAccessToken? agentAccessToken,
             global::LangSmith.AuditLogSandboxCluster? sandboxCluster,
-            global::LangSmith.AuditLogAgentCheck? agentCheck)
+            global::LangSmith.AuditLogAgentCheck? agentCheck,
+            global::LangSmith.AuditLogSSOProvisioning? ssoProvisioning)
         {
             this.RequestMethod = requestMethod;
             this.RequestPath = requestPath;
@@ -261,6 +271,7 @@ namespace LangSmith
             this.AgentAccessToken = agentAccessToken;
             this.SandboxCluster = sandboxCluster;
             this.AgentCheck = agentCheck;
+            this.SsoProvisioning = ssoProvisioning;
         }
 
         /// <summary>

@@ -23,6 +23,12 @@ namespace LangSmith
         /// <summary>
         ///
         /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("custom_domain")]
+        public global::LangSmith.DataPlanesDataPlaneCustomDomain? CustomDomain { get; set; }
+
+        /// <summary>
+        ///
+        /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("firewall")]
         public global::LangSmith.DataPlanesDataPlaneFirewallSettings? Firewall { get; set; }
 
@@ -110,6 +116,7 @@ namespace LangSmith
         /// </summary>
         /// <param name="apiUrl"></param>
         /// <param name="createdAt"></param>
+        /// <param name="customDomain"></param>
         /// <param name="firewall"></param>
         /// <param name="fleetOidc"></param>
         /// <param name="id"></param>
@@ -131,6 +138,7 @@ namespace LangSmith
         public DataPlanesPublicDataPlane(
             string? apiUrl,
             string? createdAt,
+            global::LangSmith.DataPlanesDataPlaneCustomDomain? customDomain,
             global::LangSmith.DataPlanesDataPlaneFirewallSettings? firewall,
             global::LangSmith.DataPlanesDataPlaneFleetOIDCSettings? fleetOidc,
             string? id,
@@ -147,6 +155,7 @@ namespace LangSmith
         {
             this.ApiUrl = apiUrl;
             this.CreatedAt = createdAt;
+            this.CustomDomain = customDomain;
             this.Firewall = firewall;
             this.FleetOidc = fleetOidc;
             this.Id = id;
