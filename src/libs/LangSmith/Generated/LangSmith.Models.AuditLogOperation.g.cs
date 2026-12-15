@@ -195,6 +195,10 @@ namespace LangSmith
         /// <summary>
         ///
         /// </summary>
+        CreateAgentAuthOutboundIdentity,
+        /// <summary>
+        ///
+        /// </summary>
         CreateAgentEnvironment,
         /// <summary>
         ///
@@ -664,6 +668,10 @@ namespace LangSmith
         ///
         /// </summary>
         DeleteAgentAuthOidcIntegration,
+        /// <summary>
+        ///
+        /// </summary>
+        DeleteAgentAuthOutboundIdentity,
         /// <summary>
         ///
         /// </summary>
@@ -1479,6 +1487,10 @@ namespace LangSmith
         /// <summary>
         ///
         /// </summary>
+        IssueAgentAuthOutboundIdentityToken,
+        /// <summary>
+        ///
+        /// </summary>
         ListAccessPolicies,
         /// <summary>
         ///
@@ -1660,6 +1672,10 @@ namespace LangSmith
         ///
         /// </summary>
         PopulateAnnotationQueue,
+        /// <summary>
+        ///
+        /// </summary>
+        ProvisionSsoUser,
         /// <summary>
         ///
         /// </summary>
@@ -2056,6 +2072,10 @@ namespace LangSmith
         ///
         /// </summary>
         UpdateAgentAuthOidcIntegration,
+        /// <summary>
+        ///
+        /// </summary>
+        UpdateAgentAuthOutboundIdentity,
         /// <summary>
         ///
         /// </summary>
@@ -2487,6 +2507,10 @@ namespace LangSmith
         /// <summary>
         ///
         /// </summary>
+        UpdateWorkspacePatAccessPolicy,
+        /// <summary>
+        ///
+        /// </summary>
         UpdateWorkspacePendingMember,
         /// <summary>
         ///
@@ -2616,6 +2640,7 @@ namespace LangSmith
                 AuditLogOperation.CreateAgentAuthAppInstallation => "create_agent_auth_app_installation",
                 AuditLogOperation.CreateAgentAuthConnection => "create_agent_auth_connection",
                 AuditLogOperation.CreateAgentAuthOidcIntegration => "create_agent_auth_oidc_integration",
+                AuditLogOperation.CreateAgentAuthOutboundIdentity => "create_agent_auth_outbound_identity",
                 AuditLogOperation.CreateAgentEnvironment => "create_agent_environment",
                 AuditLogOperation.CreateAgentEnvironmentApiKey => "create_agent_environment_api_key",
                 AuditLogOperation.CreateAgentPolicy => "create_agent_policy",
@@ -2734,6 +2759,7 @@ namespace LangSmith
                 AuditLogOperation.DeleteAgentAuthAppInstallation => "delete_agent_auth_app_installation",
                 AuditLogOperation.DeleteAgentAuthConnection => "delete_agent_auth_connection",
                 AuditLogOperation.DeleteAgentAuthOidcIntegration => "delete_agent_auth_oidc_integration",
+                AuditLogOperation.DeleteAgentAuthOutboundIdentity => "delete_agent_auth_outbound_identity",
                 AuditLogOperation.DeleteAgentEnvironmentApiKey => "delete_agent_environment_api_key",
                 AuditLogOperation.DeleteAgentPolicy => "delete_agent_policy",
                 AuditLogOperation.DeleteAlertRule => "delete_alert_rule",
@@ -2937,6 +2963,7 @@ namespace LangSmith
                 AuditLogOperation.InvokeGateway => "invoke_gateway",
                 AuditLogOperation.InvokeMcpGateway => "invoke_mcp_gateway",
                 AuditLogOperation.InvokeMcpServer => "invoke_mcp_server",
+                AuditLogOperation.IssueAgentAuthOutboundIdentityToken => "issue_agent_auth_outbound_identity_token",
                 AuditLogOperation.ListAccessPolicies => "list_access_policies",
                 AuditLogOperation.ListAllOrgPersonalAccessTokens => "list_all_org_personal_access_tokens",
                 AuditLogOperation.ListAnnotationQueues => "list_annotation_queues",
@@ -2983,6 +3010,7 @@ namespace LangSmith
                 AuditLogOperation.MintAgentAccessToken => "mint_agent_access_token",
                 AuditLogOperation.MintSelfHostedLicense => "mint_self_hosted_license",
                 AuditLogOperation.PopulateAnnotationQueue => "populate_annotation_queue",
+                AuditLogOperation.ProvisionSsoUser => "provision_sso_user",
                 AuditLogOperation.PublishSimulationVersion => "publish_simulation_version",
                 AuditLogOperation.PurchasePrepaidGatewayProviderCredits => "purchase_prepaid_gateway_provider_credits",
                 AuditLogOperation.QueryGithubThreadOutcomes => "query_github_thread_outcomes",
@@ -3082,6 +3110,7 @@ namespace LangSmith
                 AuditLogOperation.UpdateAgentAuthApp => "update_agent_auth_app",
                 AuditLogOperation.UpdateAgentAuthConnection => "update_agent_auth_connection",
                 AuditLogOperation.UpdateAgentAuthOidcIntegration => "update_agent_auth_oidc_integration",
+                AuditLogOperation.UpdateAgentAuthOutboundIdentity => "update_agent_auth_outbound_identity",
                 AuditLogOperation.UpdateAgentAuthSettings => "update_agent_auth_settings",
                 AuditLogOperation.UpdateAgentPolicy => "update_agent_policy",
                 AuditLogOperation.UpdateAgentRuntime => "update_agent_runtime",
@@ -3189,6 +3218,7 @@ namespace LangSmith
                 AuditLogOperation.UpdateWebhookDestination => "update_webhook_destination",
                 AuditLogOperation.UpdateWorkspace => "update_workspace",
                 AuditLogOperation.UpdateWorkspaceMember => "update_workspace_member",
+                AuditLogOperation.UpdateWorkspacePatAccessPolicy => "update_workspace_pat_access_policy",
                 AuditLogOperation.UpdateWorkspacePendingMember => "update_workspace_pending_member",
                 AuditLogOperation.UpdateWorkspaceSecrets => "update_workspace_secrets",
                 AuditLogOperation.UploadSimulationAgentServiceGraph => "upload_simulation_agent_service_graph",
@@ -3263,6 +3293,7 @@ namespace LangSmith
                 "create_agent_auth_app_installation" => AuditLogOperation.CreateAgentAuthAppInstallation,
                 "create_agent_auth_connection" => AuditLogOperation.CreateAgentAuthConnection,
                 "create_agent_auth_oidc_integration" => AuditLogOperation.CreateAgentAuthOidcIntegration,
+                "create_agent_auth_outbound_identity" => AuditLogOperation.CreateAgentAuthOutboundIdentity,
                 "create_agent_environment" => AuditLogOperation.CreateAgentEnvironment,
                 "create_agent_environment_api_key" => AuditLogOperation.CreateAgentEnvironmentApiKey,
                 "create_agent_policy" => AuditLogOperation.CreateAgentPolicy,
@@ -3381,6 +3412,7 @@ namespace LangSmith
                 "delete_agent_auth_app_installation" => AuditLogOperation.DeleteAgentAuthAppInstallation,
                 "delete_agent_auth_connection" => AuditLogOperation.DeleteAgentAuthConnection,
                 "delete_agent_auth_oidc_integration" => AuditLogOperation.DeleteAgentAuthOidcIntegration,
+                "delete_agent_auth_outbound_identity" => AuditLogOperation.DeleteAgentAuthOutboundIdentity,
                 "delete_agent_environment_api_key" => AuditLogOperation.DeleteAgentEnvironmentApiKey,
                 "delete_agent_policy" => AuditLogOperation.DeleteAgentPolicy,
                 "delete_alert_rule" => AuditLogOperation.DeleteAlertRule,
@@ -3584,6 +3616,7 @@ namespace LangSmith
                 "invoke_gateway" => AuditLogOperation.InvokeGateway,
                 "invoke_mcp_gateway" => AuditLogOperation.InvokeMcpGateway,
                 "invoke_mcp_server" => AuditLogOperation.InvokeMcpServer,
+                "issue_agent_auth_outbound_identity_token" => AuditLogOperation.IssueAgentAuthOutboundIdentityToken,
                 "list_access_policies" => AuditLogOperation.ListAccessPolicies,
                 "list_all_org_personal_access_tokens" => AuditLogOperation.ListAllOrgPersonalAccessTokens,
                 "list_annotation_queues" => AuditLogOperation.ListAnnotationQueues,
@@ -3630,6 +3663,7 @@ namespace LangSmith
                 "mint_agent_access_token" => AuditLogOperation.MintAgentAccessToken,
                 "mint_self_hosted_license" => AuditLogOperation.MintSelfHostedLicense,
                 "populate_annotation_queue" => AuditLogOperation.PopulateAnnotationQueue,
+                "provision_sso_user" => AuditLogOperation.ProvisionSsoUser,
                 "publish_simulation_version" => AuditLogOperation.PublishSimulationVersion,
                 "purchase_prepaid_gateway_provider_credits" => AuditLogOperation.PurchasePrepaidGatewayProviderCredits,
                 "query_github_thread_outcomes" => AuditLogOperation.QueryGithubThreadOutcomes,
@@ -3729,6 +3763,7 @@ namespace LangSmith
                 "update_agent_auth_app" => AuditLogOperation.UpdateAgentAuthApp,
                 "update_agent_auth_connection" => AuditLogOperation.UpdateAgentAuthConnection,
                 "update_agent_auth_oidc_integration" => AuditLogOperation.UpdateAgentAuthOidcIntegration,
+                "update_agent_auth_outbound_identity" => AuditLogOperation.UpdateAgentAuthOutboundIdentity,
                 "update_agent_auth_settings" => AuditLogOperation.UpdateAgentAuthSettings,
                 "update_agent_policy" => AuditLogOperation.UpdateAgentPolicy,
                 "update_agent_runtime" => AuditLogOperation.UpdateAgentRuntime,
@@ -3836,6 +3871,7 @@ namespace LangSmith
                 "update_webhook_destination" => AuditLogOperation.UpdateWebhookDestination,
                 "update_workspace" => AuditLogOperation.UpdateWorkspace,
                 "update_workspace_member" => AuditLogOperation.UpdateWorkspaceMember,
+                "update_workspace_pat_access_policy" => AuditLogOperation.UpdateWorkspacePatAccessPolicy,
                 "update_workspace_pending_member" => AuditLogOperation.UpdateWorkspacePendingMember,
                 "update_workspace_secrets" => AuditLogOperation.UpdateWorkspaceSecrets,
                 "upload_simulation_agent_service_graph" => AuditLogOperation.UploadSimulationAgentServiceGraph,

@@ -40,10 +40,12 @@ namespace LangSmith
             };
         partial void PrepareQueryTracingDataWithSqlAsStreamArguments(
             global::System.Net.Http.HttpClient httpClient,
+            ref bool? schemaOnly,
             global::LangSmith.SqlqueryQueryRequest request);
         partial void PrepareQueryTracingDataWithSqlAsStreamRequest(
             global::System.Net.Http.HttpClient httpClient,
             global::System.Net.Http.HttpRequestMessage httpRequestMessage,
+            bool? schemaOnly,
             global::LangSmith.SqlqueryQueryRequest request);
         partial void ProcessQueryTracingDataWithSqlAsStreamResponse(
             global::System.Net.Http.HttpClient httpClient,
@@ -54,6 +56,7 @@ namespace LangSmith
         /// GET with body payload — no resources created. Returns the rows matching the read-only SQL query passed as the request payload, limited to the given tracing projects. Results are limited to a configured number of rows, 1000 by default.<br/>
         /// **Beta:** This endpoint is in active development and may change without notice.
         /// </summary>
+        /// <param name="schemaOnly"></param>
         /// <param name="request"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
@@ -61,6 +64,7 @@ namespace LangSmith
         public async global::System.Collections.Generic.IAsyncEnumerable<global::LangSmith.SharedSSEEvent> QueryTracingDataWithSqlAsStreamAsync(
 
             global::LangSmith.SqlqueryQueryRequest request,
+            bool? schemaOnly = default,
             global::LangSmith.AutoSDKRequestOptions? requestOptions = default,
             [global::System.Runtime.CompilerServices.EnumeratorCancellation] global::System.Threading.CancellationToken cancellationToken = default)
         {
@@ -70,6 +74,7 @@ namespace LangSmith
                 client: HttpClient);
             PrepareQueryTracingDataWithSqlAsStreamArguments(
                 httpClient: HttpClient,
+                schemaOnly: ref schemaOnly,
                 request: request);
 
 
@@ -100,6 +105,9 @@ namespace LangSmith
                                 baseUri: ResolveBaseUri(
                                 servers: s_QueryTracingDataWithSqlAsStreamServers,
                                 defaultBaseUrl: "https://api.smith.langchain.com/"));
+                            __pathBuilder
+                                .AddOptionalParameter("schema_only", schemaOnly?.ToString().ToLowerInvariant())
+                                ;
                             var __path = __pathBuilder.ToString();
                 __path = global::LangSmith.AutoSDKRequestOptionsSupport.AppendQueryParameters(
                     path: __path,
@@ -150,6 +158,7 @@ namespace LangSmith
                 PrepareQueryTracingDataWithSqlAsStreamRequest(
                     httpClient: HttpClient,
                     httpRequestMessage: __httpRequest,
+                    schemaOnly: schemaOnly,
                     request: request);
 
                 return __httpRequest;
@@ -623,6 +632,7 @@ namespace LangSmith
         /// GET with body payload — no resources created. Returns the rows matching the read-only SQL query passed as the request payload, limited to the given tracing projects. Results are limited to a configured number of rows, 1000 by default.<br/>
         /// **Beta:** This endpoint is in active development and may change without notice.
         /// </summary>
+        /// <param name="schemaOnly"></param>
         /// <param name="projectIds">
         /// ProjectIDs are the tracing projects the query can read.
         /// </param>
@@ -638,6 +648,7 @@ namespace LangSmith
         public async global::System.Collections.Generic.IAsyncEnumerable<global::LangSmith.SharedSSEEvent> QueryTracingDataWithSqlAsStreamAsync(
             global::System.Collections.Generic.IList<global::System.Guid> projectIds,
             string query,
+            bool? schemaOnly = default,
             global::LangSmith.AutoSDKRequestOptions? requestOptions = default,
             [global::System.Runtime.CompilerServices.EnumeratorCancellation] global::System.Threading.CancellationToken cancellationToken = default)
         {
@@ -648,6 +659,7 @@ namespace LangSmith
             };
 
             var __enumerable = QueryTracingDataWithSqlAsStreamAsync(
+                schemaOnly: schemaOnly,
                 request: __request,
                 requestOptions: requestOptions,
                 cancellationToken: cancellationToken);

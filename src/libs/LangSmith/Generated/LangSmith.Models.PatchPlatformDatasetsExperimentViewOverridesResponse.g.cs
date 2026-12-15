@@ -6,7 +6,7 @@ namespace LangSmith
     /// <summary>
     ///
     /// </summary>
-    public sealed partial class PatchDatasetsExperimentViewOverridesResponse
+    public sealed partial class PatchPlatformDatasetsExperimentViewOverridesResponse
     {
 
         /// <summary>

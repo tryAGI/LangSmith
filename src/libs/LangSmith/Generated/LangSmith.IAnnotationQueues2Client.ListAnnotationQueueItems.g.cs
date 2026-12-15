@@ -17,6 +17,7 @@ namespace LangSmith
         /// <param name="itemType"></param>
         /// <param name="minStartTime"></param>
         /// <param name="maxStartTime"></param>
+        /// <param name="sourceRuleId"></param>
         /// <param name="direction">
         /// Default Value: forward
         /// </param>
@@ -33,6 +34,7 @@ namespace LangSmith
             global::LangSmith.GetPlatformAnnotationQueuesItemsItemType? itemType = default,
             global::System.DateTime? minStartTime = default,
             global::System.DateTime? maxStartTime = default,
+            global::System.Guid? sourceRuleId = default,
             global::LangSmith.GetPlatformAnnotationQueuesItemsDirection? direction = default,
             global::LangSmith.GetPlatformAnnotationQueuesItemsAgreement? agreement = default,
             bool? hasUnresolvedKeys = default,
@@ -51,6 +53,7 @@ namespace LangSmith
         /// <param name="itemType"></param>
         /// <param name="minStartTime"></param>
         /// <param name="maxStartTime"></param>
+        /// <param name="sourceRuleId"></param>
         /// <param name="direction">
         /// Default Value: forward
         /// </param>
@@ -67,6 +70,7 @@ namespace LangSmith
             global::LangSmith.GetPlatformAnnotationQueuesItemsItemType? itemType = default,
             global::System.DateTime? minStartTime = default,
             global::System.DateTime? maxStartTime = default,
+            global::System.Guid? sourceRuleId = default,
             global::LangSmith.GetPlatformAnnotationQueuesItemsDirection? direction = default,
             global::LangSmith.GetPlatformAnnotationQueuesItemsAgreement? agreement = default,
             bool? hasUnresolvedKeys = default,

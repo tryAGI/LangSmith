@@ -60,6 +60,18 @@ namespace LangSmith
         /// <summary>
         ///
         /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("source_rule_id")]
+        public global::System.Guid? SourceRuleId { get; set; }
+
+        /// <summary>
+        ///
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("source_type")]
+        public global::LangSmith.AnnotationqueuesAnnotationQueueItemSourceType? SourceType { get; set; }
+
+        /// <summary>
+        ///
+        /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("start_time")]
         public string? StartTime { get; set; }
 
@@ -88,6 +100,8 @@ namespace LangSmith
         /// <param name="queueId"></param>
         /// <param name="runId"></param>
         /// <param name="sourceProposedExampleId"></param>
+        /// <param name="sourceRuleId"></param>
+        /// <param name="sourceType"></param>
         /// <param name="startTime"></param>
         /// <param name="threadId"></param>
 #if NET7_0_OR_GREATER
@@ -102,6 +116,8 @@ namespace LangSmith
             string? queueId,
             string? runId,
             string? sourceProposedExampleId,
+            global::System.Guid? sourceRuleId,
+            global::LangSmith.AnnotationqueuesAnnotationQueueItemSourceType? sourceType,
             string? startTime,
             string? threadId)
         {
@@ -113,6 +129,8 @@ namespace LangSmith
             this.QueueId = queueId;
             this.RunId = runId;
             this.SourceProposedExampleId = sourceProposedExampleId;
+            this.SourceRuleId = sourceRuleId;
+            this.SourceType = sourceType;
             this.StartTime = startTime;
             this.ThreadId = threadId;
         }

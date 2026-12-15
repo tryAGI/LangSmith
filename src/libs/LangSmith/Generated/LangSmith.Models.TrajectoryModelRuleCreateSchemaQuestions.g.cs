@@ -4,9 +4,9 @@
 namespace LangSmith
 {
     /// <summary>
-    ///
+    /// The questions, keyed by feedback key, in the order to ask them. Choice questions take up to 16 options.
     /// </summary>
-    public sealed partial class DeleteDatasetsExperimentViewOverridesResponse
+    public sealed partial class TrajectoryModelRuleCreateSchemaQuestions
     {
 
         /// <summary>

@@ -6,7 +6,7 @@ namespace LangSmith
     /// <summary>
     ///
     /// </summary>
-    public sealed partial class CreateDatasetsExperimentViewOverridesResponse
+    public sealed partial class DeletePlatformDatasetsExperimentViewOverridesResponse
     {
 
         /// <summary>
