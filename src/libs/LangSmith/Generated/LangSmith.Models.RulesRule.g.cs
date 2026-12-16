@@ -119,6 +119,14 @@ namespace LangSmith
         public string? DatasetName { get; set; }
 
         /// <summary>
+        /// DisabledReason says why LangSmith turned the rule off. "invalid_filter" means the<br/>
+        /// rule's filter uses syntax that is no longer supported; update the filter and<br/>
+        /// enable the rule again. Absent when the rule is enabled or was turned off by a user.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("disabled_reason")]
+        public string? DisabledReason { get; set; }
+
+        /// <summary>
         ///
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("display_name")]
@@ -376,6 +384,11 @@ namespace LangSmith
         /// <param name="correctionsDatasetId"></param>
         /// <param name="datasetId"></param>
         /// <param name="datasetName"></param>
+        /// <param name="disabledReason">
+        /// DisabledReason says why LangSmith turned the rule off. "invalid_filter" means the<br/>
+        /// rule's filter uses syntax that is no longer supported; update the filter and<br/>
+        /// enable the rule again. Absent when the rule is enabled or was turned off by a user.
+        /// </param>
         /// <param name="effectiveSpendLimit"></param>
         /// <param name="evaluatorId"></param>
         /// <param name="evaluatorName"></param>
@@ -432,6 +445,7 @@ namespace LangSmith
             global::System.Guid? correctionsDatasetId,
             global::System.Guid? datasetId,
             string? datasetName,
+            string? disabledReason,
             global::LangSmith.RulesSpendLimit? effectiveSpendLimit,
             global::System.Guid? evaluatorId,
             string? evaluatorName,
@@ -472,6 +486,7 @@ namespace LangSmith
             this.CreatedAt = createdAt;
             this.DatasetId = datasetId;
             this.DatasetName = datasetName;
+            this.DisabledReason = disabledReason;
             this.DisplayName = displayName ?? throw new global::System.ArgumentNullException(nameof(displayName));
             this.EffectiveSpendLimit = effectiveSpendLimit;
             this.EvaluatorId = evaluatorId;

@@ -786,6 +786,37 @@ namespace LangSmith
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AgentplatformAgentListResponse))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::LangSmith.AgentplatformAgent>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AgentplatformAgentUpdate))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AgentsAgentBackend))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AgentsComputerEnvironmentReference))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AgentsSandboxConfig))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AgentsAgentBackendType), TypeInfoPropertyName = "AgentsAgentBackendType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AgentsAgentDisplay))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AgentsAgentModel))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AgentsAgentOptions))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AgentsAgentPermissions))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AgentsAgentPermissionsIdentity), TypeInfoPropertyName = "AgentsAgentPermissionsIdentity2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AgentsSharedUsers))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AgentsAgentPermissionsTenantAccessLevel), TypeInfoPropertyName = "AgentsAgentPermissionsTenantAccessLevel2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AgentsAgentPermissionsVisibility), TypeInfoPropertyName = "AgentsAgentPermissionsVisibility2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AgentsAgentRegistry))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::LangSmith.AgentsAgentRegistryEnvironment>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AgentsAgentRegistryEnvironment))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AgentsAgentRegistrySourceType), TypeInfoPropertyName = "AgentsAgentRegistrySourceType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AgentsAgentRegistryEnvironmentEnvironment), TypeInfoPropertyName = "AgentsAgentRegistryEnvironmentEnvironment2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AgentsAgentSummary))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AgentsAgentSummaryAccessLevel), TypeInfoPropertyName = "AgentsAgentSummaryAccessLevel2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.UsersUserRef))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AgentsErrorResponse))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AgentsFileEntry))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AgentsFileEntryEncoding), TypeInfoPropertyName = "AgentsFileEntryEncoding2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AgentsFileEntryType), TypeInfoPropertyName = "AgentsFileEntryType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AgentsListAgentsResponse))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::LangSmith.AgentsAgentSummary>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AgentsSandboxConfigScope), TypeInfoPropertyName = "AgentsSandboxConfigScope2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AgentsSubagentSpec))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AgentsToolsConfig))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AgentsToolSpec))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::LangSmith.AgentsToolSpec>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AgreementAnswer))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AgreementState), TypeInfoPropertyName = "AgreementState2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AlertsAlertAction))]
@@ -1004,6 +1035,26 @@ namespace LangSmith
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.ExperimentViewOverridesExperimentViewOverride))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::LangSmith.ExperimentViewOverridesColumnOverride>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.ExperimentViewOverridesExperimentViewOverridePatchRequest))]
+    internal sealed partial class SourceGenerationContextChunk1 : global::System.Text.Json.Serialization.JsonSerializerContext
+    {
+    }
+
+    /// <summary>
+    ///
+    /// </summary>
+    [global::System.Text.Json.Serialization.JsonSourceGenerationOptions(
+        DefaultIgnoreCondition = global::System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull
+    )]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<string>), TypeInfoPropertyName = "IListString_System_Collections_Generic_IList_string")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AnyOf<global::LangSmith.CustomChartFeedbackCountMetric, global::LangSmith.CustomChartMetricCount, global::LangSmith.CustomChartFeedbackScoreMetricScalar, global::LangSmith.CustomChartMetricScalar, global::LangSmith.CustomChartFeedbackScoreMetricPercentile, global::LangSmith.CustomChartMetricPercentile>), TypeInfoPropertyName = "CustomChartMetricPercentile_3c8b9621ba7cc835")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AnyOf<global::LangSmith.CustomChartFeedbackCountMetric, global::LangSmith.CustomChartMetricCount, global::LangSmith.CustomChartFeedbackScoreMetricScalar, global::LangSmith.CustomChartMetricScalar, global::LangSmith.CustomChartFeedbackScoreMetricPercentile, global::LangSmith.CustomChartMetricPercentile, global::LangSmith.CustomChartMetricRatioInput>), TypeInfoPropertyName = "CustomChartMetricRatioInput_372327652f8276d4")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AnyOf<global::LangSmith.CustomChartFeedbackCountMetric, global::LangSmith.CustomChartMetricCount, global::LangSmith.CustomChartFeedbackScoreMetricScalar, global::LangSmith.CustomChartMetricScalar, global::LangSmith.CustomChartFeedbackScoreMetricPercentile, global::LangSmith.CustomChartMetricPercentile, global::LangSmith.CustomChartMetricRatioOutput>), TypeInfoPropertyName = "CustomChartMetricRatioOutput_125f522109f228e4")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<string?>), TypeInfoPropertyName = "IListString_System_Collections_Generic_IList_string_3")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AnyOf<global::LangSmith.CustomChartFeedbackCountMetric, global::LangSmith.CustomChartMetricCount, global::LangSmith.CustomChartFeedbackScoreMetricScalar, global::LangSmith.CustomChartMetricScalar, global::LangSmith.CustomChartFeedbackScoreMetricPercentile, global::LangSmith.CustomChartMetricPercentile>?), TypeInfoPropertyName = "CustomChartMetricPercentile_ff9d133b07e10395")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AnyOf<global::LangSmith.CustomChartFeedbackCountMetric, global::LangSmith.CustomChartMetricCount, global::LangSmith.CustomChartFeedbackScoreMetricScalar, global::LangSmith.CustomChartMetricScalar, global::LangSmith.CustomChartFeedbackScoreMetricPercentile, global::LangSmith.CustomChartMetricPercentile, global::LangSmith.CustomChartMetricRatioInput>?), TypeInfoPropertyName = "CustomChartMetricRatioInput_15ca9eb077ac095f")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AnyOf<global::LangSmith.CustomChartFeedbackCountMetric, global::LangSmith.CustomChartMetricCount, global::LangSmith.CustomChartFeedbackScoreMetricScalar, global::LangSmith.CustomChartMetricScalar, global::LangSmith.CustomChartFeedbackScoreMetricPercentile, global::LangSmith.CustomChartMetricPercentile, global::LangSmith.CustomChartMetricRatioOutput>?), TypeInfoPropertyName = "CustomChartMetricRatioOutput_99ecc4c2c22d8e42")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<string>), TypeInfoPropertyName = "ListString_System_Collections_Generic_List_string")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<string?>), TypeInfoPropertyName = "ListString_System_Collections_Generic_List_string_3")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.ExperimentViewOverridesExperimentViewOverridePostRequest))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.FeaturesDisableModelRequest))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.FeaturesErrorResponse))]
@@ -1035,26 +1086,6 @@ namespace LangSmith
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.HubEnvironmentsUpdateEnvironmentsRequest))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.InfoBatchIngestConfig))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.InfoCustomerInfo))]
-    internal sealed partial class SourceGenerationContextChunk1 : global::System.Text.Json.Serialization.JsonSerializerContext
-    {
-    }
-
-    /// <summary>
-    ///
-    /// </summary>
-    [global::System.Text.Json.Serialization.JsonSourceGenerationOptions(
-        DefaultIgnoreCondition = global::System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull
-    )]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<string>), TypeInfoPropertyName = "IListString_System_Collections_Generic_IList_string")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AnyOf<global::LangSmith.CustomChartFeedbackCountMetric, global::LangSmith.CustomChartMetricCount, global::LangSmith.CustomChartFeedbackScoreMetricScalar, global::LangSmith.CustomChartMetricScalar, global::LangSmith.CustomChartFeedbackScoreMetricPercentile, global::LangSmith.CustomChartMetricPercentile>), TypeInfoPropertyName = "CustomChartMetricPercentile_3c8b9621ba7cc835")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AnyOf<global::LangSmith.CustomChartFeedbackCountMetric, global::LangSmith.CustomChartMetricCount, global::LangSmith.CustomChartFeedbackScoreMetricScalar, global::LangSmith.CustomChartMetricScalar, global::LangSmith.CustomChartFeedbackScoreMetricPercentile, global::LangSmith.CustomChartMetricPercentile, global::LangSmith.CustomChartMetricRatioInput>), TypeInfoPropertyName = "CustomChartMetricRatioInput_372327652f8276d4")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AnyOf<global::LangSmith.CustomChartFeedbackCountMetric, global::LangSmith.CustomChartMetricCount, global::LangSmith.CustomChartFeedbackScoreMetricScalar, global::LangSmith.CustomChartMetricScalar, global::LangSmith.CustomChartFeedbackScoreMetricPercentile, global::LangSmith.CustomChartMetricPercentile, global::LangSmith.CustomChartMetricRatioOutput>), TypeInfoPropertyName = "CustomChartMetricRatioOutput_125f522109f228e4")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<string?>), TypeInfoPropertyName = "IListString_System_Collections_Generic_IList_string_3")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AnyOf<global::LangSmith.CustomChartFeedbackCountMetric, global::LangSmith.CustomChartMetricCount, global::LangSmith.CustomChartFeedbackScoreMetricScalar, global::LangSmith.CustomChartMetricScalar, global::LangSmith.CustomChartFeedbackScoreMetricPercentile, global::LangSmith.CustomChartMetricPercentile>?), TypeInfoPropertyName = "CustomChartMetricPercentile_ff9d133b07e10395")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AnyOf<global::LangSmith.CustomChartFeedbackCountMetric, global::LangSmith.CustomChartMetricCount, global::LangSmith.CustomChartFeedbackScoreMetricScalar, global::LangSmith.CustomChartMetricScalar, global::LangSmith.CustomChartFeedbackScoreMetricPercentile, global::LangSmith.CustomChartMetricPercentile, global::LangSmith.CustomChartMetricRatioInput>?), TypeInfoPropertyName = "CustomChartMetricRatioInput_15ca9eb077ac095f")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AnyOf<global::LangSmith.CustomChartFeedbackCountMetric, global::LangSmith.CustomChartMetricCount, global::LangSmith.CustomChartFeedbackScoreMetricScalar, global::LangSmith.CustomChartMetricScalar, global::LangSmith.CustomChartFeedbackScoreMetricPercentile, global::LangSmith.CustomChartMetricPercentile, global::LangSmith.CustomChartMetricRatioOutput>?), TypeInfoPropertyName = "CustomChartMetricRatioOutput_99ecc4c2c22d8e42")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<string>), TypeInfoPropertyName = "ListString_System_Collections_Generic_List_string")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<string?>), TypeInfoPropertyName = "ListString_System_Collections_Generic_List_string_3")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.InfoInfoGetResponse))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.InfoSDKVersions))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.IntegrationsAgentBuilderIntegrationsPayload))]
@@ -1085,6 +1116,10 @@ namespace LangSmith
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::LangSmith.IssuesViewedIssue>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.IssuesViewedIssue))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.RunsanalyticsMetricDefinition))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.LangchainComSmithFleetAgentsAgent))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.LangchainComSmithFleetAgentsAgentAccessLevel), TypeInfoPropertyName = "LangchainComSmithFleetAgentsAgentAccessLevel2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.Dictionary<string, global::LangSmith.AgentsFileEntry>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::LangSmith.AgentsSubagentSpec>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.McpVendorsArcadeAccountOrg))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.McpVendorsArcadeAccountProject))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.McpVendorsArcadeAccountResponseList))]
@@ -1426,6 +1461,13 @@ namespace LangSmith
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.TenantsListTenantsResponse))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::LangSmith.TenantsTenant>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.TenantsTenant))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.ThreadsCreateThreadOptions))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.ThreadsCreateThreadRequest))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.ThreadsCreateThreadRequestIfExists), TypeInfoPropertyName = "ThreadsCreateThreadRequestIfExists2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.ThreadsErrorResponse))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.ThreadsListThreadsResponse))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::LangSmith.ThreadsThreadSummary>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.ThreadsThreadSummary))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.ThreadsPublicSharedThreadTraceRunsResponseBody))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.ThreadsQuerySingleThreadStatsResponseBody))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.ThreadsQueryThreadStatsRequestBody))]
@@ -1446,7 +1488,18 @@ namespace LangSmith
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.ThreadsSandboxScope), TypeInfoPropertyName = "ThreadsSandboxScope2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.ThreadsSandboxStatus), TypeInfoPropertyName = "ThreadsSandboxStatus2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.ThreadsSingleThreadStatsSelectField), TypeInfoPropertyName = "ThreadsSingleThreadStatsSelectField2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.ThreadsThread))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.ThreadsThreadStatus), TypeInfoPropertyName = "ThreadsThreadStatus2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.ThreadsThreadAgent))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.ThreadsThreadDetail))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.ThreadsThreadDetailStatus), TypeInfoPropertyName = "ThreadsThreadDetailStatus2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.ThreadsThreadMessagePreview))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.ThreadsThreadMessagePreviewType), TypeInfoPropertyName = "ThreadsThreadMessagePreviewType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.ThreadsThreadSummaryStatus), TypeInfoPropertyName = "ThreadsThreadSummaryStatus2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.ThreadsThreadTraceSelectField), TypeInfoPropertyName = "ThreadsThreadTraceSelectField2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.ThreadsUpdateThreadMetadata))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.ThreadsUpdateThreadRequest))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.ThreadsUpdateThreadResponse))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.ThreadshareCreateShareTokenRequestBody))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.ThreadshareShareTokenResponseBody))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.ThreadshareThreadManifest))]
@@ -1492,6 +1545,26 @@ namespace LangSmith
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.UserGroupsUserGroupAccessPolicy))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.UserGroupsListUserGroupMembersResponse))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::LangSmith.UserGroupsUserGroupMember>))]
+    internal sealed partial class SourceGenerationContextChunk2 : global::System.Text.Json.Serialization.JsonSerializerContext
+    {
+    }
+
+    /// <summary>
+    ///
+    /// </summary>
+    [global::System.Text.Json.Serialization.JsonSourceGenerationOptions(
+        DefaultIgnoreCondition = global::System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull
+    )]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<string>), TypeInfoPropertyName = "IListString_System_Collections_Generic_IList_string")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AnyOf<global::LangSmith.CustomChartFeedbackCountMetric, global::LangSmith.CustomChartMetricCount, global::LangSmith.CustomChartFeedbackScoreMetricScalar, global::LangSmith.CustomChartMetricScalar, global::LangSmith.CustomChartFeedbackScoreMetricPercentile, global::LangSmith.CustomChartMetricPercentile>), TypeInfoPropertyName = "CustomChartMetricPercentile_3c8b9621ba7cc835")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AnyOf<global::LangSmith.CustomChartFeedbackCountMetric, global::LangSmith.CustomChartMetricCount, global::LangSmith.CustomChartFeedbackScoreMetricScalar, global::LangSmith.CustomChartMetricScalar, global::LangSmith.CustomChartFeedbackScoreMetricPercentile, global::LangSmith.CustomChartMetricPercentile, global::LangSmith.CustomChartMetricRatioInput>), TypeInfoPropertyName = "CustomChartMetricRatioInput_372327652f8276d4")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AnyOf<global::LangSmith.CustomChartFeedbackCountMetric, global::LangSmith.CustomChartMetricCount, global::LangSmith.CustomChartFeedbackScoreMetricScalar, global::LangSmith.CustomChartMetricScalar, global::LangSmith.CustomChartFeedbackScoreMetricPercentile, global::LangSmith.CustomChartMetricPercentile, global::LangSmith.CustomChartMetricRatioOutput>), TypeInfoPropertyName = "CustomChartMetricRatioOutput_125f522109f228e4")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<string?>), TypeInfoPropertyName = "IListString_System_Collections_Generic_IList_string_3")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AnyOf<global::LangSmith.CustomChartFeedbackCountMetric, global::LangSmith.CustomChartMetricCount, global::LangSmith.CustomChartFeedbackScoreMetricScalar, global::LangSmith.CustomChartMetricScalar, global::LangSmith.CustomChartFeedbackScoreMetricPercentile, global::LangSmith.CustomChartMetricPercentile>?), TypeInfoPropertyName = "CustomChartMetricPercentile_ff9d133b07e10395")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AnyOf<global::LangSmith.CustomChartFeedbackCountMetric, global::LangSmith.CustomChartMetricCount, global::LangSmith.CustomChartFeedbackScoreMetricScalar, global::LangSmith.CustomChartMetricScalar, global::LangSmith.CustomChartFeedbackScoreMetricPercentile, global::LangSmith.CustomChartMetricPercentile, global::LangSmith.CustomChartMetricRatioInput>?), TypeInfoPropertyName = "CustomChartMetricRatioInput_15ca9eb077ac095f")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AnyOf<global::LangSmith.CustomChartFeedbackCountMetric, global::LangSmith.CustomChartMetricCount, global::LangSmith.CustomChartFeedbackScoreMetricScalar, global::LangSmith.CustomChartMetricScalar, global::LangSmith.CustomChartFeedbackScoreMetricPercentile, global::LangSmith.CustomChartMetricPercentile, global::LangSmith.CustomChartMetricRatioOutput>?), TypeInfoPropertyName = "CustomChartMetricRatioOutput_99ecc4c2c22d8e42")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<string>), TypeInfoPropertyName = "ListString_System_Collections_Generic_List_string")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<string?>), TypeInfoPropertyName = "ListString_System_Collections_Generic_List_string_3")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.UserGroupsUserGroupMember))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.UserGroupsListUserGroupWorkspaceGrantsResponse))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::LangSmith.UserGroupsUserGroupWorkspaceGrant>))]
@@ -1511,7 +1584,6 @@ namespace LangSmith
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.UsersListResponse))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::LangSmith.UsersUser>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.UsersUser))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.UsersUserRef))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.WorkspacesListSecretsResponse))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::LangSmith.WorkspaceSecret>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.WorkspacesListWorkspacesResponse))]
@@ -1545,26 +1617,6 @@ namespace LangSmith
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.SharedSSEEvent))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.SharedSSEEventEvent), TypeInfoPropertyName = "SharedSSEEventEvent2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.SessionFeedbackStat))]
-    internal sealed partial class SourceGenerationContextChunk2 : global::System.Text.Json.Serialization.JsonSerializerContext
-    {
-    }
-
-    /// <summary>
-    ///
-    /// </summary>
-    [global::System.Text.Json.Serialization.JsonSourceGenerationOptions(
-        DefaultIgnoreCondition = global::System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull
-    )]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<string>), TypeInfoPropertyName = "IListString_System_Collections_Generic_IList_string")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AnyOf<global::LangSmith.CustomChartFeedbackCountMetric, global::LangSmith.CustomChartMetricCount, global::LangSmith.CustomChartFeedbackScoreMetricScalar, global::LangSmith.CustomChartMetricScalar, global::LangSmith.CustomChartFeedbackScoreMetricPercentile, global::LangSmith.CustomChartMetricPercentile>), TypeInfoPropertyName = "CustomChartMetricPercentile_3c8b9621ba7cc835")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AnyOf<global::LangSmith.CustomChartFeedbackCountMetric, global::LangSmith.CustomChartMetricCount, global::LangSmith.CustomChartFeedbackScoreMetricScalar, global::LangSmith.CustomChartMetricScalar, global::LangSmith.CustomChartFeedbackScoreMetricPercentile, global::LangSmith.CustomChartMetricPercentile, global::LangSmith.CustomChartMetricRatioInput>), TypeInfoPropertyName = "CustomChartMetricRatioInput_372327652f8276d4")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AnyOf<global::LangSmith.CustomChartFeedbackCountMetric, global::LangSmith.CustomChartMetricCount, global::LangSmith.CustomChartFeedbackScoreMetricScalar, global::LangSmith.CustomChartMetricScalar, global::LangSmith.CustomChartFeedbackScoreMetricPercentile, global::LangSmith.CustomChartMetricPercentile, global::LangSmith.CustomChartMetricRatioOutput>), TypeInfoPropertyName = "CustomChartMetricRatioOutput_125f522109f228e4")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<string?>), TypeInfoPropertyName = "IListString_System_Collections_Generic_IList_string_3")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AnyOf<global::LangSmith.CustomChartFeedbackCountMetric, global::LangSmith.CustomChartMetricCount, global::LangSmith.CustomChartFeedbackScoreMetricScalar, global::LangSmith.CustomChartMetricScalar, global::LangSmith.CustomChartFeedbackScoreMetricPercentile, global::LangSmith.CustomChartMetricPercentile>?), TypeInfoPropertyName = "CustomChartMetricPercentile_ff9d133b07e10395")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AnyOf<global::LangSmith.CustomChartFeedbackCountMetric, global::LangSmith.CustomChartMetricCount, global::LangSmith.CustomChartFeedbackScoreMetricScalar, global::LangSmith.CustomChartMetricScalar, global::LangSmith.CustomChartFeedbackScoreMetricPercentile, global::LangSmith.CustomChartMetricPercentile, global::LangSmith.CustomChartMetricRatioInput>?), TypeInfoPropertyName = "CustomChartMetricRatioInput_15ca9eb077ac095f")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AnyOf<global::LangSmith.CustomChartFeedbackCountMetric, global::LangSmith.CustomChartMetricCount, global::LangSmith.CustomChartFeedbackScoreMetricScalar, global::LangSmith.CustomChartMetricScalar, global::LangSmith.CustomChartFeedbackScoreMetricPercentile, global::LangSmith.CustomChartMetricPercentile, global::LangSmith.CustomChartMetricRatioOutput>?), TypeInfoPropertyName = "CustomChartMetricRatioOutput_99ecc4c2c22d8e42")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<string>), TypeInfoPropertyName = "ListString_System_Collections_Generic_List_string")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<string?>), TypeInfoPropertyName = "ListString_System_Collections_Generic_List_string_3")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.SessionFeedbackStatType), TypeInfoPropertyName = "SessionFeedbackStatType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.SessionTraceTier), TypeInfoPropertyName = "SessionTraceTier2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.Dictionary<string, global::LangSmith.SessionFeedbackStat>))]
@@ -1671,6 +1723,16 @@ namespace LangSmith
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.ListWorkspacesV2SortBy), TypeInfoPropertyName = "ListWorkspacesV2SortBy2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.ListWorkspacesV2SortOrder), TypeInfoPropertyName = "ListWorkspacesV2SortOrder2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.GetOrgsCurrentDataPlanesView), TypeInfoPropertyName = "GetOrgsCurrentDataPlanesView2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.GetFleetAgentsAudience), TypeInfoPropertyName = "GetFleetAgentsAudience2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.GetFleetAgentsSortBy), TypeInfoPropertyName = "GetFleetAgentsSortBy2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.GetFleetAgentsSortOrder), TypeInfoPropertyName = "GetFleetAgentsSortOrder2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.GetFleetAgentsInclude), TypeInfoPropertyName = "GetFleetAgentsInclude2_3")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.GetFleetAgentsInclude2), TypeInfoPropertyName = "GetFleetAgentsInclude22")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.GetFleetThreadsStatus), TypeInfoPropertyName = "GetFleetThreadsStatus2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::LangSmith.GetFleetThreadsIncludeItem>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.GetFleetThreadsIncludeItem), TypeInfoPropertyName = "GetFleetThreadsIncludeItem2_3")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::LangSmith.GetFleetThreadsIncludeItem2>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.GetFleetThreadsIncludeItem2), TypeInfoPropertyName = "GetFleetThreadsIncludeItem22")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.GetFleetUsageAgentsSortBy), TypeInfoPropertyName = "GetFleetUsageAgentsSortBy2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.GetFleetUsageAgentsSortOrder), TypeInfoPropertyName = "GetFleetUsageAgentsSortOrder2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.GetFleetUsageUsersSortBy), TypeInfoPropertyName = "GetFleetUsageUsersSortBy2")]
@@ -1987,6 +2049,16 @@ namespace LangSmith
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AgentplatformAgentType?), TypeInfoPropertyName = "NullableAgentplatformAgentType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AgentplatformAgentSourceType?), TypeInfoPropertyName = "NullableAgentplatformAgentSourceType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AgentplatformAgentEnvironmentName?), TypeInfoPropertyName = "NullableAgentplatformAgentEnvironmentName2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AgentsAgentBackendType?), TypeInfoPropertyName = "NullableAgentsAgentBackendType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AgentsAgentPermissionsIdentity?), TypeInfoPropertyName = "NullableAgentsAgentPermissionsIdentity2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AgentsAgentPermissionsTenantAccessLevel?), TypeInfoPropertyName = "NullableAgentsAgentPermissionsTenantAccessLevel2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AgentsAgentPermissionsVisibility?), TypeInfoPropertyName = "NullableAgentsAgentPermissionsVisibility2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AgentsAgentRegistrySourceType?), TypeInfoPropertyName = "NullableAgentsAgentRegistrySourceType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AgentsAgentRegistryEnvironmentEnvironment?), TypeInfoPropertyName = "NullableAgentsAgentRegistryEnvironmentEnvironment2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AgentsAgentSummaryAccessLevel?), TypeInfoPropertyName = "NullableAgentsAgentSummaryAccessLevel2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AgentsFileEntryEncoding?), TypeInfoPropertyName = "NullableAgentsFileEntryEncoding2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AgentsFileEntryType?), TypeInfoPropertyName = "NullableAgentsFileEntryType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AgentsSandboxConfigScope?), TypeInfoPropertyName = "NullableAgentsSandboxConfigScope2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AgreementState?), TypeInfoPropertyName = "NullableAgreementState2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AlertsAlertActionTarget?), TypeInfoPropertyName = "NullableAlertsAlertActionTarget2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AlertsAlertActionBaseTarget?), TypeInfoPropertyName = "NullableAlertsAlertActionBaseTarget2")]
@@ -1999,6 +2071,26 @@ namespace LangSmith
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AlertsAlertRuleBaseOperator?), TypeInfoPropertyName = "NullableAlertsAlertRuleBaseOperator2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AlertsAlertRuleBaseType?), TypeInfoPropertyName = "NullableAlertsAlertRuleBaseType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AnnotationqueuesAnnotationQueueItemType?), TypeInfoPropertyName = "NullableAnnotationqueuesAnnotationQueueItemType2")]
+    internal sealed partial class SourceGenerationContextChunk3 : global::System.Text.Json.Serialization.JsonSerializerContext
+    {
+    }
+
+    /// <summary>
+    ///
+    /// </summary>
+    [global::System.Text.Json.Serialization.JsonSourceGenerationOptions(
+        DefaultIgnoreCondition = global::System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull
+    )]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<string>), TypeInfoPropertyName = "IListString_System_Collections_Generic_IList_string")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AnyOf<global::LangSmith.CustomChartFeedbackCountMetric, global::LangSmith.CustomChartMetricCount, global::LangSmith.CustomChartFeedbackScoreMetricScalar, global::LangSmith.CustomChartMetricScalar, global::LangSmith.CustomChartFeedbackScoreMetricPercentile, global::LangSmith.CustomChartMetricPercentile>), TypeInfoPropertyName = "CustomChartMetricPercentile_3c8b9621ba7cc835")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AnyOf<global::LangSmith.CustomChartFeedbackCountMetric, global::LangSmith.CustomChartMetricCount, global::LangSmith.CustomChartFeedbackScoreMetricScalar, global::LangSmith.CustomChartMetricScalar, global::LangSmith.CustomChartFeedbackScoreMetricPercentile, global::LangSmith.CustomChartMetricPercentile, global::LangSmith.CustomChartMetricRatioInput>), TypeInfoPropertyName = "CustomChartMetricRatioInput_372327652f8276d4")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AnyOf<global::LangSmith.CustomChartFeedbackCountMetric, global::LangSmith.CustomChartMetricCount, global::LangSmith.CustomChartFeedbackScoreMetricScalar, global::LangSmith.CustomChartMetricScalar, global::LangSmith.CustomChartFeedbackScoreMetricPercentile, global::LangSmith.CustomChartMetricPercentile, global::LangSmith.CustomChartMetricRatioOutput>), TypeInfoPropertyName = "CustomChartMetricRatioOutput_125f522109f228e4")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<string?>), TypeInfoPropertyName = "IListString_System_Collections_Generic_IList_string_3")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AnyOf<global::LangSmith.CustomChartFeedbackCountMetric, global::LangSmith.CustomChartMetricCount, global::LangSmith.CustomChartFeedbackScoreMetricScalar, global::LangSmith.CustomChartMetricScalar, global::LangSmith.CustomChartFeedbackScoreMetricPercentile, global::LangSmith.CustomChartMetricPercentile>?), TypeInfoPropertyName = "CustomChartMetricPercentile_ff9d133b07e10395")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AnyOf<global::LangSmith.CustomChartFeedbackCountMetric, global::LangSmith.CustomChartMetricCount, global::LangSmith.CustomChartFeedbackScoreMetricScalar, global::LangSmith.CustomChartMetricScalar, global::LangSmith.CustomChartFeedbackScoreMetricPercentile, global::LangSmith.CustomChartMetricPercentile, global::LangSmith.CustomChartMetricRatioInput>?), TypeInfoPropertyName = "CustomChartMetricRatioInput_15ca9eb077ac095f")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AnyOf<global::LangSmith.CustomChartFeedbackCountMetric, global::LangSmith.CustomChartMetricCount, global::LangSmith.CustomChartFeedbackScoreMetricScalar, global::LangSmith.CustomChartMetricScalar, global::LangSmith.CustomChartFeedbackScoreMetricPercentile, global::LangSmith.CustomChartMetricPercentile, global::LangSmith.CustomChartMetricRatioOutput>?), TypeInfoPropertyName = "CustomChartMetricRatioOutput_99ecc4c2c22d8e42")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<string>), TypeInfoPropertyName = "ListString_System_Collections_Generic_List_string")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<string?>), TypeInfoPropertyName = "ListString_System_Collections_Generic_List_string_3")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AnnotationqueuesAnnotationQueueItemPlacementResponseSection?), TypeInfoPropertyName = "NullableAnnotationqueuesAnnotationQueueItemPlacementResponseSection2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AnnotationqueuesAnnotationQueueReviewStatus?), TypeInfoPropertyName = "NullableAnnotationqueuesAnnotationQueueReviewStatus2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AuthSandboxDelegationMode?), TypeInfoPropertyName = "NullableAuthSandboxDelegationMode2")]
@@ -2031,6 +2123,7 @@ namespace LangSmith
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.IssuesIssueFixVerificationStatus?), TypeInfoPropertyName = "NullableIssuesIssueFixVerificationStatus2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.IssuesIssueValidationResultOutcome?), TypeInfoPropertyName = "NullableIssuesIssueValidationResultOutcome2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.IssuesLinearSyncState?), TypeInfoPropertyName = "NullableIssuesLinearSyncState2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.LangchainComSmithFleetAgentsAgentAccessLevel?), TypeInfoPropertyName = "NullableLangchainComSmithFleetAgentsAgentAccessLevel2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.McpVendorsMcpVendorStatus?), TypeInfoPropertyName = "NullableMcpVendorsMcpVendorStatus2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.ProductfeedbackCategory?), TypeInfoPropertyName = "NullableProductfeedbackCategory2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.ProductfeedbackSource?), TypeInfoPropertyName = "NullableProductfeedbackSource2")]
@@ -2071,26 +2164,6 @@ namespace LangSmith
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.SandboxesCreateSnapshotPayloadArchitecture?), TypeInfoPropertyName = "NullableSandboxesCreateSnapshotPayloadArchitecture2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.SandboxesDownloadURLPayloadCspSandboxFlag?), TypeInfoPropertyName = "NullableSandboxesDownloadURLPayloadCspSandboxFlag2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.SandboxesDownloadURLPayloadCspSourceBundle?), TypeInfoPropertyName = "NullableSandboxesDownloadURLPayloadCspSourceBundle2")]
-    internal sealed partial class SourceGenerationContextChunk3 : global::System.Text.Json.Serialization.JsonSerializerContext
-    {
-    }
-
-    /// <summary>
-    ///
-    /// </summary>
-    [global::System.Text.Json.Serialization.JsonSourceGenerationOptions(
-        DefaultIgnoreCondition = global::System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull
-    )]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<string>), TypeInfoPropertyName = "IListString_System_Collections_Generic_IList_string")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AnyOf<global::LangSmith.CustomChartFeedbackCountMetric, global::LangSmith.CustomChartMetricCount, global::LangSmith.CustomChartFeedbackScoreMetricScalar, global::LangSmith.CustomChartMetricScalar, global::LangSmith.CustomChartFeedbackScoreMetricPercentile, global::LangSmith.CustomChartMetricPercentile>), TypeInfoPropertyName = "CustomChartMetricPercentile_3c8b9621ba7cc835")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AnyOf<global::LangSmith.CustomChartFeedbackCountMetric, global::LangSmith.CustomChartMetricCount, global::LangSmith.CustomChartFeedbackScoreMetricScalar, global::LangSmith.CustomChartMetricScalar, global::LangSmith.CustomChartFeedbackScoreMetricPercentile, global::LangSmith.CustomChartMetricPercentile, global::LangSmith.CustomChartMetricRatioInput>), TypeInfoPropertyName = "CustomChartMetricRatioInput_372327652f8276d4")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AnyOf<global::LangSmith.CustomChartFeedbackCountMetric, global::LangSmith.CustomChartMetricCount, global::LangSmith.CustomChartFeedbackScoreMetricScalar, global::LangSmith.CustomChartMetricScalar, global::LangSmith.CustomChartFeedbackScoreMetricPercentile, global::LangSmith.CustomChartMetricPercentile, global::LangSmith.CustomChartMetricRatioOutput>), TypeInfoPropertyName = "CustomChartMetricRatioOutput_125f522109f228e4")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<string?>), TypeInfoPropertyName = "IListString_System_Collections_Generic_IList_string_3")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AnyOf<global::LangSmith.CustomChartFeedbackCountMetric, global::LangSmith.CustomChartMetricCount, global::LangSmith.CustomChartFeedbackScoreMetricScalar, global::LangSmith.CustomChartMetricScalar, global::LangSmith.CustomChartFeedbackScoreMetricPercentile, global::LangSmith.CustomChartMetricPercentile>?), TypeInfoPropertyName = "CustomChartMetricPercentile_ff9d133b07e10395")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AnyOf<global::LangSmith.CustomChartFeedbackCountMetric, global::LangSmith.CustomChartMetricCount, global::LangSmith.CustomChartFeedbackScoreMetricScalar, global::LangSmith.CustomChartMetricScalar, global::LangSmith.CustomChartFeedbackScoreMetricPercentile, global::LangSmith.CustomChartMetricPercentile, global::LangSmith.CustomChartMetricRatioInput>?), TypeInfoPropertyName = "CustomChartMetricRatioInput_15ca9eb077ac095f")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AnyOf<global::LangSmith.CustomChartFeedbackCountMetric, global::LangSmith.CustomChartMetricCount, global::LangSmith.CustomChartFeedbackScoreMetricScalar, global::LangSmith.CustomChartMetricScalar, global::LangSmith.CustomChartFeedbackScoreMetricPercentile, global::LangSmith.CustomChartMetricPercentile, global::LangSmith.CustomChartMetricRatioOutput>?), TypeInfoPropertyName = "CustomChartMetricRatioOutput_99ecc4c2c22d8e42")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<string>), TypeInfoPropertyName = "ListString_System_Collections_Generic_List_string")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<string?>), TypeInfoPropertyName = "ListString_System_Collections_Generic_List_string_3")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.SandboxesHeaderType?), TypeInfoPropertyName = "NullableSandboxesHeaderType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.SandboxesProxyAWSConfig?), TypeInfoPropertyName = "NullableSandboxesProxyAWSConfig2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.SandboxesProxyAzureConfig?), TypeInfoPropertyName = "NullableSandboxesProxyAzureConfig2")]
@@ -2114,10 +2187,15 @@ namespace LangSmith
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.SharedProblemDetailsErrorClass?), TypeInfoPropertyName = "NullableSharedProblemDetailsErrorClass2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.SqlqueryColumnDataType?), TypeInfoPropertyName = "NullableSqlqueryColumnDataType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.SqlqueryQueryResponseTruncationReason?), TypeInfoPropertyName = "NullableSqlqueryQueryResponseTruncationReason2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.ThreadsCreateThreadRequestIfExists?), TypeInfoPropertyName = "NullableThreadsCreateThreadRequestIfExists2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.ThreadsThreadStatsSelectField?), TypeInfoPropertyName = "NullableThreadsThreadStatsSelectField2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.ThreadsSandboxScope?), TypeInfoPropertyName = "NullableThreadsSandboxScope2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.ThreadsSandboxStatus?), TypeInfoPropertyName = "NullableThreadsSandboxStatus2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.ThreadsSingleThreadStatsSelectField?), TypeInfoPropertyName = "NullableThreadsSingleThreadStatsSelectField2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.ThreadsThreadStatus?), TypeInfoPropertyName = "NullableThreadsThreadStatus2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.ThreadsThreadDetailStatus?), TypeInfoPropertyName = "NullableThreadsThreadDetailStatus2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.ThreadsThreadMessagePreviewType?), TypeInfoPropertyName = "NullableThreadsThreadMessagePreviewType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.ThreadsThreadSummaryStatus?), TypeInfoPropertyName = "NullableThreadsThreadSummaryStatus2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.ThreadsThreadTraceSelectField?), TypeInfoPropertyName = "NullableThreadsThreadTraceSelectField2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.TracerSessionIssuesAgentWebhooksIssuesAgentWebhookDestinationType?), TypeInfoPropertyName = "NullableTracerSessionIssuesAgentWebhooksIssuesAgentWebhookDestinationType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.TracerSessionsCreateSessionRequestTraceTier?), TypeInfoPropertyName = "NullableTracerSessionsCreateSessionRequestTraceTier2")]
@@ -2203,6 +2281,14 @@ namespace LangSmith
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.ListWorkspacesV2SortBy?), TypeInfoPropertyName = "NullableListWorkspacesV2SortBy2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.ListWorkspacesV2SortOrder?), TypeInfoPropertyName = "NullableListWorkspacesV2SortOrder2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.GetOrgsCurrentDataPlanesView?), TypeInfoPropertyName = "NullableGetOrgsCurrentDataPlanesView2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.GetFleetAgentsAudience?), TypeInfoPropertyName = "NullableGetFleetAgentsAudience2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.GetFleetAgentsSortBy?), TypeInfoPropertyName = "NullableGetFleetAgentsSortBy2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.GetFleetAgentsSortOrder?), TypeInfoPropertyName = "NullableGetFleetAgentsSortOrder2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.GetFleetAgentsInclude?), TypeInfoPropertyName = "NullableGetFleetAgentsInclude2_3")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.GetFleetAgentsInclude2?), TypeInfoPropertyName = "NullableGetFleetAgentsInclude22")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.GetFleetThreadsStatus?), TypeInfoPropertyName = "NullableGetFleetThreadsStatus2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.GetFleetThreadsIncludeItem?), TypeInfoPropertyName = "NullableGetFleetThreadsIncludeItem2_3")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.GetFleetThreadsIncludeItem2?), TypeInfoPropertyName = "NullableGetFleetThreadsIncludeItem22")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.GetFleetUsageAgentsSortBy?), TypeInfoPropertyName = "NullableGetFleetUsageAgentsSortBy2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.GetFleetUsageAgentsSortOrder?), TypeInfoPropertyName = "NullableGetFleetUsageAgentsSortOrder2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.GetFleetUsageUsersSortBy?), TypeInfoPropertyName = "NullableGetFleetUsageUsersSortBy2")]
@@ -2348,6 +2434,9 @@ namespace LangSmith
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LangSmith.AgentplatformAgentEnvironment>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LangSmith.AgentplatformAgentRuntimeBinding>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LangSmith.AgentplatformAgent>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LangSmith.AgentsAgentRegistryEnvironment>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LangSmith.AgentsAgentSummary>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LangSmith.AgentsToolSpec>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LangSmith.AlertsAlertAction>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LangSmith.AlertsAlertActionBase>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LangSmith.AnnotationqueuesAnnotationQueueItemInput>))]
@@ -2395,6 +2484,7 @@ namespace LangSmith
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LangSmith.IntegrationsIntegrationOverrideUpdate>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LangSmith.IssuesFix>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LangSmith.IssuesViewedIssue>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LangSmith.AgentsSubagentSpec>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LangSmith.McpVendorsArcadeAccountOrg>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LangSmith.McpVendorsArcadeAccountProject>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LangSmith.McpVendorsMcpGateway>))]
@@ -2451,6 +2541,7 @@ namespace LangSmith
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LangSmith.SqlqueryColumn>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LangSmith.TagTransitionsTagTransition>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LangSmith.TenantsTenant>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LangSmith.ThreadsThreadSummary>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LangSmith.ThreadsThreadStatsSelectField>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LangSmith.ThreadsThreadStatsBucket>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LangSmith.ThreadsThreadTraceListItem>))]
@@ -2492,6 +2583,26 @@ namespace LangSmith
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AnyOf<global::System.Collections.Generic.List<global::System.Guid>, global::System.Guid?>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LangSmith.SourceType>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LangSmith.ListOrganizationRolesApiV1OrgsCurrentRolesGetSortByVariant1Item>))]
+    internal sealed partial class SourceGenerationContextChunk4 : global::System.Text.Json.Serialization.JsonSerializerContext
+    {
+    }
+
+    /// <summary>
+    ///
+    /// </summary>
+    [global::System.Text.Json.Serialization.JsonSourceGenerationOptions(
+        DefaultIgnoreCondition = global::System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull
+    )]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<string>), TypeInfoPropertyName = "IListString_System_Collections_Generic_IList_string")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AnyOf<global::LangSmith.CustomChartFeedbackCountMetric, global::LangSmith.CustomChartMetricCount, global::LangSmith.CustomChartFeedbackScoreMetricScalar, global::LangSmith.CustomChartMetricScalar, global::LangSmith.CustomChartFeedbackScoreMetricPercentile, global::LangSmith.CustomChartMetricPercentile>), TypeInfoPropertyName = "CustomChartMetricPercentile_3c8b9621ba7cc835")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AnyOf<global::LangSmith.CustomChartFeedbackCountMetric, global::LangSmith.CustomChartMetricCount, global::LangSmith.CustomChartFeedbackScoreMetricScalar, global::LangSmith.CustomChartMetricScalar, global::LangSmith.CustomChartFeedbackScoreMetricPercentile, global::LangSmith.CustomChartMetricPercentile, global::LangSmith.CustomChartMetricRatioInput>), TypeInfoPropertyName = "CustomChartMetricRatioInput_372327652f8276d4")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AnyOf<global::LangSmith.CustomChartFeedbackCountMetric, global::LangSmith.CustomChartMetricCount, global::LangSmith.CustomChartFeedbackScoreMetricScalar, global::LangSmith.CustomChartMetricScalar, global::LangSmith.CustomChartFeedbackScoreMetricPercentile, global::LangSmith.CustomChartMetricPercentile, global::LangSmith.CustomChartMetricRatioOutput>), TypeInfoPropertyName = "CustomChartMetricRatioOutput_125f522109f228e4")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<string?>), TypeInfoPropertyName = "IListString_System_Collections_Generic_IList_string_3")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AnyOf<global::LangSmith.CustomChartFeedbackCountMetric, global::LangSmith.CustomChartMetricCount, global::LangSmith.CustomChartFeedbackScoreMetricScalar, global::LangSmith.CustomChartMetricScalar, global::LangSmith.CustomChartFeedbackScoreMetricPercentile, global::LangSmith.CustomChartMetricPercentile>?), TypeInfoPropertyName = "CustomChartMetricPercentile_ff9d133b07e10395")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AnyOf<global::LangSmith.CustomChartFeedbackCountMetric, global::LangSmith.CustomChartMetricCount, global::LangSmith.CustomChartFeedbackScoreMetricScalar, global::LangSmith.CustomChartMetricScalar, global::LangSmith.CustomChartFeedbackScoreMetricPercentile, global::LangSmith.CustomChartMetricPercentile, global::LangSmith.CustomChartMetricRatioInput>?), TypeInfoPropertyName = "CustomChartMetricRatioInput_15ca9eb077ac095f")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AnyOf<global::LangSmith.CustomChartFeedbackCountMetric, global::LangSmith.CustomChartMetricCount, global::LangSmith.CustomChartFeedbackScoreMetricScalar, global::LangSmith.CustomChartMetricScalar, global::LangSmith.CustomChartFeedbackScoreMetricPercentile, global::LangSmith.CustomChartMetricPercentile, global::LangSmith.CustomChartMetricRatioOutput>?), TypeInfoPropertyName = "CustomChartMetricRatioOutput_99ecc4c2c22d8e42")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<string>), TypeInfoPropertyName = "ListString_System_Collections_Generic_List_string")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<string?>), TypeInfoPropertyName = "ListString_System_Collections_Generic_List_string_3")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LangSmith.ListOrganizationRolesApiV1OrgsCurrentRolesGetSortOrderVariant1Item>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LangSmith.ListReposApiV1ReposGetRepoTypesVariant1Item>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LangSmith.ListRepoTagsApiV1ReposTagsGetRepoTypesVariant1Item>))]
@@ -2501,6 +2612,8 @@ namespace LangSmith
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LangSmith.GetThreadsStatsSelect>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LangSmith.GetThreadsTracesSelect>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LangSmith.GetTracesRunsSelect>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LangSmith.GetFleetThreadsIncludeItem>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LangSmith.GetFleetThreadsIncludeItem2>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LangSmith.TracerSession>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LangSmith.TagKey>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LangSmith.TaggingsResponse>))]
@@ -2548,7 +2661,7 @@ namespace LangSmith
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LangSmith.OrgsOrgMemberEnriched>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LangSmith.ScimScimTokenResponse>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LangSmith.TracerSessionsAgentVersionResponse>))]
-    internal sealed partial class SourceGenerationContextChunk4 : global::System.Text.Json.Serialization.JsonSerializerContext
+    internal sealed partial class SourceGenerationContextChunk5 : global::System.Text.Json.Serialization.JsonSerializerContext
     {
     }
     /// <summary>
@@ -3310,6 +3423,46 @@ namespace LangSmith
 
                     || typeToConvert == typeof(global::LangSmith.AgentplatformAgentType?)
 
+                    || typeToConvert == typeof(global::LangSmith.AgentsAgentBackendType)
+
+                    || typeToConvert == typeof(global::LangSmith.AgentsAgentBackendType?)
+
+                    || typeToConvert == typeof(global::LangSmith.AgentsAgentPermissionsIdentity)
+
+                    || typeToConvert == typeof(global::LangSmith.AgentsAgentPermissionsIdentity?)
+
+                    || typeToConvert == typeof(global::LangSmith.AgentsAgentPermissionsTenantAccessLevel)
+
+                    || typeToConvert == typeof(global::LangSmith.AgentsAgentPermissionsTenantAccessLevel?)
+
+                    || typeToConvert == typeof(global::LangSmith.AgentsAgentPermissionsVisibility)
+
+                    || typeToConvert == typeof(global::LangSmith.AgentsAgentPermissionsVisibility?)
+
+                    || typeToConvert == typeof(global::LangSmith.AgentsAgentRegistrySourceType)
+
+                    || typeToConvert == typeof(global::LangSmith.AgentsAgentRegistrySourceType?)
+
+                    || typeToConvert == typeof(global::LangSmith.AgentsAgentRegistryEnvironmentEnvironment)
+
+                    || typeToConvert == typeof(global::LangSmith.AgentsAgentRegistryEnvironmentEnvironment?)
+
+                    || typeToConvert == typeof(global::LangSmith.AgentsAgentSummaryAccessLevel)
+
+                    || typeToConvert == typeof(global::LangSmith.AgentsAgentSummaryAccessLevel?)
+
+                    || typeToConvert == typeof(global::LangSmith.AgentsFileEntryEncoding)
+
+                    || typeToConvert == typeof(global::LangSmith.AgentsFileEntryEncoding?)
+
+                    || typeToConvert == typeof(global::LangSmith.AgentsFileEntryType)
+
+                    || typeToConvert == typeof(global::LangSmith.AgentsFileEntryType?)
+
+                    || typeToConvert == typeof(global::LangSmith.AgentsSandboxConfigScope)
+
+                    || typeToConvert == typeof(global::LangSmith.AgentsSandboxConfigScope?)
+
                     || typeToConvert == typeof(global::LangSmith.AgreementState)
 
                     || typeToConvert == typeof(global::LangSmith.AgreementState?)
@@ -3477,6 +3630,10 @@ namespace LangSmith
                     || typeToConvert == typeof(global::LangSmith.IssuesStatus)
 
                     || typeToConvert == typeof(global::LangSmith.IssuesStatus?)
+
+                    || typeToConvert == typeof(global::LangSmith.LangchainComSmithFleetAgentsAgentAccessLevel)
+
+                    || typeToConvert == typeof(global::LangSmith.LangchainComSmithFleetAgentsAgentAccessLevel?)
 
                     || typeToConvert == typeof(global::LangSmith.McpVendorsMcpVendorStatus)
 
@@ -3718,6 +3875,10 @@ namespace LangSmith
 
                     || typeToConvert == typeof(global::LangSmith.SqlqueryQueryResponseTruncationReason?)
 
+                    || typeToConvert == typeof(global::LangSmith.ThreadsCreateThreadRequestIfExists)
+
+                    || typeToConvert == typeof(global::LangSmith.ThreadsCreateThreadRequestIfExists?)
+
                     || typeToConvert == typeof(global::LangSmith.ThreadsSandboxScope)
 
                     || typeToConvert == typeof(global::LangSmith.ThreadsSandboxScope?)
@@ -3730,9 +3891,25 @@ namespace LangSmith
 
                     || typeToConvert == typeof(global::LangSmith.ThreadsSingleThreadStatsSelectField?)
 
+                    || typeToConvert == typeof(global::LangSmith.ThreadsThreadStatus)
+
+                    || typeToConvert == typeof(global::LangSmith.ThreadsThreadStatus?)
+
+                    || typeToConvert == typeof(global::LangSmith.ThreadsThreadDetailStatus)
+
+                    || typeToConvert == typeof(global::LangSmith.ThreadsThreadDetailStatus?)
+
+                    || typeToConvert == typeof(global::LangSmith.ThreadsThreadMessagePreviewType)
+
+                    || typeToConvert == typeof(global::LangSmith.ThreadsThreadMessagePreviewType?)
+
                     || typeToConvert == typeof(global::LangSmith.ThreadsThreadStatsSelectField)
 
                     || typeToConvert == typeof(global::LangSmith.ThreadsThreadStatsSelectField?)
+
+                    || typeToConvert == typeof(global::LangSmith.ThreadsThreadSummaryStatus)
+
+                    || typeToConvert == typeof(global::LangSmith.ThreadsThreadSummaryStatus?)
 
                     || typeToConvert == typeof(global::LangSmith.ThreadsThreadTraceSelectField)
 
@@ -4049,6 +4226,38 @@ namespace LangSmith
                     || typeToConvert == typeof(global::LangSmith.GetOrgsCurrentDataPlanesView)
 
                     || typeToConvert == typeof(global::LangSmith.GetOrgsCurrentDataPlanesView?)
+
+                    || typeToConvert == typeof(global::LangSmith.GetFleetAgentsAudience)
+
+                    || typeToConvert == typeof(global::LangSmith.GetFleetAgentsAudience?)
+
+                    || typeToConvert == typeof(global::LangSmith.GetFleetAgentsSortBy)
+
+                    || typeToConvert == typeof(global::LangSmith.GetFleetAgentsSortBy?)
+
+                    || typeToConvert == typeof(global::LangSmith.GetFleetAgentsSortOrder)
+
+                    || typeToConvert == typeof(global::LangSmith.GetFleetAgentsSortOrder?)
+
+                    || typeToConvert == typeof(global::LangSmith.GetFleetAgentsInclude)
+
+                    || typeToConvert == typeof(global::LangSmith.GetFleetAgentsInclude?)
+
+                    || typeToConvert == typeof(global::LangSmith.GetFleetAgentsInclude2)
+
+                    || typeToConvert == typeof(global::LangSmith.GetFleetAgentsInclude2?)
+
+                    || typeToConvert == typeof(global::LangSmith.GetFleetThreadsStatus)
+
+                    || typeToConvert == typeof(global::LangSmith.GetFleetThreadsStatus?)
+
+                    || typeToConvert == typeof(global::LangSmith.GetFleetThreadsIncludeItem)
+
+                    || typeToConvert == typeof(global::LangSmith.GetFleetThreadsIncludeItem?)
+
+                    || typeToConvert == typeof(global::LangSmith.GetFleetThreadsIncludeItem2)
+
+                    || typeToConvert == typeof(global::LangSmith.GetFleetThreadsIncludeItem2?)
 
                     || typeToConvert == typeof(global::LangSmith.GetFleetUsageAgentsSortBy)
 
@@ -5393,6 +5602,106 @@ namespace LangSmith
                     return new global::LangSmith.JsonConverters.AgentplatformAgentTypeNullableJsonConverter();
                 }
 
+                if (typeToConvert == typeof(global::LangSmith.AgentsAgentBackendType))
+                {
+                    return new global::LangSmith.JsonConverters.AgentsAgentBackendTypeJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::LangSmith.AgentsAgentBackendType?))
+                {
+                    return new global::LangSmith.JsonConverters.AgentsAgentBackendTypeNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::LangSmith.AgentsAgentPermissionsIdentity))
+                {
+                    return new global::LangSmith.JsonConverters.AgentsAgentPermissionsIdentityJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::LangSmith.AgentsAgentPermissionsIdentity?))
+                {
+                    return new global::LangSmith.JsonConverters.AgentsAgentPermissionsIdentityNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::LangSmith.AgentsAgentPermissionsTenantAccessLevel))
+                {
+                    return new global::LangSmith.JsonConverters.AgentsAgentPermissionsTenantAccessLevelJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::LangSmith.AgentsAgentPermissionsTenantAccessLevel?))
+                {
+                    return new global::LangSmith.JsonConverters.AgentsAgentPermissionsTenantAccessLevelNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::LangSmith.AgentsAgentPermissionsVisibility))
+                {
+                    return new global::LangSmith.JsonConverters.AgentsAgentPermissionsVisibilityJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::LangSmith.AgentsAgentPermissionsVisibility?))
+                {
+                    return new global::LangSmith.JsonConverters.AgentsAgentPermissionsVisibilityNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::LangSmith.AgentsAgentRegistrySourceType))
+                {
+                    return new global::LangSmith.JsonConverters.AgentsAgentRegistrySourceTypeJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::LangSmith.AgentsAgentRegistrySourceType?))
+                {
+                    return new global::LangSmith.JsonConverters.AgentsAgentRegistrySourceTypeNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::LangSmith.AgentsAgentRegistryEnvironmentEnvironment))
+                {
+                    return new global::LangSmith.JsonConverters.AgentsAgentRegistryEnvironmentEnvironmentJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::LangSmith.AgentsAgentRegistryEnvironmentEnvironment?))
+                {
+                    return new global::LangSmith.JsonConverters.AgentsAgentRegistryEnvironmentEnvironmentNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::LangSmith.AgentsAgentSummaryAccessLevel))
+                {
+                    return new global::LangSmith.JsonConverters.AgentsAgentSummaryAccessLevelJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::LangSmith.AgentsAgentSummaryAccessLevel?))
+                {
+                    return new global::LangSmith.JsonConverters.AgentsAgentSummaryAccessLevelNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::LangSmith.AgentsFileEntryEncoding))
+                {
+                    return new global::LangSmith.JsonConverters.AgentsFileEntryEncodingJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::LangSmith.AgentsFileEntryEncoding?))
+                {
+                    return new global::LangSmith.JsonConverters.AgentsFileEntryEncodingNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::LangSmith.AgentsFileEntryType))
+                {
+                    return new global::LangSmith.JsonConverters.AgentsFileEntryTypeJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::LangSmith.AgentsFileEntryType?))
+                {
+                    return new global::LangSmith.JsonConverters.AgentsFileEntryTypeNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::LangSmith.AgentsSandboxConfigScope))
+                {
+                    return new global::LangSmith.JsonConverters.AgentsSandboxConfigScopeJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::LangSmith.AgentsSandboxConfigScope?))
+                {
+                    return new global::LangSmith.JsonConverters.AgentsSandboxConfigScopeNullableJsonConverter();
+                }
+
                 if (typeToConvert == typeof(global::LangSmith.AgreementState))
                 {
                     return new global::LangSmith.JsonConverters.AgreementStateJsonConverter();
@@ -5811,6 +6120,16 @@ namespace LangSmith
                 if (typeToConvert == typeof(global::LangSmith.IssuesStatus?))
                 {
                     return new global::LangSmith.JsonConverters.IssuesStatusNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::LangSmith.LangchainComSmithFleetAgentsAgentAccessLevel))
+                {
+                    return new global::LangSmith.JsonConverters.LangchainComSmithFleetAgentsAgentAccessLevelJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::LangSmith.LangchainComSmithFleetAgentsAgentAccessLevel?))
+                {
+                    return new global::LangSmith.JsonConverters.LangchainComSmithFleetAgentsAgentAccessLevelNullableJsonConverter();
                 }
 
                 if (typeToConvert == typeof(global::LangSmith.McpVendorsMcpVendorStatus))
@@ -6413,6 +6732,16 @@ namespace LangSmith
                     return new global::LangSmith.JsonConverters.SqlqueryQueryResponseTruncationReasonNullableJsonConverter();
                 }
 
+                if (typeToConvert == typeof(global::LangSmith.ThreadsCreateThreadRequestIfExists))
+                {
+                    return new global::LangSmith.JsonConverters.ThreadsCreateThreadRequestIfExistsJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::LangSmith.ThreadsCreateThreadRequestIfExists?))
+                {
+                    return new global::LangSmith.JsonConverters.ThreadsCreateThreadRequestIfExistsNullableJsonConverter();
+                }
+
                 if (typeToConvert == typeof(global::LangSmith.ThreadsSandboxScope))
                 {
                     return new global::LangSmith.JsonConverters.ThreadsSandboxScopeJsonConverter();
@@ -6443,6 +6772,36 @@ namespace LangSmith
                     return new global::LangSmith.JsonConverters.ThreadsSingleThreadStatsSelectFieldNullableJsonConverter();
                 }
 
+                if (typeToConvert == typeof(global::LangSmith.ThreadsThreadStatus))
+                {
+                    return new global::LangSmith.JsonConverters.ThreadsThreadStatusJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::LangSmith.ThreadsThreadStatus?))
+                {
+                    return new global::LangSmith.JsonConverters.ThreadsThreadStatusNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::LangSmith.ThreadsThreadDetailStatus))
+                {
+                    return new global::LangSmith.JsonConverters.ThreadsThreadDetailStatusJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::LangSmith.ThreadsThreadDetailStatus?))
+                {
+                    return new global::LangSmith.JsonConverters.ThreadsThreadDetailStatusNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::LangSmith.ThreadsThreadMessagePreviewType))
+                {
+                    return new global::LangSmith.JsonConverters.ThreadsThreadMessagePreviewTypeJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::LangSmith.ThreadsThreadMessagePreviewType?))
+                {
+                    return new global::LangSmith.JsonConverters.ThreadsThreadMessagePreviewTypeNullableJsonConverter();
+                }
+
                 if (typeToConvert == typeof(global::LangSmith.ThreadsThreadStatsSelectField))
                 {
                     return new global::LangSmith.JsonConverters.ThreadsThreadStatsSelectFieldJsonConverter();
@@ -6451,6 +6810,16 @@ namespace LangSmith
                 if (typeToConvert == typeof(global::LangSmith.ThreadsThreadStatsSelectField?))
                 {
                     return new global::LangSmith.JsonConverters.ThreadsThreadStatsSelectFieldNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::LangSmith.ThreadsThreadSummaryStatus))
+                {
+                    return new global::LangSmith.JsonConverters.ThreadsThreadSummaryStatusJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::LangSmith.ThreadsThreadSummaryStatus?))
+                {
+                    return new global::LangSmith.JsonConverters.ThreadsThreadSummaryStatusNullableJsonConverter();
                 }
 
                 if (typeToConvert == typeof(global::LangSmith.ThreadsThreadTraceSelectField))
@@ -7243,6 +7612,86 @@ namespace LangSmith
                     return new global::LangSmith.JsonConverters.GetOrgsCurrentDataPlanesViewNullableJsonConverter();
                 }
 
+                if (typeToConvert == typeof(global::LangSmith.GetFleetAgentsAudience))
+                {
+                    return new global::LangSmith.JsonConverters.GetFleetAgentsAudienceJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::LangSmith.GetFleetAgentsAudience?))
+                {
+                    return new global::LangSmith.JsonConverters.GetFleetAgentsAudienceNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::LangSmith.GetFleetAgentsSortBy))
+                {
+                    return new global::LangSmith.JsonConverters.GetFleetAgentsSortByJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::LangSmith.GetFleetAgentsSortBy?))
+                {
+                    return new global::LangSmith.JsonConverters.GetFleetAgentsSortByNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::LangSmith.GetFleetAgentsSortOrder))
+                {
+                    return new global::LangSmith.JsonConverters.GetFleetAgentsSortOrderJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::LangSmith.GetFleetAgentsSortOrder?))
+                {
+                    return new global::LangSmith.JsonConverters.GetFleetAgentsSortOrderNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::LangSmith.GetFleetAgentsInclude))
+                {
+                    return new global::LangSmith.JsonConverters.GetFleetAgentsIncludeJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::LangSmith.GetFleetAgentsInclude?))
+                {
+                    return new global::LangSmith.JsonConverters.GetFleetAgentsIncludeNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::LangSmith.GetFleetAgentsInclude2))
+                {
+                    return new global::LangSmith.JsonConverters.GetFleetAgentsInclude2JsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::LangSmith.GetFleetAgentsInclude2?))
+                {
+                    return new global::LangSmith.JsonConverters.GetFleetAgentsInclude2NullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::LangSmith.GetFleetThreadsStatus))
+                {
+                    return new global::LangSmith.JsonConverters.GetFleetThreadsStatusJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::LangSmith.GetFleetThreadsStatus?))
+                {
+                    return new global::LangSmith.JsonConverters.GetFleetThreadsStatusNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::LangSmith.GetFleetThreadsIncludeItem))
+                {
+                    return new global::LangSmith.JsonConverters.GetFleetThreadsIncludeItemJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::LangSmith.GetFleetThreadsIncludeItem?))
+                {
+                    return new global::LangSmith.JsonConverters.GetFleetThreadsIncludeItemNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::LangSmith.GetFleetThreadsIncludeItem2))
+                {
+                    return new global::LangSmith.JsonConverters.GetFleetThreadsIncludeItem2JsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::LangSmith.GetFleetThreadsIncludeItem2?))
+                {
+                    return new global::LangSmith.JsonConverters.GetFleetThreadsIncludeItem2NullableJsonConverter();
+                }
+
                 if (typeToConvert == typeof(global::LangSmith.GetFleetUsageAgentsSortBy))
                 {
                     return new global::LangSmith.JsonConverters.GetFleetUsageAgentsSortByJsonConverter();
@@ -7319,7 +7768,7 @@ namespace LangSmith
         private sealed class LazyChunkResolver : global::System.Text.Json.Serialization.Metadata.IJsonTypeInfoResolver
         {
             private readonly object _gate = new();
-            private readonly global::System.Text.Json.Serialization.Metadata.IJsonTypeInfoResolver?[] _resolvers = new global::System.Text.Json.Serialization.Metadata.IJsonTypeInfoResolver?[5];
+            private readonly global::System.Text.Json.Serialization.Metadata.IJsonTypeInfoResolver?[] _resolvers = new global::System.Text.Json.Serialization.Metadata.IJsonTypeInfoResolver?[6];
 
             public global::System.Text.Json.Serialization.Metadata.JsonTypeInfo? GetTypeInfo(
                 global::System.Type type,
@@ -7364,6 +7813,8 @@ namespace LangSmith
                     3 => new SourceGenerationContextChunk3(new global::System.Text.Json.JsonSerializerOptions()),
 
                     4 => new SourceGenerationContextChunk4(new global::System.Text.Json.JsonSerializerOptions()),
+
+                    5 => new SourceGenerationContextChunk5(new global::System.Text.Json.JsonSerializerOptions()),
                     _ => throw new global::System.ArgumentOutOfRangeException(nameof(index)),
                 };
             }
