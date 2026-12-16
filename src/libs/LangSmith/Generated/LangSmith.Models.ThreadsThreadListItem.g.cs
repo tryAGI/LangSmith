@@ -37,6 +37,12 @@ namespace LangSmith
         public global::System.Guid? FirstTraceId { get; set; }
 
         /// <summary>
+        /// `last_end_time` is the latest recorded trace end time in the thread (RFC3339 date-time).
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("last_end_time")]
+        public global::System.DateTime? LastEndTime { get; set; }
+
+        /// <summary>
         /// `last_error` is a short error summary from the most recent failing trace in the thread. Absent when there is no error in the window.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("last_error")]
@@ -179,6 +185,9 @@ namespace LangSmith
         /// `first_trace_id` is the root trace UUID for the chronologically first trace in the query time window.<br/>
         /// Example: 018e4c7e-a9fb-7ef0-a5b6-6ea3a82e9327
         /// </param>
+        /// <param name="lastEndTime">
+        /// `last_end_time` is the latest recorded trace end time in the thread (RFC3339 date-time).
+        /// </param>
         /// <param name="lastError">
         /// `last_error` is a short error summary from the most recent failing trace in the thread. Absent when there is no error in the window.
         /// </param>
@@ -248,6 +257,7 @@ namespace LangSmith
             global::System.Collections.Generic.Dictionary<string, global::LangSmith.QueryRunFeedbackStat>? feedbackStats,
             string? firstInputs,
             global::System.Guid? firstTraceId,
+            global::System.DateTime? lastEndTime,
             string? lastError,
             string? lastOutputs,
             global::System.Guid? lastTraceId,
@@ -269,6 +279,7 @@ namespace LangSmith
             this.FeedbackStats = feedbackStats;
             this.FirstInputs = firstInputs;
             this.FirstTraceId = firstTraceId;
+            this.LastEndTime = lastEndTime;
             this.LastError = lastError;
             this.LastOutputs = lastOutputs;
             this.LastTraceId = lastTraceId;
