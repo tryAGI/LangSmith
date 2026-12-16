@@ -3,10 +3,10 @@
 
 namespace LangSmith
 {
-    public partial class WorkspacesClient
+    public partial class ServiceAccountsClient
     {
 
-        private static readonly global::LangSmith.AutoSDKServer[] s_ListWorkspacesServers = new global::LangSmith.AutoSDKServer[]
+        private static readonly global::LangSmith.AutoSDKServer[] s_GetServiceAccountServers = new global::LangSmith.AutoSDKServer[]
         {            new global::LangSmith.AutoSDKServer(
                 id: "https-api-smith-langchain-com",
                 name: "api.smith.langchain.com",
@@ -20,7 +20,7 @@ namespace LangSmith
         };
 
 
-        private static readonly global::LangSmith.EndPointSecurityRequirement s_ListWorkspacesSecurityRequirement0 =
+        private static readonly global::LangSmith.EndPointSecurityRequirement s_GetServiceAccountSecurityRequirement0 =
             new global::LangSmith.EndPointSecurityRequirement
             {
                 Authorizations = new global::LangSmith.EndPointAuthorizationRequirement[]
@@ -34,48 +34,41 @@ namespace LangSmith
                     },
                 },
             };
-        private static readonly global::LangSmith.EndPointSecurityRequirement[] s_ListWorkspacesSecurityRequirements =
+        private static readonly global::LangSmith.EndPointSecurityRequirement[] s_GetServiceAccountSecurityRequirements =
             new global::LangSmith.EndPointSecurityRequirement[]
-            {                s_ListWorkspacesSecurityRequirement0,
+            {                s_GetServiceAccountSecurityRequirement0,
             };
-        partial void PrepareListWorkspacesArguments(
+        partial void PrepareGetServiceAccountArguments(
             global::System.Net.Http.HttpClient httpClient,
-            ref bool? includeDeleted,
-            global::System.Guid? dataPlaneId);
-        partial void PrepareListWorkspacesRequest(
+            ref global::System.Guid serviceAccountId);
+        partial void PrepareGetServiceAccountRequest(
             global::System.Net.Http.HttpClient httpClient,
             global::System.Net.Http.HttpRequestMessage httpRequestMessage,
-            bool? includeDeleted,
-            global::System.Guid? dataPlaneId);
-        partial void ProcessListWorkspacesResponse(
+            global::System.Guid serviceAccountId);
+        partial void ProcessGetServiceAccountResponse(
             global::System.Net.Http.HttpClient httpClient,
             global::System.Net.Http.HttpResponseMessage httpResponseMessage);
 
-        partial void ProcessListWorkspacesResponseContent(
+        partial void ProcessGetServiceAccountResponseContent(
             global::System.Net.Http.HttpClient httpClient,
             global::System.Net.Http.HttpResponseMessage httpResponseMessage,
             ref string content);
 
         /// <summary>
-        /// List Workspaces<br/>
-        /// Get all workspaces visible to this auth in the current org. Does not create a new workspace/org.
+        /// Get Service Account<br/>
+        /// Get a service account, its access and its API keys.
         /// </summary>
-        /// <param name="includeDeleted">
-        /// Default Value: false
-        /// </param>
-        /// <param name="dataPlaneId"></param>
+        /// <param name="serviceAccountId"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::LangSmith.ApiException"></exception>
-        public async global::System.Threading.Tasks.Task<global::System.Collections.Generic.IList<global::LangSmith.TenantForUser>> ListWorkspacesAsync(
-            bool? includeDeleted = default,
-            global::System.Guid? dataPlaneId = default,
+        public async global::System.Threading.Tasks.Task<global::LangSmith.ServiceAccountDetail> GetServiceAccountAsync(
+            global::System.Guid serviceAccountId,
             global::LangSmith.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
         {
-            var __response = await ListWorkspacesAsResponseAsync(
-                includeDeleted: includeDeleted,
-                dataPlaneId: dataPlaneId,
+            var __response = await GetServiceAccountAsResponseAsync(
+                serviceAccountId: serviceAccountId,
                 requestOptions: requestOptions,
                 cancellationToken: cancellationToken
             ).ConfigureAwait(false);
@@ -83,34 +76,29 @@ namespace LangSmith
             return __response.Body;
         }
         /// <summary>
-        /// List Workspaces<br/>
-        /// Get all workspaces visible to this auth in the current org. Does not create a new workspace/org.
+        /// Get Service Account<br/>
+        /// Get a service account, its access and its API keys.
         /// </summary>
-        /// <param name="includeDeleted">
-        /// Default Value: false
-        /// </param>
-        /// <param name="dataPlaneId"></param>
+        /// <param name="serviceAccountId"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::LangSmith.ApiException"></exception>
-        public async global::System.Threading.Tasks.Task<global::LangSmith.AutoSDKHttpResponse<global::System.Collections.Generic.IList<global::LangSmith.TenantForUser>>> ListWorkspacesAsResponseAsync(
-            bool? includeDeleted = default,
-            global::System.Guid? dataPlaneId = default,
+        public async global::System.Threading.Tasks.Task<global::LangSmith.AutoSDKHttpResponse<global::LangSmith.ServiceAccountDetail>> GetServiceAccountAsResponseAsync(
+            global::System.Guid serviceAccountId,
             global::LangSmith.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
         {
             PrepareArguments(
                 client: HttpClient);
-            PrepareListWorkspacesArguments(
+            PrepareGetServiceAccountArguments(
                 httpClient: HttpClient,
-                includeDeleted: ref includeDeleted,
-                dataPlaneId: dataPlaneId);
+                serviceAccountId: ref serviceAccountId);
 
 
             var __authorizations = global::LangSmith.EndPointSecurityResolver.ResolveAuthorizations(
                 availableAuthorizations: Authorizations,
-                securityRequirements: s_ListWorkspacesSecurityRequirements,
-                operationName: "ListWorkspacesAsync");
+                securityRequirements: s_GetServiceAccountSecurityRequirements,
+                operationName: "GetServiceAccountAsync");
 
             using var __timeoutCancellationTokenSource = global::LangSmith.AutoSDKRequestOptionsSupport.CreateTimeoutCancellationTokenSource(
                 clientOptions: Options,
@@ -130,14 +118,10 @@ namespace LangSmith
             {
 
                             var __pathBuilder = new global::LangSmith.PathBuilder(
-                                path: "/api/v1/workspaces",
+                                path: $"/api/v1/service-accounts/{serviceAccountId}",
                                 baseUri: ResolveBaseUri(
-                                servers: s_ListWorkspacesServers,
+                                servers: s_GetServiceAccountServers,
                                 defaultBaseUrl: "https://api.smith.langchain.com/"));
-                            __pathBuilder
-                                .AddOptionalParameter("include_deleted", includeDeleted?.ToString().ToLowerInvariant())
-                                .AddOptionalParameter("data_plane_id", dataPlaneId?.ToString())
-                                ;
                             var __path = __pathBuilder.ToString();
                 __path = global::LangSmith.AutoSDKRequestOptionsSupport.AppendQueryParameters(
                     path: __path,
@@ -175,11 +159,10 @@ namespace LangSmith
                 PrepareRequest(
                     client: HttpClient,
                     request: __httpRequest);
-                PrepareListWorkspacesRequest(
+                PrepareGetServiceAccountRequest(
                     httpClient: HttpClient,
                     httpRequestMessage: __httpRequest,
-                    includeDeleted: includeDeleted,
-                    dataPlaneId: dataPlaneId);
+                    serviceAccountId: serviceAccountId);
 
                 return __httpRequest;
             }
@@ -196,9 +179,9 @@ namespace LangSmith
                     await global::LangSmith.AutoSDKRequestOptionsSupport.OnBeforeRequestAsync(
                             clientOptions: Options,
                             context: global::LangSmith.AutoSDKRequestOptionsSupport.CreateHookContext(
-                                operationId: "ListWorkspaces",
-                                methodName: "ListWorkspacesAsync",
-                                pathTemplate: "\"/api/v1/workspaces\"",
+                                operationId: "GetServiceAccount",
+                                methodName: "GetServiceAccountAsync",
+                                pathTemplate: "$\"/api/v1/service-accounts/{serviceAccountId}\"",
                                 httpMethod: "GET",
                                 baseUri: BaseUri,
                                 request: __httpRequest ?? throw new global::System.InvalidOperationException("The HTTP request was not created before invoking a request hook."),
@@ -230,9 +213,9 @@ namespace LangSmith
                         await global::LangSmith.AutoSDKRequestOptionsSupport.OnAfterErrorAsync(
                             clientOptions: Options,
                             context: global::LangSmith.AutoSDKRequestOptionsSupport.CreateHookContext(
-                                operationId: "ListWorkspaces",
-                                methodName: "ListWorkspacesAsync",
-                                pathTemplate: "\"/api/v1/workspaces\"",
+                                operationId: "GetServiceAccount",
+                                methodName: "GetServiceAccountAsync",
+                                pathTemplate: "$\"/api/v1/service-accounts/{serviceAccountId}\"",
                                 httpMethod: "GET",
                                 baseUri: BaseUri,
                                 request: __httpRequest ?? throw new global::System.InvalidOperationException("The HTTP request was not created before invoking a request hook."),
@@ -271,9 +254,9 @@ namespace LangSmith
                         await global::LangSmith.AutoSDKRequestOptionsSupport.OnAfterErrorAsync(
                             clientOptions: Options,
                             context: global::LangSmith.AutoSDKRequestOptionsSupport.CreateHookContext(
-                                operationId: "ListWorkspaces",
-                                methodName: "ListWorkspacesAsync",
-                                pathTemplate: "\"/api/v1/workspaces\"",
+                                operationId: "GetServiceAccount",
+                                methodName: "GetServiceAccountAsync",
+                                pathTemplate: "$\"/api/v1/service-accounts/{serviceAccountId}\"",
                                 httpMethod: "GET",
                                 baseUri: BaseUri,
                                 request: __httpRequest ?? throw new global::System.InvalidOperationException("The HTTP request was not created before invoking a request hook."),
@@ -311,7 +294,7 @@ namespace LangSmith
                 ProcessResponse(
                     client: HttpClient,
                     response: __response);
-                ProcessListWorkspacesResponse(
+                ProcessGetServiceAccountResponse(
                     httpClient: HttpClient,
                     httpResponseMessage: __response);
                 if (__response.IsSuccessStatusCode)
@@ -319,9 +302,9 @@ namespace LangSmith
                     await global::LangSmith.AutoSDKRequestOptionsSupport.OnAfterSuccessAsync(
                             clientOptions: Options,
                             context: global::LangSmith.AutoSDKRequestOptionsSupport.CreateHookContext(
-                                operationId: "ListWorkspaces",
-                                methodName: "ListWorkspacesAsync",
-                                pathTemplate: "\"/api/v1/workspaces\"",
+                                operationId: "GetServiceAccount",
+                                methodName: "GetServiceAccountAsync",
+                                pathTemplate: "$\"/api/v1/service-accounts/{serviceAccountId}\"",
                                 httpMethod: "GET",
                                 baseUri: BaseUri,
                                 request: __httpRequest ?? throw new global::System.InvalidOperationException("The HTTP request was not created before invoking a request hook."),
@@ -341,9 +324,9 @@ namespace LangSmith
                     await global::LangSmith.AutoSDKRequestOptionsSupport.OnAfterErrorAsync(
                             clientOptions: Options,
                             context: global::LangSmith.AutoSDKRequestOptionsSupport.CreateHookContext(
-                                operationId: "ListWorkspaces",
-                                methodName: "ListWorkspacesAsync",
-                                pathTemplate: "\"/api/v1/workspaces\"",
+                                operationId: "GetServiceAccount",
+                                methodName: "GetServiceAccountAsync",
+                                pathTemplate: "$\"/api/v1/service-accounts/{serviceAccountId}\"",
                                 httpMethod: "GET",
                                 baseUri: BaseUri,
                                 request: __httpRequest ?? throw new global::System.InvalidOperationException("The HTTP request was not created before invoking a request hook."),
@@ -358,6 +341,80 @@ namespace LangSmith
                                 retryReason: global::System.String.Empty,
                                 cancellationToken: __effectiveCancellationToken)).ConfigureAwait(false);
                 }
+                            // The caller can't read service accounts.
+                            if ((int)__response.StatusCode == 403)
+                            {
+                                string? __content_403 = null;
+                                global::System.Exception? __exception_403 = null;
+                                global::LangSmith.ProblemDetails? __value_403 = null;
+                                try
+                                {
+                                    if (__effectiveReadResponseAsString)
+                                    {
+                                        __content_403 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
+                                        __value_403 = __content_403 is not { Length: > 0 } ? null : global::LangSmith.ProblemDetails.FromJson(__content_403, JsonSerializerContext);
+                                    }
+                                    else
+                                    {
+                                        __content_403 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
+
+                                        __value_403 = __content_403 is not { Length: > 0 } ? null : global::LangSmith.ProblemDetails.FromJson(__content_403, JsonSerializerContext);
+                                    }
+                                }
+                                catch (global::System.Exception __ex)
+                                {
+                                    __exception_403 = __ex;
+                                }
+
+
+                                throw global::LangSmith.ApiException<global::LangSmith.ProblemDetails>.Create(
+                                    statusCode: __response.StatusCode,
+                                    message: __content_403 is { Length: > 0 } ? __content_403 : __response.ReasonPhrase ?? string.Empty,
+                                    innerException: __exception_403,
+                                    responseBody: __content_403,
+                                    responseObject: __value_403,
+                                    responseHeaders: global::System.Linq.Enumerable.ToDictionary(
+                                        __response.Headers,
+                                        h => h.Key,
+                                        h => h.Value));
+                            }
+                            // Service account not found.
+                            if ((int)__response.StatusCode == 404)
+                            {
+                                string? __content_404 = null;
+                                global::System.Exception? __exception_404 = null;
+                                global::LangSmith.ProblemDetails? __value_404 = null;
+                                try
+                                {
+                                    if (__effectiveReadResponseAsString)
+                                    {
+                                        __content_404 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
+                                        __value_404 = __content_404 is not { Length: > 0 } ? null : global::LangSmith.ProblemDetails.FromJson(__content_404, JsonSerializerContext);
+                                    }
+                                    else
+                                    {
+                                        __content_404 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
+
+                                        __value_404 = __content_404 is not { Length: > 0 } ? null : global::LangSmith.ProblemDetails.FromJson(__content_404, JsonSerializerContext);
+                                    }
+                                }
+                                catch (global::System.Exception __ex)
+                                {
+                                    __exception_404 = __ex;
+                                }
+
+
+                                throw global::LangSmith.ApiException<global::LangSmith.ProblemDetails>.Create(
+                                    statusCode: __response.StatusCode,
+                                    message: __content_404 is { Length: > 0 } ? __content_404 : __response.ReasonPhrase ?? string.Empty,
+                                    innerException: __exception_404,
+                                    responseBody: __content_404,
+                                    responseObject: __value_404,
+                                    responseHeaders: global::System.Linq.Enumerable.ToDictionary(
+                                        __response.Headers,
+                                        h => h.Key,
+                                        h => h.Value));
+                            }
                             // Validation Error
                             if ((int)__response.StatusCode == 422)
                             {
@@ -408,7 +465,7 @@ namespace LangSmith
                                     client: HttpClient,
                                     response: __response,
                                     content: ref __content);
-                                ProcessListWorkspacesResponseContent(
+                                ProcessGetServiceAccountResponseContent(
                                     httpClient: HttpClient,
                                     httpResponseMessage: __response,
                                     content: ref __content);
@@ -417,9 +474,9 @@ namespace LangSmith
                                 {
                                     __response.EnsureSuccessStatusCode();
 
-                                    var __value = (global::System.Collections.Generic.IList<global::LangSmith.TenantForUser>?)global::System.Text.Json.JsonSerializer.Deserialize(__content, typeof(global::System.Collections.Generic.IList<global::LangSmith.TenantForUser>), JsonSerializerContext) ??
+                                    var __value = global::LangSmith.ServiceAccountDetail.FromJson(__content, JsonSerializerContext) ??
                                         throw new global::System.InvalidOperationException($"Response deserialization failed for \"{__content}\" ");
-                                    return new global::LangSmith.AutoSDKHttpResponse<global::System.Collections.Generic.IList<global::LangSmith.TenantForUser>>(
+                                    return new global::LangSmith.AutoSDKHttpResponse<global::LangSmith.ServiceAccountDetail>(
                                         statusCode: __response.StatusCode,
                                         headers: global::LangSmith.AutoSDKHttpResponse.CreateHeaders(__response),
                                         requestUri: __response.RequestMessage?.RequestUri,
@@ -449,9 +506,9 @@ namespace LangSmith
                 #endif
                                     ).ConfigureAwait(false);
 
-                                    var __value = (global::System.Collections.Generic.IList<global::LangSmith.TenantForUser>?)await global::System.Text.Json.JsonSerializer.DeserializeAsync(__content, typeof(global::System.Collections.Generic.IList<global::LangSmith.TenantForUser>), JsonSerializerContext).ConfigureAwait(false) ??
+                                    var __value = await global::LangSmith.ServiceAccountDetail.FromJsonStreamAsync(__content, JsonSerializerContext).ConfigureAwait(false) ??
                                         throw new global::System.InvalidOperationException("Response deserialization failed.");
-                                    return new global::LangSmith.AutoSDKHttpResponse<global::System.Collections.Generic.IList<global::LangSmith.TenantForUser>>(
+                                    return new global::LangSmith.AutoSDKHttpResponse<global::LangSmith.ServiceAccountDetail>(
                                         statusCode: __response.StatusCode,
                                         headers: global::LangSmith.AutoSDKHttpResponse.CreateHeaders(__response),
                                         requestUri: __response.RequestMessage?.RequestUri,

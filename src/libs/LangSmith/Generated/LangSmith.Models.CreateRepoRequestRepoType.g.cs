@@ -4,24 +4,25 @@
 namespace LangSmith
 {
     /// <summary>
+    /// Kind of repo: prompt (the default), file, agent or skill.<br/>
     /// Default Value: prompt
     /// </summary>
     public enum CreateRepoRequestRepoType
     {
         /// <summary>
-        ///
+        /// prompt (the default), file, agent or skill.
         /// </summary>
         Agent,
         /// <summary>
-        ///
+        /// prompt (the default), file, agent or skill.
         /// </summary>
         File,
         /// <summary>
-        ///
+        /// prompt (the default), file, agent or skill.
         /// </summary>
         Prompt,
         /// <summary>
-        ///
+        /// prompt (the default), file, agent or skill.
         /// </summary>
         Skill,
     }

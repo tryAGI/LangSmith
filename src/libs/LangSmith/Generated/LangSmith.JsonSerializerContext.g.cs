@@ -270,9 +270,11 @@ namespace LangSmith
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.DeleteRunClusteringJobResponse))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.DemoConfig))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.DomainVerificationSettings))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.DomainVerificationSettingsLoginPolicy), TypeInfoPropertyName = "DomainVerificationSettingsLoginPolicy2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::LangSmith.OrganizationDomain>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.OrganizationDomain))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.DomainVerificationUpdate))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.DomainVerificationUpdateLoginPolicy), TypeInfoPropertyName = "DomainVerificationUpdateLoginPolicy2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.EPromptOptimizationAlgorithm), TypeInfoPropertyName = "EPromptOptimizationAlgorithm2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.EPromptOptimizationJobLogType), TypeInfoPropertyName = "EPromptOptimizationJobLogType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.EPromptOptimizationJobStatus), TypeInfoPropertyName = "EPromptOptimizationJobStatus2")]
@@ -517,8 +519,6 @@ namespace LangSmith
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::LangSmith.PromptOptimizationJobLog>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.PromptWebhook))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::LangSmith.EPromptWebhookTrigger>))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.PromptWebhookBase))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.PromptWebhookCreate))]
     internal sealed partial class SourceGenerationContextChunk0 : global::System.Text.Json.Serialization.JsonSerializerContext
     {
     }
@@ -539,6 +539,8 @@ namespace LangSmith
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AnyOf<global::LangSmith.CustomChartFeedbackCountMetric, global::LangSmith.CustomChartMetricCount, global::LangSmith.CustomChartFeedbackScoreMetricScalar, global::LangSmith.CustomChartMetricScalar, global::LangSmith.CustomChartFeedbackScoreMetricPercentile, global::LangSmith.CustomChartMetricPercentile, global::LangSmith.CustomChartMetricRatioOutput>?), TypeInfoPropertyName = "CustomChartMetricRatioOutput_99ecc4c2c22d8e42")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<string>), TypeInfoPropertyName = "ListString_System_Collections_Generic_List_string")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<string?>), TypeInfoPropertyName = "ListString_System_Collections_Generic_List_string_3")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.PromptWebhookBase))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.PromptWebhookCreate))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.PromptWebhookPayload))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.PromptWebhookTest))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.PromptWebhookUpdate))]
@@ -637,11 +639,20 @@ namespace LangSmith
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.SecretConfigInput))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.SecretUpsert))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.ServiceAccount))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.ServiceAccountLifecycle), TypeInfoPropertyName = "ServiceAccountLifecycle2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.ServiceAccountAPIKeyCreateRequest))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.ServiceAccountCreateRequest))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::LangSmith.ServiceAccountWorkspaceAssignment>))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.ServiceAccountWorkspaceAssignment))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.ServiceAccountCreateResponse))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.ServiceAccountDeleteResponse))]
+    #pragma warning disable CS0618 // This registration names a deprecated API model.
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AnyOf<global::System.Collections.Generic.IList<global::System.Guid>, global::System.Collections.Generic.IList<global::LangSmith.ServiceAccountCreateRequestWorkspacesVariant2Item>>), TypeInfoPropertyName = "AnyOfIListGuidIListServiceAccountCreateRequestWorkspacesVariant2Item2")]
+    #pragma warning restore CS0618
+    #pragma warning disable CS0618 // This registration names a deprecated API model.
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::LangSmith.ServiceAccountCreateRequestWorkspacesVariant2Item>))]
+    #pragma warning restore CS0618
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.ServiceAccountCreateRequestWorkspacesVariant2Item))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.ServiceAccountDetail))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.ServiceAccountDetailKind), TypeInfoPropertyName = "ServiceAccountDetailKind2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::LangSmith.APIKeyGetResponse>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.ServiceAccountUpdateRequest))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.SessionFeedbackConfigIds))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.SessionFeedbackConfigIdsPage))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::LangSmith.SessionFeedbackConfigIds>))]
@@ -713,7 +724,6 @@ namespace LangSmith
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.TracerSessionUpdate))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.TracingKeyCreateRequest))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.TracingKeyListResponse))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::LangSmith.APIKeyGetResponse>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.TrajectoryModelRuleCreateSchema))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.TriggerRulesRequest))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.TrueFalseLiteral), TypeInfoPropertyName = "TrueFalseLiteral2")]
@@ -757,12 +767,8 @@ namespace LangSmith
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::LangSmith.AgentGithubRepo>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AgentLinearIntegration))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AgentLinearSyncHealth))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AgentRedTeamTargetView))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AgentTargetAuthStatus))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AgentLinearIntegrationPatch))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AgentRedTeamTargetInput))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AgentRedTeamTargetInputKind), TypeInfoPropertyName = "AgentRedTeamTargetInputKind2")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AgentRedTeamTargetViewKind), TypeInfoPropertyName = "AgentRedTeamTargetViewKind2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AgentSaveOverviewRequest))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AgentSaveOverviewResponse))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AgentTargetAuthInput))]
@@ -881,6 +887,7 @@ namespace LangSmith
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.DataPlanesCreateDataPlaneCMKSettings))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.DataPlanesCreateDataPlaneCMKSettingsVariant1))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.DataPlanesCreateDataPlaneCMKSettingsVariant2))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.DataPlanesCreateDataPlaneCustomDomainAws))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.DataPlanesCreateDataPlaneRequest), TypeInfoPropertyName = "DataPlanesCreateDataPlaneRequest2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.DataPlanesCreateDataPlaneRequestAws))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.DataPlanesCreateDataPlaneRequestAzure))]
@@ -920,6 +927,8 @@ namespace LangSmith
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.DataPlanesUpdateDataPlaneRequest))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.DataPlanesUpdateDataPlaneSandboxHostSettings))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.DataPlanesUpdateDataPlaneTTLSettings))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.DatasetsListDatasetVersionsV2Response))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::LangSmith.DatasetVersion>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.DatasetsListDatasetsV2Response))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::LangSmith.Dataset>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.DatasetsV2DatasetsExperimentRunsRequestBody))]
@@ -1026,11 +1035,6 @@ namespace LangSmith
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.HubEnvironmentsUpdateEnvironmentsRequest))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.InfoBatchIngestConfig))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.InfoCustomerInfo))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.InfoInfoGetResponse))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.InfoSDKVersions))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.IntegrationsAgentBuilderIntegrationsPayload))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::LangSmith.IntegrationsIntegrationCatalogEntry>))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.IntegrationsIntegrationCatalogEntry))]
     internal sealed partial class SourceGenerationContextChunk1 : global::System.Text.Json.Serialization.JsonSerializerContext
     {
     }
@@ -1051,6 +1055,11 @@ namespace LangSmith
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AnyOf<global::LangSmith.CustomChartFeedbackCountMetric, global::LangSmith.CustomChartMetricCount, global::LangSmith.CustomChartFeedbackScoreMetricScalar, global::LangSmith.CustomChartMetricScalar, global::LangSmith.CustomChartFeedbackScoreMetricPercentile, global::LangSmith.CustomChartMetricPercentile, global::LangSmith.CustomChartMetricRatioOutput>?), TypeInfoPropertyName = "CustomChartMetricRatioOutput_99ecc4c2c22d8e42")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<string>), TypeInfoPropertyName = "ListString_System_Collections_Generic_List_string")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<string?>), TypeInfoPropertyName = "ListString_System_Collections_Generic_List_string_3")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.InfoInfoGetResponse))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.InfoSDKVersions))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.IntegrationsAgentBuilderIntegrationsPayload))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::LangSmith.IntegrationsIntegrationCatalogEntry>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.IntegrationsIntegrationCatalogEntry))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::LangSmith.IntegrationsIntegrationOverride>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.IntegrationsIntegrationOverride))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.IntegrationsAgentBuilderIntegrationsUpdatePayload))]
@@ -1100,6 +1109,7 @@ namespace LangSmith
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.OauthAuthorizationServerMetadata))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.OauthAuthorizedAppView))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.OauthClientPublicMetadata))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.OauthDeviceTarget))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.OauthClientRegistrationRequest))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.OauthClientRegistrationResponse))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.OauthCreateOAuthClientRequest))]
@@ -1504,6 +1514,8 @@ namespace LangSmith
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.UsersUserRef))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.WorkspacesListSecretsResponse))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::LangSmith.WorkspaceSecret>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.WorkspacesListWorkspacesResponse))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::LangSmith.TenantForUser>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.DirectoryLatestSelector))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.DirectoryLatestSelectorType), TypeInfoPropertyName = "DirectoryLatestSelectorType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.DirectoryCommitSelector))]
@@ -1533,16 +1545,6 @@ namespace LangSmith
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.SharedSSEEvent))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.SharedSSEEventEvent), TypeInfoPropertyName = "SharedSSEEventEvent2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.SessionFeedbackStat))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.SessionFeedbackStatType), TypeInfoPropertyName = "SessionFeedbackStatType2")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.SessionTraceTier), TypeInfoPropertyName = "SessionTraceTier2")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.Dictionary<string, global::LangSmith.SessionFeedbackStat>))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.SessionType), TypeInfoPropertyName = "SessionType2")]
-    #pragma warning disable CS0618 // This registration names a deprecated API model.
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.TracerSessionWithoutVirtualFields))]
-    #pragma warning restore CS0618
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::LangSmith.ListTagsForResourceRequest>))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.CreateExampleApiV1ExamplesPostRequest))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::LangSmith.CreateExamplesApiV1ExamplesBulkPostRequestItem>))]
     internal sealed partial class SourceGenerationContextChunk2 : global::System.Text.Json.Serialization.JsonSerializerContext
     {
     }
@@ -1563,6 +1565,16 @@ namespace LangSmith
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AnyOf<global::LangSmith.CustomChartFeedbackCountMetric, global::LangSmith.CustomChartMetricCount, global::LangSmith.CustomChartFeedbackScoreMetricScalar, global::LangSmith.CustomChartMetricScalar, global::LangSmith.CustomChartFeedbackScoreMetricPercentile, global::LangSmith.CustomChartMetricPercentile, global::LangSmith.CustomChartMetricRatioOutput>?), TypeInfoPropertyName = "CustomChartMetricRatioOutput_99ecc4c2c22d8e42")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<string>), TypeInfoPropertyName = "ListString_System_Collections_Generic_List_string")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<string?>), TypeInfoPropertyName = "ListString_System_Collections_Generic_List_string_3")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.SessionFeedbackStatType), TypeInfoPropertyName = "SessionFeedbackStatType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.SessionTraceTier), TypeInfoPropertyName = "SessionTraceTier2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.Dictionary<string, global::LangSmith.SessionFeedbackStat>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.SessionType), TypeInfoPropertyName = "SessionType2")]
+    #pragma warning disable CS0618 // This registration names a deprecated API model.
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.TracerSessionWithoutVirtualFields))]
+    #pragma warning restore CS0618
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::LangSmith.ListTagsForResourceRequest>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.CreateExampleApiV1ExamplesPostRequest))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::LangSmith.CreateExamplesApiV1ExamplesBulkPostRequestItem>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.CreateExamplesApiV1ExamplesBulkPostRequestItem))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::LangSmith.ExampleUpdateWithID>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.CreateRunsBatchRequest))]
@@ -1656,6 +1668,8 @@ namespace LangSmith
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.GetThreadsTracesSelect), TypeInfoPropertyName = "GetThreadsTracesSelect2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::LangSmith.GetTracesRunsSelect>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.GetTracesRunsSelect), TypeInfoPropertyName = "GetTracesRunsSelect2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.ListWorkspacesV2SortBy), TypeInfoPropertyName = "ListWorkspacesV2SortBy2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.ListWorkspacesV2SortOrder), TypeInfoPropertyName = "ListWorkspacesV2SortOrder2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.GetOrgsCurrentDataPlanesView), TypeInfoPropertyName = "GetOrgsCurrentDataPlanesView2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.GetFleetUsageAgentsSortBy), TypeInfoPropertyName = "GetFleetUsageAgentsSortBy2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.GetFleetUsageAgentsSortOrder), TypeInfoPropertyName = "GetFleetUsageAgentsSortOrder2")]
@@ -1664,7 +1678,6 @@ namespace LangSmith
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::LangSmith.TracerSession>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AllOf<global::LangSmith.ProblemDetails, global::LangSmith.CreateWorkspaceApiV1WorkspacesPostResponse2>), TypeInfoPropertyName = "AllOfProblemDetailsCreateWorkspaceApiV1WorkspacesPostResponse22")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.CreateWorkspaceApiV1WorkspacesPostResponse2))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::LangSmith.TenantForUser>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AllOf<global::LangSmith.ProblemDetails, global::LangSmith.PatchWorkspaceApiV1WorkspacesWorkspaceIdPatchResponse2>), TypeInfoPropertyName = "AllOfProblemDetailsPatchWorkspaceApiV1WorkspacesWorkspaceIdPatchResponse22")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.PatchWorkspaceApiV1WorkspacesWorkspaceIdPatchResponse2))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AllOf<global::LangSmith.ProblemDetails, global::LangSmith.DeleteWorkspaceApiV1WorkspacesWorkspaceIdDeleteResponse3>), TypeInfoPropertyName = "AllOfProblemDetailsDeleteWorkspaceApiV1WorkspacesWorkspaceIdDeleteResponse32")]
@@ -1726,7 +1739,6 @@ namespace LangSmith
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::LangSmith.FilterView>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::LangSmith.Example>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::LangSmith.ExampleValidationResult>))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::LangSmith.DatasetVersion>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::LangSmith.RunRulesSchema>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AllOf<string, global::LangSmith.PatchRunsResponse3>), TypeInfoPropertyName = "AllOfStringPatchRunsResponse32")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.PatchRunsResponse3))]
@@ -1865,6 +1877,8 @@ namespace LangSmith
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AnyOf<global::System.Collections.Generic.IList<string>, object>?), TypeInfoPropertyName = "NullableAnyOfIListStringObject2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.DecisionModelRuleCreateSchemaTemplateFormat?), TypeInfoPropertyName = "NullableDecisionModelRuleCreateSchemaTemplateFormat2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.DecisionModelRuleCreateSchemaProvider?), TypeInfoPropertyName = "NullableDecisionModelRuleCreateSchemaProvider2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.DomainVerificationSettingsLoginPolicy?), TypeInfoPropertyName = "NullableDomainVerificationSettingsLoginPolicy2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.DomainVerificationUpdateLoginPolicy?), TypeInfoPropertyName = "NullableDomainVerificationUpdateLoginPolicy2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.EPromptOptimizationAlgorithm?), TypeInfoPropertyName = "NullableEPromptOptimizationAlgorithm2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.EPromptOptimizationJobLogType?), TypeInfoPropertyName = "NullableEPromptOptimizationJobLogType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.EPromptOptimizationJobStatus?), TypeInfoPropertyName = "NullableEPromptOptimizationJobStatus2")]
@@ -1947,6 +1961,11 @@ namespace LangSmith
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.SSOProviderType?), TypeInfoPropertyName = "NullableSSOProviderType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.SavedRunClusteringJobRequestModel?), TypeInfoPropertyName = "NullableSavedRunClusteringJobRequestModel2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.SecretConfigSource?), TypeInfoPropertyName = "NullableSecretConfigSource2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.ServiceAccountLifecycle?), TypeInfoPropertyName = "NullableServiceAccountLifecycle2")]
+    #pragma warning disable CS0618 // This registration names a deprecated API model.
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AnyOf<global::System.Collections.Generic.IList<global::System.Guid>, global::System.Collections.Generic.IList<global::LangSmith.ServiceAccountCreateRequestWorkspacesVariant2Item>>?), TypeInfoPropertyName = "NullableAnyOfIListGuidIListServiceAccountCreateRequestWorkspacesVariant2Item2")]
+    #pragma warning restore CS0618
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.ServiceAccountDetailKind?), TypeInfoPropertyName = "NullableServiceAccountDetailKind2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.SessionSortableColumns?), TypeInfoPropertyName = "NullableSessionSortableColumns2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.SingleCustomChartResponseSerializedChartType?), TypeInfoPropertyName = "NullableSingleCustomChartResponseSerializedChartType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.SortByComparativeExperimentColumn?), TypeInfoPropertyName = "NullableSortByComparativeExperimentColumn2")]
@@ -1964,8 +1983,6 @@ namespace LangSmith
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AgentCreateIssuesAgentRequestAnalysisLevel?), TypeInfoPropertyName = "NullableAgentCreateIssuesAgentRequestAnalysisLevel2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.RepohostProvider?), TypeInfoPropertyName = "NullableRepohostProvider2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AgentIssuesAgentAnalysisLevel?), TypeInfoPropertyName = "NullableAgentIssuesAgentAnalysisLevel2")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AgentRedTeamTargetInputKind?), TypeInfoPropertyName = "NullableAgentRedTeamTargetInputKind2")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AgentRedTeamTargetViewKind?), TypeInfoPropertyName = "NullableAgentRedTeamTargetViewKind2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AgentUpdateIssuesAgentRequestAnalysisLevel?), TypeInfoPropertyName = "NullableAgentUpdateIssuesAgentRequestAnalysisLevel2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AgentplatformAgentType?), TypeInfoPropertyName = "NullableAgentplatformAgentType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AgentplatformAgentSourceType?), TypeInfoPropertyName = "NullableAgentplatformAgentSourceType2")]
@@ -2054,17 +2071,6 @@ namespace LangSmith
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.SandboxesCreateSnapshotPayloadArchitecture?), TypeInfoPropertyName = "NullableSandboxesCreateSnapshotPayloadArchitecture2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.SandboxesDownloadURLPayloadCspSandboxFlag?), TypeInfoPropertyName = "NullableSandboxesDownloadURLPayloadCspSandboxFlag2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.SandboxesDownloadURLPayloadCspSourceBundle?), TypeInfoPropertyName = "NullableSandboxesDownloadURLPayloadCspSourceBundle2")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.SandboxesHeaderType?), TypeInfoPropertyName = "NullableSandboxesHeaderType2")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.SandboxesProxyAWSConfig?), TypeInfoPropertyName = "NullableSandboxesProxyAWSConfig2")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.SandboxesProxyAzureConfig?), TypeInfoPropertyName = "NullableSandboxesProxyAzureConfig2")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.SandboxesProxyGCPConfig?), TypeInfoPropertyName = "NullableSandboxesProxyGCPConfig2")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.SandboxesProxyRuleMatchScheme?), TypeInfoPropertyName = "NullableSandboxesProxyRuleMatchScheme2")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.SandboxesRegistryResponseAuthType?), TypeInfoPropertyName = "NullableSandboxesRegistryResponseAuthType2")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.SandboxesRegistryResponseProvider?), TypeInfoPropertyName = "NullableSandboxesRegistryResponseProvider2")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.SandboxesRegistryResponseRepositorySearchMode?), TypeInfoPropertyName = "NullableSandboxesRegistryResponseRepositorySearchMode2")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.SandboxesSandboxAWSMountAuthConfig?), TypeInfoPropertyName = "NullableSandboxesSandboxAWSMountAuthConfig2")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.SandboxesSandboxAzureMountAuthConfig?), TypeInfoPropertyName = "NullableSandboxesSandboxAzureMountAuthConfig2")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.SandboxesSandboxGCPMountAuthConfig?), TypeInfoPropertyName = "NullableSandboxesSandboxGCPMountAuthConfig2")]
     internal sealed partial class SourceGenerationContextChunk3 : global::System.Text.Json.Serialization.JsonSerializerContext
     {
     }
@@ -2085,6 +2091,17 @@ namespace LangSmith
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AnyOf<global::LangSmith.CustomChartFeedbackCountMetric, global::LangSmith.CustomChartMetricCount, global::LangSmith.CustomChartFeedbackScoreMetricScalar, global::LangSmith.CustomChartMetricScalar, global::LangSmith.CustomChartFeedbackScoreMetricPercentile, global::LangSmith.CustomChartMetricPercentile, global::LangSmith.CustomChartMetricRatioOutput>?), TypeInfoPropertyName = "CustomChartMetricRatioOutput_99ecc4c2c22d8e42")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<string>), TypeInfoPropertyName = "ListString_System_Collections_Generic_List_string")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<string?>), TypeInfoPropertyName = "ListString_System_Collections_Generic_List_string_3")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.SandboxesHeaderType?), TypeInfoPropertyName = "NullableSandboxesHeaderType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.SandboxesProxyAWSConfig?), TypeInfoPropertyName = "NullableSandboxesProxyAWSConfig2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.SandboxesProxyAzureConfig?), TypeInfoPropertyName = "NullableSandboxesProxyAzureConfig2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.SandboxesProxyGCPConfig?), TypeInfoPropertyName = "NullableSandboxesProxyGCPConfig2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.SandboxesProxyRuleMatchScheme?), TypeInfoPropertyName = "NullableSandboxesProxyRuleMatchScheme2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.SandboxesRegistryResponseAuthType?), TypeInfoPropertyName = "NullableSandboxesRegistryResponseAuthType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.SandboxesRegistryResponseProvider?), TypeInfoPropertyName = "NullableSandboxesRegistryResponseProvider2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.SandboxesRegistryResponseRepositorySearchMode?), TypeInfoPropertyName = "NullableSandboxesRegistryResponseRepositorySearchMode2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.SandboxesSandboxAWSMountAuthConfig?), TypeInfoPropertyName = "NullableSandboxesSandboxAWSMountAuthConfig2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.SandboxesSandboxAzureMountAuthConfig?), TypeInfoPropertyName = "NullableSandboxesSandboxAzureMountAuthConfig2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.SandboxesSandboxGCPMountAuthConfig?), TypeInfoPropertyName = "NullableSandboxesSandboxGCPMountAuthConfig2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.SandboxesSandboxResponseArchitecture?), TypeInfoPropertyName = "NullableSandboxesSandboxResponseArchitecture2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.SandboxesUsageCostResourceType?), TypeInfoPropertyName = "NullableSandboxesUsageCostResourceType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.SandboxesServiceURLGrantResponseAccess?), TypeInfoPropertyName = "NullableSandboxesServiceURLGrantResponseAccess2")]
@@ -2183,6 +2200,8 @@ namespace LangSmith
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.GetThreadsStatsSelect?), TypeInfoPropertyName = "NullableGetThreadsStatsSelect2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.GetThreadsTracesSelect?), TypeInfoPropertyName = "NullableGetThreadsTracesSelect2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.GetTracesRunsSelect?), TypeInfoPropertyName = "NullableGetTracesRunsSelect2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.ListWorkspacesV2SortBy?), TypeInfoPropertyName = "NullableListWorkspacesV2SortBy2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.ListWorkspacesV2SortOrder?), TypeInfoPropertyName = "NullableListWorkspacesV2SortOrder2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.GetOrgsCurrentDataPlanesView?), TypeInfoPropertyName = "NullableGetOrgsCurrentDataPlanesView2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.GetFleetUsageAgentsSortBy?), TypeInfoPropertyName = "NullableGetFleetUsageAgentsSortBy2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.GetFleetUsageAgentsSortOrder?), TypeInfoPropertyName = "NullableGetFleetUsageAgentsSortOrder2")]
@@ -2307,7 +2326,9 @@ namespace LangSmith
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LangSmith.RunRulesWebhookSchema>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LangSmith.RunStatsSelect>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LangSmith.RunsQueryValidationError>))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LangSmith.ServiceAccountWorkspaceAssignment>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LangSmith.AnyOf<global::System.Collections.Generic.List<global::System.Guid>, global::System.Collections.Generic.List<global::LangSmith.ServiceAccountCreateRequestWorkspacesVariant2Item>>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LangSmith.ServiceAccountCreateRequestWorkspacesVariant2Item>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LangSmith.APIKeyGetResponse>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LangSmith.SessionFeedbackConfigIds>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LangSmith.CustomChartsDataPoint>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LangSmith.SingleCustomChartResponseSerialized>))]
@@ -2318,7 +2339,6 @@ namespace LangSmith
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LangSmith.MemberIdentity>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LangSmith.PendingIdentity>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LangSmith.EntitiesItem>))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LangSmith.APIKeyGetResponse>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LangSmith.AnyOf<string, int?>>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LangSmith.SecretConfig>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LangSmith.SecretConfigInput>))]
@@ -2350,6 +2370,7 @@ namespace LangSmith
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LangSmith.DataPlanesMissingPermission>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LangSmith.DataPlanesPublicDataPlane>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LangSmith.DataPlanesPublicDataPlaneWorkspace>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LangSmith.DatasetVersion>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LangSmith.Dataset>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LangSmith.QueryRunSelectField>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LangSmith.DatasetsV2ExampleWithRuns>))]
@@ -2447,6 +2468,7 @@ namespace LangSmith
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LangSmith.UserGroupsUserGroupListItem>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LangSmith.UsersUser>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LangSmith.WorkspaceSecret>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LangSmith.TenantForUser>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LangSmith.SandboxesProxyAzureWorkloadIdentityConfigResource>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LangSmith.ListTagsForResourceRequest>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LangSmith.CreateExamplesApiV1ExamplesBulkPostRequestItem>))]
@@ -2480,7 +2502,6 @@ namespace LangSmith
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LangSmith.GetThreadsTracesSelect>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LangSmith.GetTracesRunsSelect>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LangSmith.TracerSession>))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LangSmith.TenantForUser>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LangSmith.TagKey>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LangSmith.TaggingsResponse>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LangSmith.TagKeyWithValues>))]
@@ -2490,7 +2511,6 @@ namespace LangSmith
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LangSmith.FilterView>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LangSmith.Example>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LangSmith.ExampleValidationResult>))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LangSmith.DatasetVersion>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LangSmith.RunRulesSchema>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LangSmith.FeedbackFormula>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LangSmith.FeedbackSchema>))]
@@ -2673,6 +2693,9 @@ namespace LangSmith
             #pragma warning restore CS0618
             options.Converters.Add(new global::LangSmith.JsonConverters.AnyOfJsonConverter<double?, string>());
             options.Converters.Add(new global::LangSmith.JsonConverters.AnyOfJsonConverter<double?, int?>());
+            #pragma warning disable CS0618 // Converter references a deprecated API model.
+            options.Converters.Add(new global::LangSmith.JsonConverters.AnyOfJsonConverter<global::System.Collections.Generic.IList<global::System.Guid>, global::System.Collections.Generic.IList<global::LangSmith.ServiceAccountCreateRequestWorkspacesVariant2Item>>());
+            #pragma warning restore CS0618
             options.Converters.Add(new global::LangSmith.JsonConverters.AnyOfJsonConverter<global::System.Guid?, string>());
             options.Converters.Add(new global::LangSmith.JsonConverters.AnyOfJsonConverter<global::System.Guid?, string>());
             options.Converters.Add(new global::LangSmith.JsonConverters.AnyOfJsonConverter<string, int?>());
@@ -2914,6 +2937,14 @@ namespace LangSmith
                     || typeToConvert == typeof(global::LangSmith.DecisionModelRuleCreateSchemaProvider)
 
                     || typeToConvert == typeof(global::LangSmith.DecisionModelRuleCreateSchemaProvider?)
+
+                    || typeToConvert == typeof(global::LangSmith.DomainVerificationSettingsLoginPolicy)
+
+                    || typeToConvert == typeof(global::LangSmith.DomainVerificationSettingsLoginPolicy?)
+
+                    || typeToConvert == typeof(global::LangSmith.DomainVerificationUpdateLoginPolicy)
+
+                    || typeToConvert == typeof(global::LangSmith.DomainVerificationUpdateLoginPolicy?)
 
                     || typeToConvert == typeof(global::LangSmith.EPromptOptimizationAlgorithm)
 
@@ -3195,6 +3226,14 @@ namespace LangSmith
 
                     || typeToConvert == typeof(global::LangSmith.SecretConfigSource?)
 
+                    || typeToConvert == typeof(global::LangSmith.ServiceAccountDetailKind)
+
+                    || typeToConvert == typeof(global::LangSmith.ServiceAccountDetailKind?)
+
+                    || typeToConvert == typeof(global::LangSmith.ServiceAccountLifecycle)
+
+                    || typeToConvert == typeof(global::LangSmith.ServiceAccountLifecycle?)
+
                     || typeToConvert == typeof(global::LangSmith.SessionSortableColumns)
 
                     || typeToConvert == typeof(global::LangSmith.SessionSortableColumns?)
@@ -3254,14 +3293,6 @@ namespace LangSmith
                     || typeToConvert == typeof(global::LangSmith.AgentIssuesAgentAnalysisLevel)
 
                     || typeToConvert == typeof(global::LangSmith.AgentIssuesAgentAnalysisLevel?)
-
-                    || typeToConvert == typeof(global::LangSmith.AgentRedTeamTargetInputKind)
-
-                    || typeToConvert == typeof(global::LangSmith.AgentRedTeamTargetInputKind?)
-
-                    || typeToConvert == typeof(global::LangSmith.AgentRedTeamTargetViewKind)
-
-                    || typeToConvert == typeof(global::LangSmith.AgentRedTeamTargetViewKind?)
 
                     || typeToConvert == typeof(global::LangSmith.AgentUpdateIssuesAgentRequestAnalysisLevel)
 
@@ -4007,6 +4038,14 @@ namespace LangSmith
 
                     || typeToConvert == typeof(global::LangSmith.GetTracesRunsSelect?)
 
+                    || typeToConvert == typeof(global::LangSmith.ListWorkspacesV2SortBy)
+
+                    || typeToConvert == typeof(global::LangSmith.ListWorkspacesV2SortBy?)
+
+                    || typeToConvert == typeof(global::LangSmith.ListWorkspacesV2SortOrder)
+
+                    || typeToConvert == typeof(global::LangSmith.ListWorkspacesV2SortOrder?)
+
                     || typeToConvert == typeof(global::LangSmith.GetOrgsCurrentDataPlanesView)
 
                     || typeToConvert == typeof(global::LangSmith.GetOrgsCurrentDataPlanesView?)
@@ -4422,6 +4461,26 @@ namespace LangSmith
                 if (typeToConvert == typeof(global::LangSmith.DecisionModelRuleCreateSchemaProvider?))
                 {
                     return new global::LangSmith.JsonConverters.DecisionModelRuleCreateSchemaProviderNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::LangSmith.DomainVerificationSettingsLoginPolicy))
+                {
+                    return new global::LangSmith.JsonConverters.DomainVerificationSettingsLoginPolicyJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::LangSmith.DomainVerificationSettingsLoginPolicy?))
+                {
+                    return new global::LangSmith.JsonConverters.DomainVerificationSettingsLoginPolicyNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::LangSmith.DomainVerificationUpdateLoginPolicy))
+                {
+                    return new global::LangSmith.JsonConverters.DomainVerificationUpdateLoginPolicyJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::LangSmith.DomainVerificationUpdateLoginPolicy?))
+                {
+                    return new global::LangSmith.JsonConverters.DomainVerificationUpdateLoginPolicyNullableJsonConverter();
                 }
 
                 if (typeToConvert == typeof(global::LangSmith.EPromptOptimizationAlgorithm))
@@ -5124,6 +5183,26 @@ namespace LangSmith
                     return new global::LangSmith.JsonConverters.SecretConfigSourceNullableJsonConverter();
                 }
 
+                if (typeToConvert == typeof(global::LangSmith.ServiceAccountDetailKind))
+                {
+                    return new global::LangSmith.JsonConverters.ServiceAccountDetailKindJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::LangSmith.ServiceAccountDetailKind?))
+                {
+                    return new global::LangSmith.JsonConverters.ServiceAccountDetailKindNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::LangSmith.ServiceAccountLifecycle))
+                {
+                    return new global::LangSmith.JsonConverters.ServiceAccountLifecycleJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::LangSmith.ServiceAccountLifecycle?))
+                {
+                    return new global::LangSmith.JsonConverters.ServiceAccountLifecycleNullableJsonConverter();
+                }
+
                 if (typeToConvert == typeof(global::LangSmith.SessionSortableColumns))
                 {
                     return new global::LangSmith.JsonConverters.SessionSortableColumnsJsonConverter();
@@ -5272,26 +5351,6 @@ namespace LangSmith
                 if (typeToConvert == typeof(global::LangSmith.AgentIssuesAgentAnalysisLevel?))
                 {
                     return new global::LangSmith.JsonConverters.AgentIssuesAgentAnalysisLevelNullableJsonConverter();
-                }
-
-                if (typeToConvert == typeof(global::LangSmith.AgentRedTeamTargetInputKind))
-                {
-                    return new global::LangSmith.JsonConverters.AgentRedTeamTargetInputKindJsonConverter();
-                }
-
-                if (typeToConvert == typeof(global::LangSmith.AgentRedTeamTargetInputKind?))
-                {
-                    return new global::LangSmith.JsonConverters.AgentRedTeamTargetInputKindNullableJsonConverter();
-                }
-
-                if (typeToConvert == typeof(global::LangSmith.AgentRedTeamTargetViewKind))
-                {
-                    return new global::LangSmith.JsonConverters.AgentRedTeamTargetViewKindJsonConverter();
-                }
-
-                if (typeToConvert == typeof(global::LangSmith.AgentRedTeamTargetViewKind?))
-                {
-                    return new global::LangSmith.JsonConverters.AgentRedTeamTargetViewKindNullableJsonConverter();
                 }
 
                 if (typeToConvert == typeof(global::LangSmith.AgentUpdateIssuesAgentRequestAnalysisLevel))
@@ -7152,6 +7211,26 @@ namespace LangSmith
                 if (typeToConvert == typeof(global::LangSmith.GetTracesRunsSelect?))
                 {
                     return new global::LangSmith.JsonConverters.GetTracesRunsSelectNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::LangSmith.ListWorkspacesV2SortBy))
+                {
+                    return new global::LangSmith.JsonConverters.ListWorkspacesV2SortByJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::LangSmith.ListWorkspacesV2SortBy?))
+                {
+                    return new global::LangSmith.JsonConverters.ListWorkspacesV2SortByNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::LangSmith.ListWorkspacesV2SortOrder))
+                {
+                    return new global::LangSmith.JsonConverters.ListWorkspacesV2SortOrderJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::LangSmith.ListWorkspacesV2SortOrder?))
+                {
+                    return new global::LangSmith.JsonConverters.ListWorkspacesV2SortOrderNullableJsonConverter();
                 }
 
                 if (typeToConvert == typeof(global::LangSmith.GetOrgsCurrentDataPlanesView))

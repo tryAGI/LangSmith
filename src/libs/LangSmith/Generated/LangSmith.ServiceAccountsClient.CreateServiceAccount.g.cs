@@ -1,6 +1,8 @@
 
 #nullable enable
 
+#pragma warning disable CS0618 // Type or member is obsolete
+
 namespace LangSmith
 {
     public partial class ServiceAccountsClient
@@ -56,13 +58,16 @@ namespace LangSmith
 
         /// <summary>
         /// Create Service Account<br/>
-        /// Create a service account
+        /// Create a service account.<br/>
+        /// The account gets the access a service key with the same fields would get,<br/>
+        /// and requires the same permissions. Add keys to it with<br/>
+        /// POST /service-accounts/{service_account_id}/api-keys.
         /// </summary>
         /// <param name="request"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::LangSmith.ApiException"></exception>
-        public async global::System.Threading.Tasks.Task<global::LangSmith.ServiceAccountCreateResponse> CreateServiceAccountAsync(
+        public async global::System.Threading.Tasks.Task<global::LangSmith.ServiceAccountDetail> CreateServiceAccountAsync(
 
             global::LangSmith.ServiceAccountCreateRequest request,
             global::LangSmith.AutoSDKRequestOptions? requestOptions = default,
@@ -79,13 +84,16 @@ namespace LangSmith
         }
         /// <summary>
         /// Create Service Account<br/>
-        /// Create a service account
+        /// Create a service account.<br/>
+        /// The account gets the access a service key with the same fields would get,<br/>
+        /// and requires the same permissions. Add keys to it with<br/>
+        /// POST /service-accounts/{service_account_id}/api-keys.
         /// </summary>
         /// <param name="request"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::LangSmith.ApiException"></exception>
-        public async global::System.Threading.Tasks.Task<global::LangSmith.AutoSDKHttpResponse<global::LangSmith.ServiceAccountCreateResponse>> CreateServiceAccountAsResponseAsync(
+        public async global::System.Threading.Tasks.Task<global::LangSmith.AutoSDKHttpResponse<global::LangSmith.ServiceAccountDetail>> CreateServiceAccountAsResponseAsync(
 
             global::LangSmith.ServiceAccountCreateRequest request,
             global::LangSmith.AutoSDKRequestOptions? requestOptions = default,
@@ -352,6 +360,80 @@ namespace LangSmith
                                 retryReason: global::System.String.Empty,
                                 cancellationToken: __effectiveCancellationToken)).ConfigureAwait(false);
                 }
+                            // Invalid access, such as an unknown role or a workspace role without workspaces.
+                            if ((int)__response.StatusCode == 400)
+                            {
+                                string? __content_400 = null;
+                                global::System.Exception? __exception_400 = null;
+                                global::LangSmith.ProblemDetails? __value_400 = null;
+                                try
+                                {
+                                    if (__effectiveReadResponseAsString)
+                                    {
+                                        __content_400 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
+                                        __value_400 = __content_400 is not { Length: > 0 } ? null : global::LangSmith.ProblemDetails.FromJson(__content_400, JsonSerializerContext);
+                                    }
+                                    else
+                                    {
+                                        __content_400 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
+
+                                        __value_400 = __content_400 is not { Length: > 0 } ? null : global::LangSmith.ProblemDetails.FromJson(__content_400, JsonSerializerContext);
+                                    }
+                                }
+                                catch (global::System.Exception __ex)
+                                {
+                                    __exception_400 = __ex;
+                                }
+
+
+                                throw global::LangSmith.ApiException<global::LangSmith.ProblemDetails>.Create(
+                                    statusCode: __response.StatusCode,
+                                    message: __content_400 is { Length: > 0 } ? __content_400 : __response.ReasonPhrase ?? string.Empty,
+                                    innerException: __exception_400,
+                                    responseBody: __content_400,
+                                    responseObject: __value_400,
+                                    responseHeaders: global::System.Linq.Enumerable.ToDictionary(
+                                        __response.Headers,
+                                        h => h.Key,
+                                        h => h.Value));
+                            }
+                            // Insufficient permission for the account or the requested access.
+                            if ((int)__response.StatusCode == 403)
+                            {
+                                string? __content_403 = null;
+                                global::System.Exception? __exception_403 = null;
+                                global::LangSmith.ProblemDetails? __value_403 = null;
+                                try
+                                {
+                                    if (__effectiveReadResponseAsString)
+                                    {
+                                        __content_403 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
+                                        __value_403 = __content_403 is not { Length: > 0 } ? null : global::LangSmith.ProblemDetails.FromJson(__content_403, JsonSerializerContext);
+                                    }
+                                    else
+                                    {
+                                        __content_403 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
+
+                                        __value_403 = __content_403 is not { Length: > 0 } ? null : global::LangSmith.ProblemDetails.FromJson(__content_403, JsonSerializerContext);
+                                    }
+                                }
+                                catch (global::System.Exception __ex)
+                                {
+                                    __exception_403 = __ex;
+                                }
+
+
+                                throw global::LangSmith.ApiException<global::LangSmith.ProblemDetails>.Create(
+                                    statusCode: __response.StatusCode,
+                                    message: __content_403 is { Length: > 0 } ? __content_403 : __response.ReasonPhrase ?? string.Empty,
+                                    innerException: __exception_403,
+                                    responseBody: __content_403,
+                                    responseObject: __value_403,
+                                    responseHeaders: global::System.Linq.Enumerable.ToDictionary(
+                                        __response.Headers,
+                                        h => h.Key,
+                                        h => h.Value));
+                            }
                             // Validation Error
                             if ((int)__response.StatusCode == 422)
                             {
@@ -411,9 +493,9 @@ namespace LangSmith
                                 {
                                     __response.EnsureSuccessStatusCode();
 
-                                    var __value = global::LangSmith.ServiceAccountCreateResponse.FromJson(__content, JsonSerializerContext) ??
+                                    var __value = global::LangSmith.ServiceAccountDetail.FromJson(__content, JsonSerializerContext) ??
                                         throw new global::System.InvalidOperationException($"Response deserialization failed for \"{__content}\" ");
-                                    return new global::LangSmith.AutoSDKHttpResponse<global::LangSmith.ServiceAccountCreateResponse>(
+                                    return new global::LangSmith.AutoSDKHttpResponse<global::LangSmith.ServiceAccountDetail>(
                                         statusCode: __response.StatusCode,
                                         headers: global::LangSmith.AutoSDKHttpResponse.CreateHeaders(__response),
                                         requestUri: __response.RequestMessage?.RequestUri,
@@ -443,9 +525,9 @@ namespace LangSmith
                 #endif
                                     ).ConfigureAwait(false);
 
-                                    var __value = await global::LangSmith.ServiceAccountCreateResponse.FromJsonStreamAsync(__content, JsonSerializerContext).ConfigureAwait(false) ??
+                                    var __value = await global::LangSmith.ServiceAccountDetail.FromJsonStreamAsync(__content, JsonSerializerContext).ConfigureAwait(false) ??
                                         throw new global::System.InvalidOperationException("Response deserialization failed.");
-                                    return new global::LangSmith.AutoSDKHttpResponse<global::LangSmith.ServiceAccountCreateResponse>(
+                                    return new global::LangSmith.AutoSDKHttpResponse<global::LangSmith.ServiceAccountDetail>(
                                         statusCode: __response.StatusCode,
                                         headers: global::LangSmith.AutoSDKHttpResponse.CreateHeaders(__response),
                                         requestUri: __response.RequestMessage?.RequestUri,
@@ -487,18 +569,25 @@ namespace LangSmith
         }
         /// <summary>
         /// Create Service Account<br/>
-        /// Create a service account
+        /// Create a service account.<br/>
+        /// The account gets the access a service key with the same fields would get,<br/>
+        /// and requires the same permissions. Add keys to it with<br/>
+        /// POST /service-accounts/{service_account_id}/api-keys.
         /// </summary>
         /// <param name="name"></param>
-        /// <param name="workspaces">
-        /// Default Value: []
-        /// </param>
+        /// <param name="workspaces"></param>
+        /// <param name="roleId"></param>
+        /// <param name="orgRoleId"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::System.InvalidOperationException"></exception>
-        public async global::System.Threading.Tasks.Task<global::LangSmith.ServiceAccountCreateResponse> CreateServiceAccountAsync(
+        public async global::System.Threading.Tasks.Task<global::LangSmith.ServiceAccountDetail> CreateServiceAccountAsync(
             string name,
-            global::System.Collections.Generic.IList<global::LangSmith.ServiceAccountWorkspaceAssignment>? workspaces = default,
+#pragma warning disable CS0618 // Type or member is obsolete
+            global::LangSmith.AnyOf<global::System.Collections.Generic.IList<global::System.Guid>, global::System.Collections.Generic.IList<global::LangSmith.ServiceAccountCreateRequestWorkspacesVariant2Item>>? workspaces = default,
+#pragma warning disable CS0618 // Type or member is obsolete
+            global::System.Guid? roleId = default,
+            global::System.Guid? orgRoleId = default,
             global::LangSmith.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
         {
@@ -506,6 +595,8 @@ namespace LangSmith
             {
                 Name = name,
                 Workspaces = workspaces,
+                RoleId = roleId,
+                OrgRoleId = orgRoleId,
             };
 
             return await CreateServiceAccountAsync(

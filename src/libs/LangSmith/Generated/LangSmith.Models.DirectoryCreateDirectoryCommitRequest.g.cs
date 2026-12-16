@@ -15,7 +15,7 @@ namespace LangSmith
         public object? Files { get; set; }
 
         /// <summary>
-        ///
+        /// ParentCommit is the hash (8 to 64 characters) of the commit these changes build on. When set and it is no longer the latest commit, the request fails with 409 stale_parent_commit. Omit it to commit on top of the latest commit.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("parent_commit")]
         public string? ParentCommit { get; set; }
@@ -38,7 +38,9 @@ namespace LangSmith
         /// <param name="files">
         /// Paths to create, update, link, delete, or unlink. Use null to delete or unlink an existing path.
         /// </param>
-        /// <param name="parentCommit"></param>
+        /// <param name="parentCommit">
+        /// ParentCommit is the hash (8 to 64 characters) of the commit these changes build on. When set and it is no longer the latest commit, the request fails with 409 stale_parent_commit. Omit it to commit on top of the latest commit.
+        /// </param>
         /// <param name="skipWebhooks">
         /// SkipWebhooks suppresses Context Hub commit webhooks for this commit.
         /// </param>

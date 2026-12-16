@@ -9,44 +9,45 @@ namespace LangSmith
     public sealed partial class CreateRepoRequest
     {
         /// <summary>
-        ///
+        /// IDs of resource tag values to apply to the new repo. At most 100.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("tag_value_ids")]
         public global::System.Collections.Generic.IList<global::System.Guid>? TagValueIds { get; set; }
 
         /// <summary>
-        ///
+        /// Name of the repo, unique in the workspace: lowercase letters, digits, hyphens and underscores, starting with a letter.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("repo_handle")]
         [global::System.Text.Json.Serialization.JsonRequired]
         public required string RepoHandle { get; set; }
 
         /// <summary>
-        ///
+        /// Short description of the repo.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("description")]
         public string? Description { get; set; }
 
         /// <summary>
-        ///
+        /// Markdown readme shown on the repo page.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("readme")]
         public string? Readme { get; set; }
 
         /// <summary>
-        ///
+        /// Whether anyone can read the repo. Public repos are refused when the organization disables public sharing.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("is_public")]
         [global::System.Text.Json.Serialization.JsonRequired]
         public required bool IsPublic { get; set; }
 
         /// <summary>
-        ///
+        /// Free-form labels stored on the repo, for example a use case or model.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("tags")]
         public global::System.Collections.Generic.IList<string>? Tags { get; set; }
 
         /// <summary>
+        /// Kind of repo: prompt (the default), file, agent or skill.<br/>
         /// Default Value: prompt
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("repo_type")]
@@ -54,13 +55,13 @@ namespace LangSmith
         public global::LangSmith.CreateRepoRequestRepoType? RepoType { get; set; }
 
         /// <summary>
-        ///
+        /// Where the repo comes from: internal or external.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("source")]
         public global::LangSmith.CreateRepoRequestSource? Source { get; set; }
 
         /// <summary>
-        ///
+        /// When true, only the repo's owners can manage its tags and owners or delete it. The creator becomes the first owner.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("restricted_mode")]
         public bool? RestrictedMode { get; set; }
@@ -74,17 +75,34 @@ namespace LangSmith
         /// <summary>
         /// Initializes a new instance of the <see cref="CreateRepoRequest" /> class.
         /// </summary>
-        /// <param name="repoHandle"></param>
-        /// <param name="isPublic"></param>
-        /// <param name="tagValueIds"></param>
-        /// <param name="description"></param>
-        /// <param name="readme"></param>
-        /// <param name="tags"></param>
+        /// <param name="repoHandle">
+        /// Name of the repo, unique in the workspace: lowercase letters, digits, hyphens and underscores, starting with a letter.
+        /// </param>
+        /// <param name="isPublic">
+        /// Whether anyone can read the repo. Public repos are refused when the organization disables public sharing.
+        /// </param>
+        /// <param name="tagValueIds">
+        /// IDs of resource tag values to apply to the new repo. At most 100.
+        /// </param>
+        /// <param name="description">
+        /// Short description of the repo.
+        /// </param>
+        /// <param name="readme">
+        /// Markdown readme shown on the repo page.
+        /// </param>
+        /// <param name="tags">
+        /// Free-form labels stored on the repo, for example a use case or model.
+        /// </param>
         /// <param name="repoType">
+        /// Kind of repo: prompt (the default), file, agent or skill.<br/>
         /// Default Value: prompt
         /// </param>
-        /// <param name="source"></param>
-        /// <param name="restrictedMode"></param>
+        /// <param name="source">
+        /// Where the repo comes from: internal or external.
+        /// </param>
+        /// <param name="restrictedMode">
+        /// When true, only the repo's owners can manage its tags and owners or delete it. The creator becomes the first owner.
+        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif

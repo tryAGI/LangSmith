@@ -47,9 +47,15 @@ namespace LangSmith
         /// </summary>
         /// <param name="owner"></param>
         /// <param name="repo"></param>
-        /// <param name="description"></param>
-        /// <param name="manifest"></param>
-        /// <param name="parentCommit"></param>
+        /// <param name="description">
+        /// Description is an optional human-readable note stored with the commit.
+        /// </param>
+        /// <param name="manifest">
+        /// Manifest is the serialized prompt object (LangChain JSON) to store as the new commit. A manifest identical to the latest commit is rejected with 409.
+        /// </param>
+        /// <param name="parentCommit">
+        /// ParentCommit is the hash (8 to 64 characters) of the repository's latest commit. Omit it only for the first commit; any other value is rejected with 409.
+        /// </param>
         /// <param name="skipWebhooks">
         /// SkipWebhooks allows skipping webhook notifications. Can be true (boolean) to skip all, or an array of webhook UUIDs to skip specific ones.
         /// </param>

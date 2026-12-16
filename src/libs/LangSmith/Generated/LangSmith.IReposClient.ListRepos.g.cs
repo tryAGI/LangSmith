@@ -8,7 +8,10 @@ namespace LangSmith
     {
         /// <summary>
         /// List Repos<br/>
-        /// Get all repos.<br/>
+        /// List the prompt, file, agent and skill repos the caller can read.<br/>
+        /// Returns the current workspace's repos and public repos, sorted by likes<br/>
+        /// by default. Only prompt repos are returned unless repo_types is set, and<br/>
+        /// archived repos are hidden unless is_archived is set.<br/>
         /// Page with page_size and cursor: pass next_cursor from the previous response<br/>
         /// as cursor until next_cursor is null. The limit and offset parameters are<br/>
         /// still accepted but cannot be combined with cursor.
@@ -29,26 +32,58 @@ namespace LangSmith
         /// Opaque cursor from the previous response's next_cursor. Omit for the first page. Cannot be combined with offset.
         /// </param>
         /// <param name="withLatestManifest">
+        /// Include each repo's latest commit manifest.<br/>
         /// Default Value: false
         /// </param>
         /// <param name="includeOwners">
+        /// Include each repo's owners.<br/>
         /// Default Value: false
         /// </param>
-        /// <param name="tenantHandle"></param>
-        /// <param name="tenantId"></param>
-        /// <param name="query"></param>
-        /// <param name="hasCommits"></param>
-        /// <param name="tags"></param>
-        /// <param name="isArchived"></param>
-        /// <param name="isPublic"></param>
-        /// <param name="upstreamRepoOwner"></param>
-        /// <param name="upstreamRepoHandle"></param>
-        /// <param name="tagValueId"></param>
-        /// <param name="repoType"></param>
-        /// <param name="repoTypes"></param>
-        /// <param name="source"></param>
-        /// <param name="sortField"></param>
-        /// <param name="sortDirection"></param>
+        /// <param name="tenantHandle">
+        /// Only repos owned by the workspace with this handle. Ignored when tenant_id is set.
+        /// </param>
+        /// <param name="tenantId">
+        /// Only repos owned by this workspace ID.
+        /// </param>
+        /// <param name="query">
+        /// Search text matched against the repo handle, description and owner handle. An owner/repo value searches that owner's repos by name.
+        /// </param>
+        /// <param name="hasCommits">
+        /// When true, only repos with at least one published commit.
+        /// </param>
+        /// <param name="tags">
+        /// Only repos that have every one of these tags (the repo's tags field, not resource tags).
+        /// </param>
+        /// <param name="isArchived">
+        /// true returns only archived repos, allow returns archived and active repos, and false (the default) only active ones.
+        /// </param>
+        /// <param name="isPublic">
+        /// true returns only public repos and false only private ones. Omit for both.
+        /// </param>
+        /// <param name="upstreamRepoOwner">
+        /// Owner handle of the repo given in upstream_repo_handle. Defaults to the current workspace.
+        /// </param>
+        /// <param name="upstreamRepoHandle">
+        /// Only repos forked from the repo with this handle.
+        /// </param>
+        /// <param name="tagValueId">
+        /// Only repos with these resource tag value IDs.
+        /// </param>
+        /// <param name="repoType">
+        /// Single repo type to include. Use repo_types to pass several.
+        /// </param>
+        /// <param name="repoTypes">
+        /// Repo types to include: prompt, file, agent or skill. Defaults to prompt only.
+        /// </param>
+        /// <param name="source">
+        /// Only repos with this source: internal or external.
+        /// </param>
+        /// <param name="sortField">
+        /// Field to sort by: num_likes (the default), num_downloads, num_views, updated_at or relevance.
+        /// </param>
+        /// <param name="sortDirection">
+        /// Sort direction: asc or desc (the default).
+        /// </param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::LangSmith.ApiException"></exception>
@@ -78,7 +113,10 @@ namespace LangSmith
             global::System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// List Repos<br/>
-        /// Get all repos.<br/>
+        /// List the prompt, file, agent and skill repos the caller can read.<br/>
+        /// Returns the current workspace's repos and public repos, sorted by likes<br/>
+        /// by default. Only prompt repos are returned unless repo_types is set, and<br/>
+        /// archived repos are hidden unless is_archived is set.<br/>
         /// Page with page_size and cursor: pass next_cursor from the previous response<br/>
         /// as cursor until next_cursor is null. The limit and offset parameters are<br/>
         /// still accepted but cannot be combined with cursor.
@@ -99,26 +137,58 @@ namespace LangSmith
         /// Opaque cursor from the previous response's next_cursor. Omit for the first page. Cannot be combined with offset.
         /// </param>
         /// <param name="withLatestManifest">
+        /// Include each repo's latest commit manifest.<br/>
         /// Default Value: false
         /// </param>
         /// <param name="includeOwners">
+        /// Include each repo's owners.<br/>
         /// Default Value: false
         /// </param>
-        /// <param name="tenantHandle"></param>
-        /// <param name="tenantId"></param>
-        /// <param name="query"></param>
-        /// <param name="hasCommits"></param>
-        /// <param name="tags"></param>
-        /// <param name="isArchived"></param>
-        /// <param name="isPublic"></param>
-        /// <param name="upstreamRepoOwner"></param>
-        /// <param name="upstreamRepoHandle"></param>
-        /// <param name="tagValueId"></param>
-        /// <param name="repoType"></param>
-        /// <param name="repoTypes"></param>
-        /// <param name="source"></param>
-        /// <param name="sortField"></param>
-        /// <param name="sortDirection"></param>
+        /// <param name="tenantHandle">
+        /// Only repos owned by the workspace with this handle. Ignored when tenant_id is set.
+        /// </param>
+        /// <param name="tenantId">
+        /// Only repos owned by this workspace ID.
+        /// </param>
+        /// <param name="query">
+        /// Search text matched against the repo handle, description and owner handle. An owner/repo value searches that owner's repos by name.
+        /// </param>
+        /// <param name="hasCommits">
+        /// When true, only repos with at least one published commit.
+        /// </param>
+        /// <param name="tags">
+        /// Only repos that have every one of these tags (the repo's tags field, not resource tags).
+        /// </param>
+        /// <param name="isArchived">
+        /// true returns only archived repos, allow returns archived and active repos, and false (the default) only active ones.
+        /// </param>
+        /// <param name="isPublic">
+        /// true returns only public repos and false only private ones. Omit for both.
+        /// </param>
+        /// <param name="upstreamRepoOwner">
+        /// Owner handle of the repo given in upstream_repo_handle. Defaults to the current workspace.
+        /// </param>
+        /// <param name="upstreamRepoHandle">
+        /// Only repos forked from the repo with this handle.
+        /// </param>
+        /// <param name="tagValueId">
+        /// Only repos with these resource tag value IDs.
+        /// </param>
+        /// <param name="repoType">
+        /// Single repo type to include. Use repo_types to pass several.
+        /// </param>
+        /// <param name="repoTypes">
+        /// Repo types to include: prompt, file, agent or skill. Defaults to prompt only.
+        /// </param>
+        /// <param name="source">
+        /// Only repos with this source: internal or external.
+        /// </param>
+        /// <param name="sortField">
+        /// Field to sort by: num_likes (the default), num_downloads, num_views, updated_at or relevance.
+        /// </param>
+        /// <param name="sortDirection">
+        /// Sort direction: asc or desc (the default).
+        /// </param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::LangSmith.ApiException"></exception>

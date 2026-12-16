@@ -25,6 +25,20 @@ namespace LangSmith
         /// <summary>
         ///
         /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("login_policy")]
+        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::LangSmith.JsonConverters.DomainVerificationSettingsLoginPolicyJsonConverter))]
+        [global::System.Text.Json.Serialization.JsonRequired]
+        public required global::LangSmith.DomainVerificationSettingsLoginPolicy LoginPolicy { get; set; }
+
+        /// <summary>
+        ///
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("block_message")]
+        public string? BlockMessage { get; set; }
+
+        /// <summary>
+        ///
+        /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("domains")]
         [global::System.Text.Json.Serialization.JsonRequired]
         public required global::System.Collections.Generic.IList<global::LangSmith.OrganizationDomain> Domains { get; set; }
@@ -40,17 +54,23 @@ namespace LangSmith
         /// </summary>
         /// <param name="version"></param>
         /// <param name="isEnabled"></param>
+        /// <param name="loginPolicy"></param>
         /// <param name="domains"></param>
+        /// <param name="blockMessage"></param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public DomainVerificationSettings(
             string version,
             bool isEnabled,
-            global::System.Collections.Generic.IList<global::LangSmith.OrganizationDomain> domains)
+            global::LangSmith.DomainVerificationSettingsLoginPolicy loginPolicy,
+            global::System.Collections.Generic.IList<global::LangSmith.OrganizationDomain> domains,
+            string? blockMessage)
         {
             this.Version = version ?? throw new global::System.ArgumentNullException(nameof(version));
             this.IsEnabled = isEnabled;
+            this.LoginPolicy = loginPolicy;
+            this.BlockMessage = blockMessage;
             this.Domains = domains ?? throw new global::System.ArgumentNullException(nameof(domains));
         }
 

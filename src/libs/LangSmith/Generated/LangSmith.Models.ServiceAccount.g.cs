@@ -50,6 +50,16 @@ namespace LangSmith
         public global::System.Guid? DefaultWorkspaceId { get; set; }
 
         /// <summary>
+        /// What deleting the account's last key does.<br/>
+        /// key_managed: the account is deleted with its key.<br/>
+        /// independent: the account is kept until it is deleted itself.<br/>
+        /// Default Value: KEY_MANAGED
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("lifecycle")]
+        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::LangSmith.JsonConverters.ServiceAccountLifecycleJsonConverter))]
+        public global::LangSmith.ServiceAccountLifecycle? Lifecycle { get; set; }
+
+        /// <summary>
         /// Additional properties that are not explicitly defined in the schema
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -64,6 +74,12 @@ namespace LangSmith
         /// <param name="name"></param>
         /// <param name="organizationId"></param>
         /// <param name="defaultWorkspaceId"></param>
+        /// <param name="lifecycle">
+        /// What deleting the account's last key does.<br/>
+        /// key_managed: the account is deleted with its key.<br/>
+        /// independent: the account is kept until it is deleted itself.<br/>
+        /// Default Value: KEY_MANAGED
+        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
@@ -73,7 +89,8 @@ namespace LangSmith
             global::System.DateTime updatedAt,
             string name,
             global::System.Guid organizationId,
-            global::System.Guid? defaultWorkspaceId)
+            global::System.Guid? defaultWorkspaceId,
+            global::LangSmith.ServiceAccountLifecycle? lifecycle)
         {
             this.Id = id;
             this.CreatedAt = createdAt;
@@ -81,6 +98,7 @@ namespace LangSmith
             this.Name = name ?? throw new global::System.ArgumentNullException(nameof(name));
             this.OrganizationId = organizationId;
             this.DefaultWorkspaceId = defaultWorkspaceId;
+            this.Lifecycle = lifecycle;
         }
 
         /// <summary>

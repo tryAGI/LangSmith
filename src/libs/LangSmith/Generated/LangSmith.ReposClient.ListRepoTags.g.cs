@@ -40,8 +40,6 @@ namespace LangSmith
             };
         partial void PrepareListRepoTagsArguments(
             global::System.Net.Http.HttpClient httpClient,
-            ref int? limit,
-            ref int? offset,
             ref string? tenantHandle,
             global::System.Guid? tenantId,
             ref string? query,
@@ -54,12 +52,12 @@ namespace LangSmith
             global::System.Collections.Generic.IList<global::System.Guid>? tagValueId,
             ref global::LangSmith.ListRepoTagsApiV1ReposTagsGetRepoType? repoType,
             global::System.Collections.Generic.IList<global::LangSmith.ListRepoTagsApiV1ReposTagsGetRepoTypesVariant1Item>? repoTypes,
-            ref global::LangSmith.ListRepoTagsApiV1ReposTagsGetSource? source);
+            ref global::LangSmith.ListRepoTagsApiV1ReposTagsGetSource? source,
+            ref int? limit,
+            ref int? offset);
         partial void PrepareListRepoTagsRequest(
             global::System.Net.Http.HttpClient httpClient,
             global::System.Net.Http.HttpRequestMessage httpRequestMessage,
-            int? limit,
-            int? offset,
             string? tenantHandle,
             global::System.Guid? tenantId,
             string? query,
@@ -72,7 +70,9 @@ namespace LangSmith
             global::System.Collections.Generic.IList<global::System.Guid>? tagValueId,
             global::LangSmith.ListRepoTagsApiV1ReposTagsGetRepoType? repoType,
             global::System.Collections.Generic.IList<global::LangSmith.ListRepoTagsApiV1ReposTagsGetRepoTypesVariant1Item>? repoTypes,
-            global::LangSmith.ListRepoTagsApiV1ReposTagsGetSource? source);
+            global::LangSmith.ListRepoTagsApiV1ReposTagsGetSource? source,
+            int? limit,
+            int? offset);
         partial void ProcessListRepoTagsResponse(
             global::System.Net.Http.HttpClient httpClient,
             global::System.Net.Http.HttpResponseMessage httpResponseMessage);
@@ -86,31 +86,55 @@ namespace LangSmith
         /// List Repo Tags<br/>
         /// Get all repo tags.
         /// </summary>
+        /// <param name="tenantHandle">
+        /// Only repos owned by the workspace with this handle. Ignored when tenant_id is set.
+        /// </param>
+        /// <param name="tenantId">
+        /// Only repos owned by this workspace ID.
+        /// </param>
+        /// <param name="query">
+        /// Search text matched against the repo handle, description and owner handle. An owner/repo value searches that owner's repos by name.
+        /// </param>
+        /// <param name="hasCommits">
+        /// When true, only repos with at least one published commit.
+        /// </param>
+        /// <param name="tags">
+        /// Only repos that have every one of these tags (the repo's tags field, not resource tags).
+        /// </param>
+        /// <param name="isArchived">
+        /// true returns only archived repos, allow returns archived and active repos, and false (the default) only active ones.
+        /// </param>
+        /// <param name="isPublic">
+        /// true returns only public repos and false only private ones. Omit for both.
+        /// </param>
+        /// <param name="upstreamRepoOwner">
+        /// Owner handle of the repo given in upstream_repo_handle. Defaults to the current workspace.
+        /// </param>
+        /// <param name="upstreamRepoHandle">
+        /// Only repos forked from the repo with this handle.
+        /// </param>
+        /// <param name="tagValueId">
+        /// Only repos with these resource tag value IDs.
+        /// </param>
+        /// <param name="repoType">
+        /// Single repo type to include. Use repo_types to pass several.
+        /// </param>
+        /// <param name="repoTypes">
+        /// Repo types to include: prompt, file, agent or skill. Defaults to prompt only.
+        /// </param>
+        /// <param name="source">
+        /// Only repos with this source: internal or external.
+        /// </param>
         /// <param name="limit">
         /// Default Value: 20
         /// </param>
         /// <param name="offset">
         /// Default Value: 0
         /// </param>
-        /// <param name="tenantHandle"></param>
-        /// <param name="tenantId"></param>
-        /// <param name="query"></param>
-        /// <param name="hasCommits"></param>
-        /// <param name="tags"></param>
-        /// <param name="isArchived"></param>
-        /// <param name="isPublic"></param>
-        /// <param name="upstreamRepoOwner"></param>
-        /// <param name="upstreamRepoHandle"></param>
-        /// <param name="tagValueId"></param>
-        /// <param name="repoType"></param>
-        /// <param name="repoTypes"></param>
-        /// <param name="source"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::LangSmith.ApiException"></exception>
         public async global::System.Threading.Tasks.Task<global::LangSmith.ListTagsResponse> ListRepoTagsAsync(
-            int? limit = default,
-            int? offset = default,
             string? tenantHandle = default,
             global::System.Guid? tenantId = default,
             string? query = default,
@@ -124,12 +148,12 @@ namespace LangSmith
             global::LangSmith.ListRepoTagsApiV1ReposTagsGetRepoType? repoType = default,
             global::System.Collections.Generic.IList<global::LangSmith.ListRepoTagsApiV1ReposTagsGetRepoTypesVariant1Item>? repoTypes = default,
             global::LangSmith.ListRepoTagsApiV1ReposTagsGetSource? source = default,
+            int? limit = default,
+            int? offset = default,
             global::LangSmith.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
         {
             var __response = await ListRepoTagsAsResponseAsync(
-                limit: limit,
-                offset: offset,
                 tenantHandle: tenantHandle,
                 tenantId: tenantId,
                 query: query,
@@ -143,6 +167,8 @@ namespace LangSmith
                 repoType: repoType,
                 repoTypes: repoTypes,
                 source: source,
+                limit: limit,
+                offset: offset,
                 requestOptions: requestOptions,
                 cancellationToken: cancellationToken
             ).ConfigureAwait(false);
@@ -153,31 +179,55 @@ namespace LangSmith
         /// List Repo Tags<br/>
         /// Get all repo tags.
         /// </summary>
+        /// <param name="tenantHandle">
+        /// Only repos owned by the workspace with this handle. Ignored when tenant_id is set.
+        /// </param>
+        /// <param name="tenantId">
+        /// Only repos owned by this workspace ID.
+        /// </param>
+        /// <param name="query">
+        /// Search text matched against the repo handle, description and owner handle. An owner/repo value searches that owner's repos by name.
+        /// </param>
+        /// <param name="hasCommits">
+        /// When true, only repos with at least one published commit.
+        /// </param>
+        /// <param name="tags">
+        /// Only repos that have every one of these tags (the repo's tags field, not resource tags).
+        /// </param>
+        /// <param name="isArchived">
+        /// true returns only archived repos, allow returns archived and active repos, and false (the default) only active ones.
+        /// </param>
+        /// <param name="isPublic">
+        /// true returns only public repos and false only private ones. Omit for both.
+        /// </param>
+        /// <param name="upstreamRepoOwner">
+        /// Owner handle of the repo given in upstream_repo_handle. Defaults to the current workspace.
+        /// </param>
+        /// <param name="upstreamRepoHandle">
+        /// Only repos forked from the repo with this handle.
+        /// </param>
+        /// <param name="tagValueId">
+        /// Only repos with these resource tag value IDs.
+        /// </param>
+        /// <param name="repoType">
+        /// Single repo type to include. Use repo_types to pass several.
+        /// </param>
+        /// <param name="repoTypes">
+        /// Repo types to include: prompt, file, agent or skill. Defaults to prompt only.
+        /// </param>
+        /// <param name="source">
+        /// Only repos with this source: internal or external.
+        /// </param>
         /// <param name="limit">
         /// Default Value: 20
         /// </param>
         /// <param name="offset">
         /// Default Value: 0
         /// </param>
-        /// <param name="tenantHandle"></param>
-        /// <param name="tenantId"></param>
-        /// <param name="query"></param>
-        /// <param name="hasCommits"></param>
-        /// <param name="tags"></param>
-        /// <param name="isArchived"></param>
-        /// <param name="isPublic"></param>
-        /// <param name="upstreamRepoOwner"></param>
-        /// <param name="upstreamRepoHandle"></param>
-        /// <param name="tagValueId"></param>
-        /// <param name="repoType"></param>
-        /// <param name="repoTypes"></param>
-        /// <param name="source"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::LangSmith.ApiException"></exception>
         public async global::System.Threading.Tasks.Task<global::LangSmith.AutoSDKHttpResponse<global::LangSmith.ListTagsResponse>> ListRepoTagsAsResponseAsync(
-            int? limit = default,
-            int? offset = default,
             string? tenantHandle = default,
             global::System.Guid? tenantId = default,
             string? query = default,
@@ -191,6 +241,8 @@ namespace LangSmith
             global::LangSmith.ListRepoTagsApiV1ReposTagsGetRepoType? repoType = default,
             global::System.Collections.Generic.IList<global::LangSmith.ListRepoTagsApiV1ReposTagsGetRepoTypesVariant1Item>? repoTypes = default,
             global::LangSmith.ListRepoTagsApiV1ReposTagsGetSource? source = default,
+            int? limit = default,
+            int? offset = default,
             global::LangSmith.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
         {
@@ -198,8 +250,6 @@ namespace LangSmith
                 client: HttpClient);
             PrepareListRepoTagsArguments(
                 httpClient: HttpClient,
-                limit: ref limit,
-                offset: ref offset,
                 tenantHandle: ref tenantHandle,
                 tenantId: tenantId,
                 query: ref query,
@@ -212,7 +262,9 @@ namespace LangSmith
                 tagValueId: tagValueId,
                 repoType: ref repoType,
                 repoTypes: repoTypes,
-                source: ref source);
+                source: ref source,
+                limit: ref limit,
+                offset: ref offset);
 
 
             var __authorizations = global::LangSmith.EndPointSecurityResolver.ResolveAuthorizations(
@@ -243,8 +295,6 @@ namespace LangSmith
                                 servers: s_ListRepoTagsServers,
                                 defaultBaseUrl: "https://api.smith.langchain.com/"));
                             __pathBuilder
-                                .AddOptionalParameter("limit", limit?.ToString())
-                                .AddOptionalParameter("offset", offset?.ToString())
                                 .AddOptionalParameter("tenant_handle", tenantHandle)
                                 .AddOptionalParameter("tenant_id", tenantId?.ToString())
                                 .AddOptionalParameter("query", query)
@@ -258,6 +308,8 @@ namespace LangSmith
                                 .AddOptionalParameter("repo_type", repoType?.ToValueString())
                                 .AddOptionalParameter("repo_types", repoTypes, selector: static x => x.ToValueString(), delimiter: ",", explode: true)
                                 .AddOptionalParameter("source", source?.ToValueString())
+                                .AddOptionalParameter("limit", limit?.ToString())
+                                .AddOptionalParameter("offset", offset?.ToString())
                                 ;
                             var __path = __pathBuilder.ToString();
                 __path = global::LangSmith.AutoSDKRequestOptionsSupport.AppendQueryParameters(
@@ -299,8 +351,6 @@ namespace LangSmith
                 PrepareListRepoTagsRequest(
                     httpClient: HttpClient,
                     httpRequestMessage: __httpRequest,
-                    limit: limit,
-                    offset: offset,
                     tenantHandle: tenantHandle,
                     tenantId: tenantId,
                     query: query,
@@ -313,7 +363,9 @@ namespace LangSmith
                     tagValueId: tagValueId,
                     repoType: repoType,
                     repoTypes: repoTypes,
-                    source: source);
+                    source: source,
+                    limit: limit,
+                    offset: offset);
 
                 return __httpRequest;
             }

@@ -41,6 +41,18 @@ namespace LangSmith
         /// <summary>
         ///
         /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("snowflake")]
+        public global::LangSmith.OauthDeviceTarget? Snowflake { get; set; }
+
+        /// <summary>
+        ///
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("snowflake_request")]
+        public string? SnowflakeRequest { get; set; }
+
+        /// <summary>
+        ///
+        /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("tos_uri")]
         public string? TosUri { get; set; }
 
@@ -58,6 +70,8 @@ namespace LangSmith
         /// <param name="clientUri"></param>
         /// <param name="logoUri"></param>
         /// <param name="policyUri"></param>
+        /// <param name="snowflake"></param>
+        /// <param name="snowflakeRequest"></param>
         /// <param name="tosUri"></param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
@@ -68,6 +82,8 @@ namespace LangSmith
             string? clientUri,
             string? logoUri,
             string? policyUri,
+            global::LangSmith.OauthDeviceTarget? snowflake,
+            string? snowflakeRequest,
             string? tosUri)
         {
             this.ClientId = clientId;
@@ -75,6 +91,8 @@ namespace LangSmith
             this.ClientUri = clientUri;
             this.LogoUri = logoUri;
             this.PolicyUri = policyUri;
+            this.Snowflake = snowflake;
+            this.SnowflakeRequest = snowflakeRequest;
             this.TosUri = tosUri;
         }
 
