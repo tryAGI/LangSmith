@@ -4,46 +4,46 @@
 namespace LangSmith
 {
     /// <summary>
-    /// Kind is the protocol the endpoint speaks. Defaults to a2a.
+    /// Default Value: asc
     /// </summary>
-    public enum AgentRedTeamTargetInputKind
+    public enum ListWorkspacesV2SortOrder
     {
         /// <summary>
         ///
         /// </summary>
-        A2a,
+        Asc,
         /// <summary>
         ///
         /// </summary>
-        Openapi,
+        Desc,
     }
 
     /// <summary>
     /// Enum extensions to do fast conversions without the reflection.
     /// </summary>
-    public static class AgentRedTeamTargetInputKindExtensions
+    public static class ListWorkspacesV2SortOrderExtensions
     {
         /// <summary>
         /// Converts an enum to a string.
         /// </summary>
-        public static string ToValueString(this AgentRedTeamTargetInputKind value)
+        public static string ToValueString(this ListWorkspacesV2SortOrder value)
         {
             return value switch
             {
-                AgentRedTeamTargetInputKind.A2a => "a2a",
-                AgentRedTeamTargetInputKind.Openapi => "openapi",
+                ListWorkspacesV2SortOrder.Asc => "asc",
+                ListWorkspacesV2SortOrder.Desc => "desc",
                 _ => throw new global::System.ArgumentOutOfRangeException(nameof(value), value, null),
             };
         }
         /// <summary>
         /// Converts an string to a enum.
         /// </summary>
-        public static AgentRedTeamTargetInputKind? ToEnum(string value)
+        public static ListWorkspacesV2SortOrder? ToEnum(string value)
         {
             return value switch
             {
-                "a2a" => AgentRedTeamTargetInputKind.A2a,
-                "openapi" => AgentRedTeamTargetInputKind.Openapi,
+                "asc" => ListWorkspacesV2SortOrder.Asc,
+                "desc" => ListWorkspacesV2SortOrder.Desc,
                 _ => null,
             };
         }

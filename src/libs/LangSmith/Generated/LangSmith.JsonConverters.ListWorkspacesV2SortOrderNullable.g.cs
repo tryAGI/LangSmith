@@ -3,10 +3,10 @@
 namespace LangSmith.JsonConverters
 {
     /// <inheritdoc />
-    public sealed class AgentRedTeamTargetInputKindJsonConverter : global::System.Text.Json.Serialization.JsonConverter<global::LangSmith.AgentRedTeamTargetInputKind>
+    public sealed class ListWorkspacesV2SortOrderNullableJsonConverter : global::System.Text.Json.Serialization.JsonConverter<global::LangSmith.ListWorkspacesV2SortOrder?>
     {
         /// <inheritdoc />
-        public override global::LangSmith.AgentRedTeamTargetInputKind Read(
+        public override global::LangSmith.ListWorkspacesV2SortOrder? Read(
             ref global::System.Text.Json.Utf8JsonReader reader,
             global::System.Type typeToConvert,
             global::System.Text.Json.JsonSerializerOptions options)
@@ -18,7 +18,7 @@ namespace LangSmith.JsonConverters
                     var stringValue = reader.GetString();
                     if (stringValue != null)
                     {
-                        return global::LangSmith.AgentRedTeamTargetInputKindExtensions.ToEnum(stringValue) ?? default;
+                        return global::LangSmith.ListWorkspacesV2SortOrderExtensions.ToEnum(stringValue);
                     }
 
                     break;
@@ -26,11 +26,11 @@ namespace LangSmith.JsonConverters
                 case global::System.Text.Json.JsonTokenType.Number:
                 {
                     var numValue = reader.GetInt32();
-                    return (global::LangSmith.AgentRedTeamTargetInputKind)numValue;
+                    return (global::LangSmith.ListWorkspacesV2SortOrder)numValue;
                 }
                 case global::System.Text.Json.JsonTokenType.Null:
                 {
-                    return default(global::LangSmith.AgentRedTeamTargetInputKind);
+                    return default(global::LangSmith.ListWorkspacesV2SortOrder?);
                 }
                 default:
                     throw new global::System.ArgumentOutOfRangeException(nameof(reader));
@@ -42,12 +42,19 @@ namespace LangSmith.JsonConverters
         /// <inheritdoc />
         public override void Write(
             global::System.Text.Json.Utf8JsonWriter writer,
-            global::LangSmith.AgentRedTeamTargetInputKind value,
+            global::LangSmith.ListWorkspacesV2SortOrder? value,
             global::System.Text.Json.JsonSerializerOptions options)
         {
             writer = writer ?? throw new global::System.ArgumentNullException(nameof(writer));
 
-            writer.WriteStringValue(global::LangSmith.AgentRedTeamTargetInputKindExtensions.ToValueString(value));
+            if (value == null)
+            {
+                writer.WriteNullValue();
+            }
+            else
+            {
+                writer.WriteStringValue(global::LangSmith.ListWorkspacesV2SortOrderExtensions.ToValueString(value.Value));
+            }
         }
     }
 }

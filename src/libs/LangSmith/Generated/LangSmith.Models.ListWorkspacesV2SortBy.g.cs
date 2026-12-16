@@ -4,47 +4,46 @@
 namespace LangSmith
 {
     /// <summary>
-    /// Kind is the protocol the endpoint speaks: an A2A agent, or an HTTP API<br/>
-    /// described by an OpenAPI spec.
+    /// Default Value: display_name
     /// </summary>
-    public enum AgentRedTeamTargetViewKind
+    public enum ListWorkspacesV2SortBy
     {
         /// <summary>
         ///
         /// </summary>
-        A2a,
+        CreatedAt,
         /// <summary>
         ///
         /// </summary>
-        Openapi,
+        DisplayName,
     }
 
     /// <summary>
     /// Enum extensions to do fast conversions without the reflection.
     /// </summary>
-    public static class AgentRedTeamTargetViewKindExtensions
+    public static class ListWorkspacesV2SortByExtensions
     {
         /// <summary>
         /// Converts an enum to a string.
         /// </summary>
-        public static string ToValueString(this AgentRedTeamTargetViewKind value)
+        public static string ToValueString(this ListWorkspacesV2SortBy value)
         {
             return value switch
             {
-                AgentRedTeamTargetViewKind.A2a => "a2a",
-                AgentRedTeamTargetViewKind.Openapi => "openapi",
+                ListWorkspacesV2SortBy.CreatedAt => "created_at",
+                ListWorkspacesV2SortBy.DisplayName => "display_name",
                 _ => throw new global::System.ArgumentOutOfRangeException(nameof(value), value, null),
             };
         }
         /// <summary>
         /// Converts an string to a enum.
         /// </summary>
-        public static AgentRedTeamTargetViewKind? ToEnum(string value)
+        public static ListWorkspacesV2SortBy? ToEnum(string value)
         {
             return value switch
             {
-                "a2a" => AgentRedTeamTargetViewKind.A2a,
-                "openapi" => AgentRedTeamTargetViewKind.Openapi,
+                "created_at" => ListWorkspacesV2SortBy.CreatedAt,
+                "display_name" => ListWorkspacesV2SortBy.DisplayName,
                 _ => null,
             };
         }

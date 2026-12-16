@@ -39,6 +39,13 @@ namespace LangSmith
         /// <summary>
         ///
         /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("is_login_policy_active")]
+        [global::System.Text.Json.Serialization.JsonRequired]
+        public required bool IsLoginPolicyActive { get; set; }
+
+        /// <summary>
+        ///
+        /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("verified_at")]
         public global::System.DateTime? VerifiedAt { get; set; }
 
@@ -55,6 +62,7 @@ namespace LangSmith
         /// <param name="recordName"></param>
         /// <param name="recordValue"></param>
         /// <param name="isVerified"></param>
+        /// <param name="isLoginPolicyActive"></param>
         /// <param name="verifiedAt"></param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
@@ -64,12 +72,14 @@ namespace LangSmith
             string recordName,
             string recordValue,
             bool isVerified,
+            bool isLoginPolicyActive,
             global::System.DateTime? verifiedAt)
         {
             this.Domain = domain ?? throw new global::System.ArgumentNullException(nameof(domain));
             this.RecordName = recordName ?? throw new global::System.ArgumentNullException(nameof(recordName));
             this.RecordValue = recordValue ?? throw new global::System.ArgumentNullException(nameof(recordValue));
             this.IsVerified = isVerified;
+            this.IsLoginPolicyActive = isLoginPolicyActive;
             this.VerifiedAt = verifiedAt;
         }
 

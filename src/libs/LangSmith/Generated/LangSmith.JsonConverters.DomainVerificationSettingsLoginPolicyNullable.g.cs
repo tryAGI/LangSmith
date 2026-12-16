@@ -3,10 +3,10 @@
 namespace LangSmith.JsonConverters
 {
     /// <inheritdoc />
-    public sealed class AgentRedTeamTargetInputKindNullableJsonConverter : global::System.Text.Json.Serialization.JsonConverter<global::LangSmith.AgentRedTeamTargetInputKind?>
+    public sealed class DomainVerificationSettingsLoginPolicyNullableJsonConverter : global::System.Text.Json.Serialization.JsonConverter<global::LangSmith.DomainVerificationSettingsLoginPolicy?>
     {
         /// <inheritdoc />
-        public override global::LangSmith.AgentRedTeamTargetInputKind? Read(
+        public override global::LangSmith.DomainVerificationSettingsLoginPolicy? Read(
             ref global::System.Text.Json.Utf8JsonReader reader,
             global::System.Type typeToConvert,
             global::System.Text.Json.JsonSerializerOptions options)
@@ -18,7 +18,7 @@ namespace LangSmith.JsonConverters
                     var stringValue = reader.GetString();
                     if (stringValue != null)
                     {
-                        return global::LangSmith.AgentRedTeamTargetInputKindExtensions.ToEnum(stringValue);
+                        return global::LangSmith.DomainVerificationSettingsLoginPolicyExtensions.ToEnum(stringValue);
                     }
 
                     break;
@@ -26,11 +26,11 @@ namespace LangSmith.JsonConverters
                 case global::System.Text.Json.JsonTokenType.Number:
                 {
                     var numValue = reader.GetInt32();
-                    return (global::LangSmith.AgentRedTeamTargetInputKind)numValue;
+                    return (global::LangSmith.DomainVerificationSettingsLoginPolicy)numValue;
                 }
                 case global::System.Text.Json.JsonTokenType.Null:
                 {
-                    return default(global::LangSmith.AgentRedTeamTargetInputKind?);
+                    return default(global::LangSmith.DomainVerificationSettingsLoginPolicy?);
                 }
                 default:
                     throw new global::System.ArgumentOutOfRangeException(nameof(reader));
@@ -42,7 +42,7 @@ namespace LangSmith.JsonConverters
         /// <inheritdoc />
         public override void Write(
             global::System.Text.Json.Utf8JsonWriter writer,
-            global::LangSmith.AgentRedTeamTargetInputKind? value,
+            global::LangSmith.DomainVerificationSettingsLoginPolicy? value,
             global::System.Text.Json.JsonSerializerOptions options)
         {
             writer = writer ?? throw new global::System.ArgumentNullException(nameof(writer));
@@ -53,7 +53,7 @@ namespace LangSmith.JsonConverters
             }
             else
             {
-                writer.WriteStringValue(global::LangSmith.AgentRedTeamTargetInputKindExtensions.ToValueString(value.Value));
+                writer.WriteStringValue(global::LangSmith.DomainVerificationSettingsLoginPolicyExtensions.ToValueString(value.Value));
             }
         }
     }

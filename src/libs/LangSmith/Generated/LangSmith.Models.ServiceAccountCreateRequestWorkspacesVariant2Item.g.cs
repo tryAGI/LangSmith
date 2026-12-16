@@ -6,7 +6,7 @@ namespace LangSmith
     /// <summary>
     ///
     /// </summary>
-    public sealed partial class ServiceAccountWorkspaceAssignment
+    public sealed partial class ServiceAccountCreateRequestWorkspacesVariant2Item
     {
         /// <summary>
         ///
@@ -28,14 +28,14 @@ namespace LangSmith
         public global::System.Collections.Generic.IDictionary<string, object> AdditionalProperties { get; set; } = new global::System.Collections.Generic.Dictionary<string, object>();
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="ServiceAccountWorkspaceAssignment" /> class.
+        /// Initializes a new instance of the <see cref="ServiceAccountCreateRequestWorkspacesVariant2Item" /> class.
         /// </summary>
         /// <param name="workspaceId"></param>
         /// <param name="roleId"></param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
-        public ServiceAccountWorkspaceAssignment(
+        public ServiceAccountCreateRequestWorkspacesVariant2Item(
             global::System.Guid workspaceId,
             global::System.Guid? roleId)
         {
@@ -44,9 +44,9 @@ namespace LangSmith
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="ServiceAccountWorkspaceAssignment" /> class.
+        /// Initializes a new instance of the <see cref="ServiceAccountCreateRequestWorkspacesVariant2Item" /> class.
         /// </summary>
-        public ServiceAccountWorkspaceAssignment()
+        public ServiceAccountCreateRequestWorkspacesVariant2Item()
         {
         }
 

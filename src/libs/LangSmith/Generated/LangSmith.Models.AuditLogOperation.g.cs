@@ -103,6 +103,10 @@ namespace LangSmith
         /// <summary>
         ///
         /// </summary>
+        CancelSimulationBuild,
+        /// <summary>
+        ///
+        /// </summary>
         CancelSimulationRun,
         /// <summary>
         ///
@@ -551,11 +555,23 @@ namespace LangSmith
         /// <summary>
         ///
         /// </summary>
+        CreateSimulationBuildReply,
+        /// <summary>
+        ///
+        /// </summary>
         CreateSimulationFlagOrBlocker,
         /// <summary>
         ///
         /// </summary>
         CreateSimulationRun,
+        /// <summary>
+        ///
+        /// </summary>
+        CreateSimulationVersion,
+        /// <summary>
+        ///
+        /// </summary>
+        CreateSnowflakeInstallation,
         /// <summary>
         ///
         /// </summary>
@@ -1123,6 +1139,10 @@ namespace LangSmith
         /// <summary>
         ///
         /// </summary>
+        DisableSnowflakeInstallation,
+        /// <summary>
+        ///
+        /// </summary>
         DisconnectGatewayVendorAdminKey,
         /// <summary>
         ///
@@ -1136,6 +1156,10 @@ namespace LangSmith
         ///
         /// </summary>
         DownloadSimulationBundle,
+        /// <summary>
+        ///
+        /// </summary>
+        DownloadSimulationRunArtifacts,
         /// <summary>
         ///
         /// </summary>
@@ -1411,6 +1435,10 @@ namespace LangSmith
         /// <summary>
         ///
         /// </summary>
+        GetServiceAccount,
+        /// <summary>
+        ///
+        /// </summary>
         GetSharedExamplesCount,
         /// <summary>
         ///
@@ -1516,6 +1544,10 @@ namespace LangSmith
         ///
         /// </summary>
         ListCustomApps,
+        /// <summary>
+        ///
+        /// </summary>
+        ListDatasetVersions,
         /// <summary>
         ///
         /// </summary>
@@ -1896,6 +1928,10 @@ namespace LangSmith
         ///
         /// </summary>
         ResolveTasksetBuildFlag,
+        /// <summary>
+        ///
+        /// </summary>
+        ResumeSimulationBuild,
         /// <summary>
         ///
         /// </summary>
@@ -2431,6 +2467,10 @@ namespace LangSmith
         /// <summary>
         ///
         /// </summary>
+        UpdateServiceAccount,
+        /// <summary>
+        ///
+        /// </summary>
         UpdateServiceKey,
         /// <summary>
         ///
@@ -2527,6 +2567,10 @@ namespace LangSmith
         /// <summary>
         ///
         /// </summary>
+        UploadSimulationRunArtifacts,
+        /// <summary>
+        ///
+        /// </summary>
         UploadSimulationRunTask,
         /// <summary>
         ///
@@ -2617,6 +2661,7 @@ namespace LangSmith
                 AuditLogOperation.CancelBulkExport => "cancel_bulk_export",
                 AuditLogOperation.CancelDeploymentRuns => "cancel_deployment_runs",
                 AuditLogOperation.CancelRedTeamRun => "cancel_red_team_run",
+                AuditLogOperation.CancelSimulationBuild => "cancel_simulation_build",
                 AuditLogOperation.CancelSimulationRun => "cancel_simulation_run",
                 AuditLogOperation.CancelTasksetBuild => "cancel_taskset_build",
                 AuditLogOperation.CancelTasksetRun => "cancel_taskset_run",
@@ -2729,8 +2774,11 @@ namespace LangSmith
                 AuditLogOperation.CreateServiceAccount => "create_service_account",
                 AuditLogOperation.CreateServiceKey => "create_service_key",
                 AuditLogOperation.CreateSimulation => "create_simulation",
+                AuditLogOperation.CreateSimulationBuildReply => "create_simulation_build_reply",
                 AuditLogOperation.CreateSimulationFlagOrBlocker => "create_simulation_flag_or_blocker",
                 AuditLogOperation.CreateSimulationRun => "create_simulation_run",
+                AuditLogOperation.CreateSimulationVersion => "create_simulation_version",
+                AuditLogOperation.CreateSnowflakeInstallation => "create_snowflake_installation",
                 AuditLogOperation.CreateSsoSettings => "create_sso_settings",
                 AuditLogOperation.CreateTagKey => "create_tag_key",
                 AuditLogOperation.CreateTagValue => "create_tag_value",
@@ -2872,10 +2920,12 @@ namespace LangSmith
                 AuditLogOperation.DetachUserGroupAccessPolicy => "detach_user_group_access_policy",
                 AuditLogOperation.DiffDatasetVersions => "diff_dataset_versions",
                 AuditLogOperation.DisableAgentEnvironment => "disable_agent_environment",
+                AuditLogOperation.DisableSnowflakeInstallation => "disable_snowflake_installation",
                 AuditLogOperation.DisconnectGatewayVendorAdminKey => "disconnect_gateway_vendor_admin_key",
                 AuditLogOperation.DownloadCustomAppSource => "download_custom_app_source",
                 AuditLogOperation.DownloadDataset => "download_dataset",
                 AuditLogOperation.DownloadSimulationBundle => "download_simulation_bundle",
+                AuditLogOperation.DownloadSimulationRunArtifacts => "download_simulation_run_artifacts",
                 AuditLogOperation.DownloadSimulationRunBundle => "download_simulation_run_bundle",
                 AuditLogOperation.DownloadTasksetBundle => "download_taskset_bundle",
                 AuditLogOperation.DownloadTasksetRunArtifacts => "download_taskset_run_artifacts",
@@ -2944,6 +2994,7 @@ namespace LangSmith
                 AuditLogOperation.GetSandboxSnapshot => "get_sandbox_snapshot",
                 AuditLogOperation.GetSandboxVolume => "get_sandbox_volume",
                 AuditLogOperation.GetSelfHostedCustomer => "get_self_hosted_customer",
+                AuditLogOperation.GetServiceAccount => "get_service_account",
                 AuditLogOperation.GetSharedExamplesCount => "get_shared_examples_count",
                 AuditLogOperation.GetSharedTokens => "get_shared_tokens",
                 AuditLogOperation.GetSimulationFileContent => "get_simulation_file_content",
@@ -2971,6 +3022,7 @@ namespace LangSmith
                 AuditLogOperation.ListBulkExports => "list_bulk_exports",
                 AuditLogOperation.ListChartSections => "list_chart_sections",
                 AuditLogOperation.ListCustomApps => "list_custom_apps",
+                AuditLogOperation.ListDatasetVersions => "list_dataset_versions",
                 AuditLogOperation.ListDatasets => "list_datasets",
                 AuditLogOperation.ListExamples => "list_examples",
                 AuditLogOperation.ListFeedbackConfigs => "list_feedback_configs",
@@ -3066,6 +3118,7 @@ namespace LangSmith
                 AuditLogOperation.ResolveSimulationFlagOrBlocker => "resolve_simulation_flag_or_blocker",
                 AuditLogOperation.ResolveTasksetBuildBlocker => "resolve_taskset_build_blocker",
                 AuditLogOperation.ResolveTasksetBuildFlag => "resolve_taskset_build_flag",
+                AuditLogOperation.ResumeSimulationBuild => "resume_simulation_build",
                 AuditLogOperation.RetireSandboxCluster => "retire_sandbox_cluster",
                 AuditLogOperation.RevokeOauthGrant => "revoke_oauth_grant",
                 AuditLogOperation.RevokePersonalAccessToken => "revoke_personal_access_token",
@@ -3199,6 +3252,7 @@ namespace LangSmith
                 AuditLogOperation.UpdateScimUser => "update_scim_user",
                 AuditLogOperation.UpdateSelfHostedCustomer => "update_self_hosted_customer",
                 AuditLogOperation.UpdateSelfHostedLicense => "update_self_hosted_license",
+                AuditLogOperation.UpdateServiceAccount => "update_service_account",
                 AuditLogOperation.UpdateServiceKey => "update_service_key",
                 AuditLogOperation.UpdateSimulation => "update_simulation",
                 AuditLogOperation.UpdateSsoLoginProtocol => "update_sso_login_protocol",
@@ -3223,6 +3277,7 @@ namespace LangSmith
                 AuditLogOperation.UpdateWorkspaceSecrets => "update_workspace_secrets",
                 AuditLogOperation.UploadSimulationAgentServiceGraph => "upload_simulation_agent_service_graph",
                 AuditLogOperation.UploadSimulationRunAgentServiceGraph => "upload_simulation_run_agent_service_graph",
+                AuditLogOperation.UploadSimulationRunArtifacts => "upload_simulation_run_artifacts",
                 AuditLogOperation.UploadSimulationRunTask => "upload_simulation_run_task",
                 AuditLogOperation.UploadSimulationRunWorld => "upload_simulation_run_world",
                 AuditLogOperation.UploadSimulationTask => "upload_simulation_task",
@@ -3270,6 +3325,7 @@ namespace LangSmith
                 "cancel_bulk_export" => AuditLogOperation.CancelBulkExport,
                 "cancel_deployment_runs" => AuditLogOperation.CancelDeploymentRuns,
                 "cancel_red_team_run" => AuditLogOperation.CancelRedTeamRun,
+                "cancel_simulation_build" => AuditLogOperation.CancelSimulationBuild,
                 "cancel_simulation_run" => AuditLogOperation.CancelSimulationRun,
                 "cancel_taskset_build" => AuditLogOperation.CancelTasksetBuild,
                 "cancel_taskset_run" => AuditLogOperation.CancelTasksetRun,
@@ -3382,8 +3438,11 @@ namespace LangSmith
                 "create_service_account" => AuditLogOperation.CreateServiceAccount,
                 "create_service_key" => AuditLogOperation.CreateServiceKey,
                 "create_simulation" => AuditLogOperation.CreateSimulation,
+                "create_simulation_build_reply" => AuditLogOperation.CreateSimulationBuildReply,
                 "create_simulation_flag_or_blocker" => AuditLogOperation.CreateSimulationFlagOrBlocker,
                 "create_simulation_run" => AuditLogOperation.CreateSimulationRun,
+                "create_simulation_version" => AuditLogOperation.CreateSimulationVersion,
+                "create_snowflake_installation" => AuditLogOperation.CreateSnowflakeInstallation,
                 "create_sso_settings" => AuditLogOperation.CreateSsoSettings,
                 "create_tag_key" => AuditLogOperation.CreateTagKey,
                 "create_tag_value" => AuditLogOperation.CreateTagValue,
@@ -3525,10 +3584,12 @@ namespace LangSmith
                 "detach_user_group_access_policy" => AuditLogOperation.DetachUserGroupAccessPolicy,
                 "diff_dataset_versions" => AuditLogOperation.DiffDatasetVersions,
                 "disable_agent_environment" => AuditLogOperation.DisableAgentEnvironment,
+                "disable_snowflake_installation" => AuditLogOperation.DisableSnowflakeInstallation,
                 "disconnect_gateway_vendor_admin_key" => AuditLogOperation.DisconnectGatewayVendorAdminKey,
                 "download_custom_app_source" => AuditLogOperation.DownloadCustomAppSource,
                 "download_dataset" => AuditLogOperation.DownloadDataset,
                 "download_simulation_bundle" => AuditLogOperation.DownloadSimulationBundle,
+                "download_simulation_run_artifacts" => AuditLogOperation.DownloadSimulationRunArtifacts,
                 "download_simulation_run_bundle" => AuditLogOperation.DownloadSimulationRunBundle,
                 "download_taskset_bundle" => AuditLogOperation.DownloadTasksetBundle,
                 "download_taskset_run_artifacts" => AuditLogOperation.DownloadTasksetRunArtifacts,
@@ -3597,6 +3658,7 @@ namespace LangSmith
                 "get_sandbox_snapshot" => AuditLogOperation.GetSandboxSnapshot,
                 "get_sandbox_volume" => AuditLogOperation.GetSandboxVolume,
                 "get_self_hosted_customer" => AuditLogOperation.GetSelfHostedCustomer,
+                "get_service_account" => AuditLogOperation.GetServiceAccount,
                 "get_shared_examples_count" => AuditLogOperation.GetSharedExamplesCount,
                 "get_shared_tokens" => AuditLogOperation.GetSharedTokens,
                 "get_simulation_file_content" => AuditLogOperation.GetSimulationFileContent,
@@ -3624,6 +3686,7 @@ namespace LangSmith
                 "list_bulk_exports" => AuditLogOperation.ListBulkExports,
                 "list_chart_sections" => AuditLogOperation.ListChartSections,
                 "list_custom_apps" => AuditLogOperation.ListCustomApps,
+                "list_dataset_versions" => AuditLogOperation.ListDatasetVersions,
                 "list_datasets" => AuditLogOperation.ListDatasets,
                 "list_examples" => AuditLogOperation.ListExamples,
                 "list_feedback_configs" => AuditLogOperation.ListFeedbackConfigs,
@@ -3719,6 +3782,7 @@ namespace LangSmith
                 "resolve_simulation_flag_or_blocker" => AuditLogOperation.ResolveSimulationFlagOrBlocker,
                 "resolve_taskset_build_blocker" => AuditLogOperation.ResolveTasksetBuildBlocker,
                 "resolve_taskset_build_flag" => AuditLogOperation.ResolveTasksetBuildFlag,
+                "resume_simulation_build" => AuditLogOperation.ResumeSimulationBuild,
                 "retire_sandbox_cluster" => AuditLogOperation.RetireSandboxCluster,
                 "revoke_oauth_grant" => AuditLogOperation.RevokeOauthGrant,
                 "revoke_personal_access_token" => AuditLogOperation.RevokePersonalAccessToken,
@@ -3852,6 +3916,7 @@ namespace LangSmith
                 "update_scim_user" => AuditLogOperation.UpdateScimUser,
                 "update_self_hosted_customer" => AuditLogOperation.UpdateSelfHostedCustomer,
                 "update_self_hosted_license" => AuditLogOperation.UpdateSelfHostedLicense,
+                "update_service_account" => AuditLogOperation.UpdateServiceAccount,
                 "update_service_key" => AuditLogOperation.UpdateServiceKey,
                 "update_simulation" => AuditLogOperation.UpdateSimulation,
                 "update_sso_login_protocol" => AuditLogOperation.UpdateSsoLoginProtocol,
@@ -3876,6 +3941,7 @@ namespace LangSmith
                 "update_workspace_secrets" => AuditLogOperation.UpdateWorkspaceSecrets,
                 "upload_simulation_agent_service_graph" => AuditLogOperation.UploadSimulationAgentServiceGraph,
                 "upload_simulation_run_agent_service_graph" => AuditLogOperation.UploadSimulationRunAgentServiceGraph,
+                "upload_simulation_run_artifacts" => AuditLogOperation.UploadSimulationRunArtifacts,
                 "upload_simulation_run_task" => AuditLogOperation.UploadSimulationRunTask,
                 "upload_simulation_run_world" => AuditLogOperation.UploadSimulationRunWorld,
                 "upload_simulation_task" => AuditLogOperation.UploadSimulationTask,

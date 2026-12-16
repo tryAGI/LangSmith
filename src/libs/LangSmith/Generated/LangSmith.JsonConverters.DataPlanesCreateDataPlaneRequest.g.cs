@@ -31,6 +31,7 @@ namespace LangSmith.JsonConverters
             if (__jsonProps.Contains("additional_tags")) __score0++;
             if (__jsonProps.Contains("byoiam")) __score0++;
             if (__jsonProps.Contains("byovpc")) __score0++;
+            if (__jsonProps.Contains("custom_domain")) __score0++;
             if (__jsonProps.Contains("customer_managed_keys")) __score0++;
             if (__jsonProps.Contains("eks_api_privatelink_disabled")) __score0++;
             if (__jsonProps.Contains("ingress")) __score0++;

@@ -6,7 +6,7 @@ namespace LangSmith
     {
         /// <summary>
         /// Revoke an OAuth2 token<br/>
-        /// Revokes an access token or refresh token per RFC 7009. Always returns 200 regardless of whether the token was found.
+        /// Revokes an access token or refresh token per RFC 7009. Unknown or already revoked tokens return 200. Retry if the revocation service is unavailable.
         /// </summary>
         /// <param name="request"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
@@ -19,7 +19,7 @@ namespace LangSmith
             global::System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Revoke an OAuth2 token<br/>
-        /// Revokes an access token or refresh token per RFC 7009. Always returns 200 regardless of whether the token was found.
+        /// Revokes an access token or refresh token per RFC 7009. Unknown or already revoked tokens return 200. Retry if the revocation service is unavailable.
         /// </summary>
         /// <param name="request"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
@@ -32,7 +32,7 @@ namespace LangSmith
             global::System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Revoke an OAuth2 token<br/>
-        /// Revokes an access token or refresh token per RFC 7009. Always returns 200 regardless of whether the token was found.
+        /// Revokes an access token or refresh token per RFC 7009. Unknown or already revoked tokens return 200. Retry if the revocation service is unavailable.
         /// </summary>
         /// <param name="token">
         /// Token to revoke (access token or refresh token)

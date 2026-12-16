@@ -29,6 +29,12 @@ namespace LangSmith
         /// <summary>
         ///
         /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("refresh_expires_at")]
+        public int? RefreshExpiresAt { get; set; }
+
+        /// <summary>
+        ///
+        /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("refresh_token")]
         public string? RefreshToken { get; set; }
 
@@ -56,6 +62,7 @@ namespace LangSmith
         /// <param name="accessToken"></param>
         /// <param name="expiresIn"></param>
         /// <param name="idToken"></param>
+        /// <param name="refreshExpiresAt"></param>
         /// <param name="refreshToken"></param>
         /// <param name="tokenType"></param>
         /// <param name="workspaceId"></param>
@@ -66,6 +73,7 @@ namespace LangSmith
             string? accessToken,
             int? expiresIn,
             string? idToken,
+            int? refreshExpiresAt,
             string? refreshToken,
             string? tokenType,
             string? workspaceId)
@@ -73,6 +81,7 @@ namespace LangSmith
             this.AccessToken = accessToken;
             this.ExpiresIn = expiresIn;
             this.IdToken = idToken;
+            this.RefreshExpiresAt = refreshExpiresAt;
             this.RefreshToken = refreshToken;
             this.TokenType = tokenType;
             this.WorkspaceId = workspaceId;

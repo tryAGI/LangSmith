@@ -29,6 +29,18 @@ namespace LangSmith
         public required global::System.Collections.Generic.IList<string> Domains { get; set; }
 
         /// <summary>
+        ///
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("login_policy")]
+        public global::LangSmith.DomainVerificationUpdateLoginPolicy? LoginPolicy { get; set; }
+
+        /// <summary>
+        ///
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("block_message")]
+        public string? BlockMessage { get; set; }
+
+        /// <summary>
         /// Additional properties that are not explicitly defined in the schema
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -40,17 +52,23 @@ namespace LangSmith
         /// <param name="isEnabled"></param>
         /// <param name="domains"></param>
         /// <param name="expectedVersion"></param>
+        /// <param name="loginPolicy"></param>
+        /// <param name="blockMessage"></param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public DomainVerificationUpdate(
             bool isEnabled,
             global::System.Collections.Generic.IList<string> domains,
-            string? expectedVersion)
+            string? expectedVersion,
+            global::LangSmith.DomainVerificationUpdateLoginPolicy? loginPolicy,
+            string? blockMessage)
         {
             this.ExpectedVersion = expectedVersion;
             this.IsEnabled = isEnabled;
             this.Domains = domains ?? throw new global::System.ArgumentNullException(nameof(domains));
+            this.LoginPolicy = loginPolicy;
+            this.BlockMessage = blockMessage;
         }
 
         /// <summary>

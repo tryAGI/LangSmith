@@ -27,6 +27,12 @@ namespace LangSmith
         public global::LangSmith.DataPlanesDataPlaneBYOVPCSettings? Byovpc { get; set; }
 
         /// <summary>
+        /// CustomDomain serves the data plane at a customer hostname. It cannot change after creation.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("custom_domain")]
+        public global::LangSmith.DataPlanesCreateDataPlaneCustomDomainAws? CustomDomain { get; set; }
+
+        /// <summary>
         /// CustomerManagedKeys encrypts data plane storage with customer-managed KMS keys.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("customer_managed_keys")]
@@ -131,6 +137,9 @@ namespace LangSmith
         /// <param name="byovpc">
         /// BYOVPC deploys into an existing customer VPC instead of creating one. vpc_cidr must then be omitted.
         /// </param>
+        /// <param name="customDomain">
+        /// CustomDomain serves the data plane at a customer hostname. It cannot change after creation.
+        /// </param>
         /// <param name="customerManagedKeys">
         /// CustomerManagedKeys encrypts data plane storage with customer-managed KMS keys.
         /// </param>
@@ -168,6 +177,7 @@ namespace LangSmith
             global::System.Collections.Generic.IList<global::LangSmith.AwsResourceTag>? additionalTags,
             global::LangSmith.DataPlanesCreateDataPlaneBYOIAMSettings? byoiam,
             global::LangSmith.DataPlanesDataPlaneBYOVPCSettings? byovpc,
+            global::LangSmith.DataPlanesCreateDataPlaneCustomDomainAws? customDomain,
             global::LangSmith.DataPlanesCreateDataPlaneCMKSettings? customerManagedKeys,
             bool? eksApiPrivatelinkDisabled,
             global::LangSmith.DataPlanesDataPlaneIngressSettings? ingress,
@@ -181,6 +191,7 @@ namespace LangSmith
             this.AdditionalTags = additionalTags;
             this.Byoiam = byoiam;
             this.Byovpc = byovpc;
+            this.CustomDomain = customDomain;
             this.CustomerManagedKeys = customerManagedKeys;
             this.EksApiPrivatelinkDisabled = eksApiPrivatelinkDisabled;
             this.Ingress = ingress;

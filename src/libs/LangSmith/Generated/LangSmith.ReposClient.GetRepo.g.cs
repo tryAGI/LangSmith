@@ -58,10 +58,14 @@ namespace LangSmith
 
         /// <summary>
         /// Get Repo<br/>
-        /// Get a repo.
+        /// Get a repo by owner and handle, with its likes, downloads and latest commit hash.
         /// </summary>
-        /// <param name="owner"></param>
-        /// <param name="repo"></param>
+        /// <param name="owner">
+        /// Handle of the workspace that owns the repo, or - for the current workspace.
+        /// </param>
+        /// <param name="repo">
+        /// Handle of the repo.
+        /// </param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::LangSmith.ApiException"></exception>
@@ -82,10 +86,14 @@ namespace LangSmith
         }
         /// <summary>
         /// Get Repo<br/>
-        /// Get a repo.
+        /// Get a repo by owner and handle, with its likes, downloads and latest commit hash.
         /// </summary>
-        /// <param name="owner"></param>
-        /// <param name="repo"></param>
+        /// <param name="owner">
+        /// Handle of the workspace that owns the repo, or - for the current workspace.
+        /// </param>
+        /// <param name="repo">
+        /// Handle of the repo.
+        /// </param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::LangSmith.ApiException"></exception>
