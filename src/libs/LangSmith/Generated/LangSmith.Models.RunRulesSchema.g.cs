@@ -31,6 +31,12 @@ namespace LangSmith
         /// <summary>
         ///
         /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("disabled_reason")]
+        public string? DisabledReason { get; set; }
+
+        /// <summary>
+        ///
+        /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("session_id")]
         public global::System.Guid? SessionId { get; set; }
 
@@ -346,6 +352,7 @@ namespace LangSmith
         /// <param name="isEnabled">
         /// Default Value: true
         /// </param>
+        /// <param name="disabledReason"></param>
         /// <param name="sessionId"></param>
         /// <param name="sessionName"></param>
         /// <param name="datasetId"></param>
@@ -418,6 +425,7 @@ namespace LangSmith
             global::System.DateTime updatedAt,
             int evaluatorVersion,
             bool? isEnabled,
+            string? disabledReason,
             global::System.Guid? sessionId,
             string? sessionName,
             global::System.Guid? datasetId,
@@ -466,6 +474,7 @@ namespace LangSmith
             this.Id = id;
             this.TenantId = tenantId;
             this.IsEnabled = isEnabled;
+            this.DisabledReason = disabledReason;
             this.SessionId = sessionId;
             this.SessionName = sessionName;
             this.DatasetId = datasetId;

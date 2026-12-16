@@ -731,6 +731,10 @@ namespace LangSmith
         /// <summary>
         ///
         /// </summary>
+        DeleteBuiltinOauthApp,
+        /// <summary>
+        ///
+        /// </summary>
         DeleteBulkExportDestination,
         /// <summary>
         ///
@@ -2591,6 +2595,10 @@ namespace LangSmith
         /// <summary>
         ///
         /// </summary>
+        UpsertBuiltinOauthApp,
+        /// <summary>
+        ///
+        /// </summary>
         UpsertFeatureDefaultModel,
         /// <summary>
         ///
@@ -2818,6 +2826,7 @@ namespace LangSmith
                 AuditLogOperation.DeleteAnnotationQueues => "delete_annotation_queues",
                 AuditLogOperation.DeleteApiKey => "delete_api_key",
                 AuditLogOperation.DeleteApprovalRule => "delete_approval_rule",
+                AuditLogOperation.DeleteBuiltinOauthApp => "delete_builtin_oauth_app",
                 AuditLogOperation.DeleteBulkExportDestination => "delete_bulk_export_destination",
                 AuditLogOperation.DeleteChannelSubscription => "delete_channel_subscription",
                 AuditLogOperation.DeleteChart => "delete_chart",
@@ -3283,6 +3292,7 @@ namespace LangSmith
                 AuditLogOperation.UploadSimulationTask => "upload_simulation_task",
                 AuditLogOperation.UploadSimulationWorld => "upload_simulation_world",
                 AuditLogOperation.UploadTasksetRunArtifacts => "upload_taskset_run_artifacts",
+                AuditLogOperation.UpsertBuiltinOauthApp => "upsert_builtin_oauth_app",
                 AuditLogOperation.UpsertFeatureDefaultModel => "upsert_feature_default_model",
                 AuditLogOperation.UpsertFeatureDisabledModel => "upsert_feature_disabled_model",
                 AuditLogOperation.UpsertGithubAppConfiguration => "upsert_github_app_configuration",
@@ -3482,6 +3492,7 @@ namespace LangSmith
                 "delete_annotation_queues" => AuditLogOperation.DeleteAnnotationQueues,
                 "delete_api_key" => AuditLogOperation.DeleteApiKey,
                 "delete_approval_rule" => AuditLogOperation.DeleteApprovalRule,
+                "delete_builtin_oauth_app" => AuditLogOperation.DeleteBuiltinOauthApp,
                 "delete_bulk_export_destination" => AuditLogOperation.DeleteBulkExportDestination,
                 "delete_channel_subscription" => AuditLogOperation.DeleteChannelSubscription,
                 "delete_chart" => AuditLogOperation.DeleteChart,
@@ -3947,6 +3958,7 @@ namespace LangSmith
                 "upload_simulation_task" => AuditLogOperation.UploadSimulationTask,
                 "upload_simulation_world" => AuditLogOperation.UploadSimulationWorld,
                 "upload_taskset_run_artifacts" => AuditLogOperation.UploadTasksetRunArtifacts,
+                "upsert_builtin_oauth_app" => AuditLogOperation.UpsertBuiltinOauthApp,
                 "upsert_feature_default_model" => AuditLogOperation.UpsertFeatureDefaultModel,
                 "upsert_feature_disabled_model" => AuditLogOperation.UpsertFeatureDisabledModel,
                 "upsert_github_app_configuration" => AuditLogOperation.UpsertGithubAppConfiguration,
