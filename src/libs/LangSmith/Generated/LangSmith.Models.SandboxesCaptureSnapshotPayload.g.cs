@@ -57,7 +57,8 @@ namespace LangSmith
         /// alongside the filesystem clone. Only honored when the sandbox is running<br/>
         /// AND Checkpoint is omitted (i.e. a fresh in-VM checkpoint is requested).<br/>
         /// Defaults to false to keep snapshots small unless memory restore is<br/>
-        /// explicitly desired.
+        /// explicitly desired. The memory is deleted 7 days after capture; after<br/>
+        /// that, sandboxes created from the snapshot cold-boot from its filesystem.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("include_memory")]
         public bool? IncludeMemory { get; set; }
@@ -128,7 +129,8 @@ namespace LangSmith
         /// alongside the filesystem clone. Only honored when the sandbox is running<br/>
         /// AND Checkpoint is omitted (i.e. a fresh in-VM checkpoint is requested).<br/>
         /// Defaults to false to keep snapshots small unless memory restore is<br/>
-        /// explicitly desired.
+        /// explicitly desired. The memory is deleted 7 days after capture; after<br/>
+        /// that, sandboxes created from the snapshot cold-boot from its filesystem.
         /// </param>
         /// <param name="labels">
         /// Labels seed the captured snapshot's labels.

@@ -15,6 +15,10 @@ namespace LangSmith
         /// <summary>
         ///
         /// </summary>
+        AbacAttributeNameRootRunLSUserID,
+        /// <summary>
+        ///
+        /// </summary>
         AbacAttributeNameRootRunMetadata,
     }
 
@@ -31,6 +35,7 @@ namespace LangSmith
             return value switch
             {
                 AuthzInternalAbacAttributeName.AbacAttributeNameResourceTagKey => "resource_tag_key",
+                AuthzInternalAbacAttributeName.AbacAttributeNameRootRunLSUserID => "root_run_ls_user_id",
                 AuthzInternalAbacAttributeName.AbacAttributeNameRootRunMetadata => "root_run_metadata",
                 _ => throw new global::System.ArgumentOutOfRangeException(nameof(value), value, null),
             };
@@ -43,6 +48,7 @@ namespace LangSmith
             return value switch
             {
                 "resource_tag_key" => AuthzInternalAbacAttributeName.AbacAttributeNameResourceTagKey,
+                "root_run_ls_user_id" => AuthzInternalAbacAttributeName.AbacAttributeNameRootRunLSUserID,
                 "root_run_metadata" => AuthzInternalAbacAttributeName.AbacAttributeNameRootRunMetadata,
                 _ => null,
             };
