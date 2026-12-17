@@ -77,9 +77,11 @@ namespace LangSmith
         public global::System.Collections.Generic.Dictionary<string, string>? Labels { get; set; }
 
         /// <summary>
-        /// MemorySnapshotSizeBytes is non-nil iff the snapshot was captured with<br/>
-        /// VM memory state. A non-nil value is the canonical signal that this<br/>
-        /// snapshot can warm-restore from memory; nil means rootfs only.
+        /// MemorySnapshotSizeBytes is non-nil iff the snapshot holds VM memory<br/>
+        /// state it can still restore: it was captured with include_memory, and<br/>
+        /// the memory has not expired. Memory expires 7 days after capture and is<br/>
+        /// then deleted, and sandboxes created from the snapshot cold-boot; nil<br/>
+        /// means rootfs only.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("memory_snapshot_size_bytes")]
         public long? MemorySnapshotSizeBytes { get; set; }
@@ -181,9 +183,11 @@ namespace LangSmith
         /// </param>
         /// <param name="labels"></param>
         /// <param name="memorySnapshotSizeBytes">
-        /// MemorySnapshotSizeBytes is non-nil iff the snapshot was captured with<br/>
-        /// VM memory state. A non-nil value is the canonical signal that this<br/>
-        /// snapshot can warm-restore from memory; nil means rootfs only.
+        /// MemorySnapshotSizeBytes is non-nil iff the snapshot holds VM memory<br/>
+        /// state it can still restore: it was captured with include_memory, and<br/>
+        /// the memory has not expired. Memory expires 7 days after capture and is<br/>
+        /// then deleted, and sandboxes created from the snapshot cold-boot; nil<br/>
+        /// means rootfs only.
         /// </param>
         /// <param name="mountConfig">
         /// The mount_config sandboxes created from this snapshot start with when their create request has none, with secret values redacted. Present only on snapshots captured with include "mounts" or "all" from a sandbox that had mounts.

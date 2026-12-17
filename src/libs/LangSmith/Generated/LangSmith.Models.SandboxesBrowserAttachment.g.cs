@@ -74,10 +74,10 @@ namespace LangSmith
 
         /// <summary>
         /// LocalhostAlias is the sandbox's localhost as the browser sees it: open<br/>
-        /// http://&lt;localhost_alias&gt;:&lt;port&gt; in a window to reach a server listening<br/>
+        /// `http://&lt;localhost_alias&gt;:&lt;port&gt;` in a window to reach a server listening<br/>
         /// on that port in the sandbox, whether bound to localhost or to all<br/>
         /// interfaces (any port but 80 and 443). While this is the only sandbox<br/>
-        /// sharing its localhost, http://localhost:&lt;port&gt; works too. Pages on other<br/>
+        /// sharing its localhost, `http://localhost:&lt;port&gt;` works too. Pages on other<br/>
         /// sites can navigate to a plain-HTTP server there but cannot fetch from it.<br/>
         /// Set only for windows attached with share_localhost.
         /// </summary>
@@ -171,10 +171,10 @@ namespace LangSmith
         /// <param name="linksExpireAt"></param>
         /// <param name="localhostAlias">
         /// LocalhostAlias is the sandbox's localhost as the browser sees it: open<br/>
-        /// http://&lt;localhost_alias&gt;:&lt;port&gt; in a window to reach a server listening<br/>
+        /// `http://&lt;localhost_alias&gt;:&lt;port&gt;` in a window to reach a server listening<br/>
         /// on that port in the sandbox, whether bound to localhost or to all<br/>
         /// interfaces (any port but 80 and 443). While this is the only sandbox<br/>
-        /// sharing its localhost, http://localhost:&lt;port&gt; works too. Pages on other<br/>
+        /// sharing its localhost, `http://localhost:&lt;port&gt;` works too. Pages on other<br/>
         /// sites can navigate to a plain-HTTP server there but cannot fetch from it.<br/>
         /// Set only for windows attached with share_localhost.
         /// </param>

@@ -27,6 +27,14 @@ namespace LangSmith
         public string? DatasetName { get; set; }
 
         /// <summary>
+        /// The feedback key a scalar-returning code evaluator records under for this<br/>
+        /// thread rule (the rule's display name). Set only when the evaluator declares<br/>
+        /// no feedback keys.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("feedback_key_fallback")]
+        public string? FeedbackKeyFallback { get; set; }
+
+        /// <summary>
         ///
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("group_by")]
@@ -93,6 +101,11 @@ namespace LangSmith
         /// <param name="correctionsDatasetId"></param>
         /// <param name="datasetId"></param>
         /// <param name="datasetName"></param>
+        /// <param name="feedbackKeyFallback">
+        /// The feedback key a scalar-returning code evaluator records under for this<br/>
+        /// thread rule (the rule's display name). Set only when the evaluator declares<br/>
+        /// no feedback keys.
+        /// </param>
         /// <param name="groupBy"></param>
         /// <param name="id"></param>
         /// <param name="numFewShotExamples"></param>
@@ -114,6 +127,7 @@ namespace LangSmith
             string? correctionsDatasetId,
             string? datasetId,
             string? datasetName,
+            string? feedbackKeyFallback,
             string? groupBy,
             string? id,
             int? numFewShotExamples,
@@ -127,6 +141,7 @@ namespace LangSmith
             this.CorrectionsDatasetId = correctionsDatasetId;
             this.DatasetId = datasetId;
             this.DatasetName = datasetName;
+            this.FeedbackKeyFallback = feedbackKeyFallback;
             this.GroupBy = groupBy;
             this.Id = id;
             this.NumFewShotExamples = numFewShotExamples;

@@ -787,7 +787,8 @@ namespace LangSmith
         /// voluntary stop (idle timeout or explicit stop) so the next start resumes<br/>
         /// from where it left off. Default false discards memory and keeps only the<br/>
         /// filesystem, so the next start is a cold boot. Restarts triggered by<br/>
-        /// infrastructure maintenance always preserve memory regardless of this setting.
+        /// infrastructure maintenance always preserve memory regardless of this setting.<br/>
+        /// Saved memory is deleted 7 days after the stop; a later start cold-boots.
         /// </param>
         /// <param name="proxyConfig"></param>
         /// <param name="restoreMemory">
@@ -795,6 +796,8 @@ namespace LangSmith
         ///   nil   → if-present: resume from memory when the snapshot has it, else cold-boot (default).<br/>
         ///   true  → always: resume from memory; rejected if the snapshot has none.<br/>
         ///   false → never: always cold-boot.<br/>
+        /// A snapshot's memory is deleted 7 days after capture and then counts as<br/>
+        /// none: the default cold-boots, and true is rejected.<br/>
         /// Applies to this request only.
         /// </param>
         /// <param name="runConfig">

@@ -23,7 +23,7 @@ namespace LangSmith
         public required string ClientId { get; set; }
 
         /// <summary>
-        /// SubjectScope picks the token subject the federated credential trusts: "workspace" (the default) or "tag:&lt;tag value id&gt;", which must be one of the sandbox's tag_value_ids. Only valid with tenant_id.
+        /// SubjectScope picks the token subject the federated credential trusts: "workspace" (the default) or `"tag:&lt;tag value id&gt;"`, which must be one of the sandbox's tag_value_ids. Only valid with tenant_id.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("subject_scope")]
         public string? SubjectScope { get; set; }
@@ -44,7 +44,7 @@ namespace LangSmith
         /// ClientID is the application (client) ID, a GUID, of the app registration or user-assigned managed identity whose federated identity credential trusts LangSmith's issuer. Required with tenant_id.
         /// </param>
         /// <param name="subjectScope">
-        /// SubjectScope picks the token subject the federated credential trusts: "workspace" (the default) or "tag:&lt;tag value id&gt;", which must be one of the sandbox's tag_value_ids. Only valid with tenant_id.
+        /// SubjectScope picks the token subject the federated credential trusts: "workspace" (the default) or `"tag:&lt;tag value id&gt;"`, which must be one of the sandbox's tag_value_ids. Only valid with tenant_id.
         /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
