@@ -41,8 +41,7 @@ namespace LangSmith
         public global::System.DateTime? EndTime { get; set; }
 
         /// <summary>
-        /// LangSmith filter expression that selects the runs to export. Accepts the function-style syntax, for example eq(run_type, "llm"), and, on LangSmith Cloud and self-hosted versions that support it, the v2 syntax, for example run_type:llm.<br/>
-        /// See https://docs.langchain.com/langsmith/trace-query-syntax#filter-query-language for syntax.
+        /// LangSmith filter expression that selects the runs to export. On LangSmith Cloud and supported self-hosted installations, use v2 syntax, for example run_type:llm. See https://docs.langchain.com/langsmith/filter-traces#query-syntax. On self-hosted installations without v2 export filters, use function-style syntax, for example eq(run_type, "llm"). See https://docs.langchain.com/langsmith/trace-query-syntax#filter-query-language.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("filter")]
         public string? Filter { get; set; }
@@ -157,8 +156,7 @@ namespace LangSmith
         /// </param>
         /// <param name="endTime"></param>
         /// <param name="filter">
-        /// LangSmith filter expression that selects the runs to export. Accepts the function-style syntax, for example eq(run_type, "llm"), and, on LangSmith Cloud and self-hosted versions that support it, the v2 syntax, for example run_type:llm.<br/>
-        /// See https://docs.langchain.com/langsmith/trace-query-syntax#filter-query-language for syntax.
+        /// LangSmith filter expression that selects the runs to export. On LangSmith Cloud and supported self-hosted installations, use v2 syntax, for example run_type:llm. See https://docs.langchain.com/langsmith/filter-traces#query-syntax. On self-hosted installations without v2 export filters, use function-style syntax, for example eq(run_type, "llm"). See https://docs.langchain.com/langsmith/trace-query-syntax#filter-query-language.
         /// </param>
         /// <param name="format">
         /// Default Value: Parquet

@@ -27,6 +27,12 @@ namespace LangSmith
         public string? IdToken { get; set; }
 
         /// <summary>
+        /// IssuedTokenType is set for the token-exchange grant (RFC 8693 §2.2.1).
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("issued_token_type")]
+        public string? IssuedTokenType { get; set; }
+
+        /// <summary>
         ///
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("refresh_expires_at")]
@@ -62,6 +68,9 @@ namespace LangSmith
         /// <param name="accessToken"></param>
         /// <param name="expiresIn"></param>
         /// <param name="idToken"></param>
+        /// <param name="issuedTokenType">
+        /// IssuedTokenType is set for the token-exchange grant (RFC 8693 §2.2.1).
+        /// </param>
         /// <param name="refreshExpiresAt"></param>
         /// <param name="refreshToken"></param>
         /// <param name="tokenType"></param>
@@ -73,6 +82,7 @@ namespace LangSmith
             string? accessToken,
             int? expiresIn,
             string? idToken,
+            string? issuedTokenType,
             int? refreshExpiresAt,
             string? refreshToken,
             string? tokenType,
@@ -81,6 +91,7 @@ namespace LangSmith
             this.AccessToken = accessToken;
             this.ExpiresIn = expiresIn;
             this.IdToken = idToken;
+            this.IssuedTokenType = issuedTokenType;
             this.RefreshExpiresAt = refreshExpiresAt;
             this.RefreshToken = refreshToken;
             this.TokenType = tokenType;

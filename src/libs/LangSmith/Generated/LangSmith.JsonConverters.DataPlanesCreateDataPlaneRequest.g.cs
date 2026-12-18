@@ -60,6 +60,7 @@ namespace LangSmith.JsonConverters
             if (__jsonProps.Contains("certificate_secret_id")) __score2++;
             if (__jsonProps.Contains("custom_hostname")) __score2++;
             if (__jsonProps.Contains("gcp_project_id")) __score2++;
+            if (__jsonProps.Contains("image_registry")) __score2++;
             if (__jsonProps.Contains("mtu_bytes")) __score2++;
             if (__jsonProps.Contains("name")) __score2++;
             if (__jsonProps.Contains("provisioner_service_account")) __score2++;

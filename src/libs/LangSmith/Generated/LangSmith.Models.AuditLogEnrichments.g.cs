@@ -75,6 +75,12 @@ namespace LangSmith
         public string? DelegatedFromFunctionId { get; set; }
 
         /// <summary>
+        /// Workload that made the call with a token exchanged under a federation rule, with no user or API key.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("federated_workload")]
+        public global::LangSmith.AuditLogFederatedWorkload? FederatedWorkload { get; set; }
+
+        /// <summary>
         /// Time the server took to handle the request, in milliseconds.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("duration_milliseconds")]
@@ -129,6 +135,12 @@ namespace LangSmith
         public global::LangSmith.AuditLogServer? Server { get; set; }
 
         /// <summary>
+        /// A workload's token exchange under a federation rule. A refused one is written to the rule's organization alone.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("workload_token_exchange")]
+        public global::LangSmith.AuditLogWorkloadTokenExchange? WorkloadTokenExchange { get; set; }
+
+        /// <summary>
         /// Agent access token the request minted. The entry is written to the org of the agent the token names.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("agent_access_token")]
@@ -180,6 +192,9 @@ namespace LangSmith
         /// <param name="delegatedFromFunctionId">
         /// Function whose access-delegation grant the call was made under, set when the delegating sandbox was one of its instances.
         /// </param>
+        /// <param name="federatedWorkload">
+        /// Workload that made the call with a token exchanged under a federation rule, with no user or API key.
+        /// </param>
         /// <param name="durationMilliseconds">
         /// Time the server took to handle the request, in milliseconds.
         /// </param>
@@ -206,6 +221,9 @@ namespace LangSmith
         /// </param>
         /// <param name="server">
         /// Managed Tools MCP server the request reached.
+        /// </param>
+        /// <param name="workloadTokenExchange">
+        /// A workload's token exchange under a federation rule. A refused one is written to the rule's organization alone.
         /// </param>
         /// <param name="agentAccessToken">
         /// Agent access token the request minted. The entry is written to the org of the agent the token names.
@@ -234,6 +252,7 @@ namespace LangSmith
             string? resourceOwnerLsUserId,
             string? delegatedFromSandboxId,
             string? delegatedFromFunctionId,
+            global::LangSmith.AuditLogFederatedWorkload? federatedWorkload,
             int? durationMilliseconds,
             string? userAgent,
             string? toolName,
@@ -243,6 +262,7 @@ namespace LangSmith
             global::LangSmith.AuditLogGateway? gateway,
             global::LangSmith.AuditLogUpstream? upstream,
             global::LangSmith.AuditLogServer? server,
+            global::LangSmith.AuditLogWorkloadTokenExchange? workloadTokenExchange,
             global::LangSmith.AuditLogAgentAccessToken? agentAccessToken,
             global::LangSmith.AuditLogSandboxCluster? sandboxCluster,
             global::LangSmith.AuditLogAgentCheck? agentCheck,
@@ -259,6 +279,7 @@ namespace LangSmith
             this.ResourceOwnerLsUserId = resourceOwnerLsUserId;
             this.DelegatedFromSandboxId = delegatedFromSandboxId;
             this.DelegatedFromFunctionId = delegatedFromFunctionId;
+            this.FederatedWorkload = federatedWorkload;
             this.DurationMilliseconds = durationMilliseconds;
             this.UserAgent = userAgent;
             this.ToolName = toolName;
@@ -268,6 +289,7 @@ namespace LangSmith
             this.Gateway = gateway;
             this.Upstream = upstream;
             this.Server = server;
+            this.WorkloadTokenExchange = workloadTokenExchange;
             this.AgentAccessToken = agentAccessToken;
             this.SandboxCluster = sandboxCluster;
             this.AgentCheck = agentCheck;

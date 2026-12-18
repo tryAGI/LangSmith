@@ -28,11 +28,11 @@ namespace LangSmith
 
         /// <summary>
         /// `filter` narrows results to runs matching this LangSmith filter expression, evaluated against each individual run.<br/>
-        /// For example: and(eq(run_type, "llm"), gt(latency, 5)) or eq(status, "error").<br/>
-        /// See https://docs.langchain.com/langsmith/trace-query-syntax#filter-query-language for syntax.<br/>
-        /// Example: and(eq(run_type, "llm"), gt(latency, 5))
+        /// For example: run_type:llm AND latency:&gt;5 or status:error.<br/>
+        /// See https://docs.langchain.com/langsmith/filter-traces#query-syntax for syntax.<br/>
+        /// Example: run_type:llm AND latency:&gt;5
         /// </summary>
-        /// <example>and(eq(run_type, "llm"), gt(latency, 5))</example>
+        /// <example>run_type:llm AND latency:&gt;5</example>
         [global::System.Text.Json.Serialization.JsonPropertyName("filter")]
         public string? Filter { get; set; }
 
@@ -69,7 +69,7 @@ namespace LangSmith
         public bool? IsRoot { get; set; }
 
         /// <summary>
-        /// `max_feedback_modified_at` is the exclusive upper bound (RFC3339) on feedback `modified_at`, applied to the feedback conditions in `filter`, `trace_filter`, or `tree_filter` (for example eq(feedback_key, "correctness")).<br/>
+        /// `max_feedback_modified_at` is the exclusive upper bound (RFC3339) on feedback `modified_at`, applied to the feedback conditions in `filter`, `trace_filter`, or `tree_filter` (for example feedback.correctness:*).<br/>
         /// Requires at least one feedback condition. Runs must still fall within the `start_time` window.<br/>
         /// Example: 2024-12-31T23:59:59Z
         /// </summary>
@@ -86,7 +86,7 @@ namespace LangSmith
         public global::System.DateTime? MaxStartTime { get; set; }
 
         /// <summary>
-        /// `min_feedback_modified_at` is the inclusive lower bound (RFC3339) on feedback `modified_at`, applied to the feedback conditions in `filter`, `trace_filter`, or `tree_filter` (for example eq(feedback_key, "correctness")).<br/>
+        /// `min_feedback_modified_at` is the inclusive lower bound (RFC3339) on feedback `modified_at`, applied to the feedback conditions in `filter`, `trace_filter`, or `tree_filter` (for example feedback.correctness:*).<br/>
         /// Requires at least one feedback condition. Runs must still fall within the `start_time` window.<br/>
         /// Example: 2024-01-01T00:00:00Z
         /// </summary>
@@ -163,11 +163,11 @@ namespace LangSmith
 
         /// <summary>
         /// `trace_filter` narrows results to runs whose root trace matches this LangSmith filter expression.<br/>
-        /// Use this to filter by properties of the trace's root run — for example eq(status, "success") to include only traces that completed without error.<br/>
-        /// See https://docs.langchain.com/langsmith/trace-query-syntax#filter-query-language for syntax.<br/>
-        /// Example: eq(status, "success")
+        /// Use this to filter by properties of the trace's root run — for example status:success to include only traces that completed without error.<br/>
+        /// See https://docs.langchain.com/langsmith/filter-traces#query-syntax for syntax.<br/>
+        /// Example: status:success
         /// </summary>
-        /// <example>eq(status, "success")</example>
+        /// <example>status:success</example>
         [global::System.Text.Json.Serialization.JsonPropertyName("trace_filter")]
         public string? TraceFilter { get; set; }
 
@@ -181,11 +181,11 @@ namespace LangSmith
 
         /// <summary>
         /// `tree_filter` narrows results to runs that belong to a trace containing at least one run matching this LangSmith filter expression anywhere in the run tree (not just the root).<br/>
-        /// Use this to find runs inside traces that involved a specific tool, tag, or model — for example has(tags, "production") or eq(name, "my_tool").<br/>
-        /// See https://docs.langchain.com/langsmith/trace-query-syntax#filter-query-language for syntax.<br/>
-        /// Example: has(tags, "production")
+        /// Use this to find runs inside traces that involved a specific tool, tag, or model — for example tags:production or name:my_tool.<br/>
+        /// See https://docs.langchain.com/langsmith/filter-traces#query-syntax for syntax.<br/>
+        /// Example: tags:production
         /// </summary>
-        /// <example>has(tags, "production")</example>
+        /// <example>tags:production</example>
         [global::System.Text.Json.Serialization.JsonPropertyName("tree_filter")]
         public string? TreeFilter { get; set; }
 
@@ -210,9 +210,9 @@ namespace LangSmith
         /// </param>
         /// <param name="filter">
         /// `filter` narrows results to runs matching this LangSmith filter expression, evaluated against each individual run.<br/>
-        /// For example: and(eq(run_type, "llm"), gt(latency, 5)) or eq(status, "error").<br/>
-        /// See https://docs.langchain.com/langsmith/trace-query-syntax#filter-query-language for syntax.<br/>
-        /// Example: and(eq(run_type, "llm"), gt(latency, 5))
+        /// For example: run_type:llm AND latency:&gt;5 or status:error.<br/>
+        /// See https://docs.langchain.com/langsmith/filter-traces#query-syntax for syntax.<br/>
+        /// Example: run_type:llm AND latency:&gt;5
         /// </param>
         /// <param name="hasError">
         /// `has_error` filters to runs that errored (true) or completed without error (false).<br/>
@@ -232,7 +232,7 @@ namespace LangSmith
         /// Example: true
         /// </param>
         /// <param name="maxFeedbackModifiedAt">
-        /// `max_feedback_modified_at` is the exclusive upper bound (RFC3339) on feedback `modified_at`, applied to the feedback conditions in `filter`, `trace_filter`, or `tree_filter` (for example eq(feedback_key, "correctness")).<br/>
+        /// `max_feedback_modified_at` is the exclusive upper bound (RFC3339) on feedback `modified_at`, applied to the feedback conditions in `filter`, `trace_filter`, or `tree_filter` (for example feedback.correctness:*).<br/>
         /// Requires at least one feedback condition. Runs must still fall within the `start_time` window.<br/>
         /// Example: 2024-12-31T23:59:59Z
         /// </param>
@@ -241,7 +241,7 @@ namespace LangSmith
         /// Example: 2024-12-31T23:59:59Z
         /// </param>
         /// <param name="minFeedbackModifiedAt">
-        /// `min_feedback_modified_at` is the inclusive lower bound (RFC3339) on feedback `modified_at`, applied to the feedback conditions in `filter`, `trace_filter`, or `tree_filter` (for example eq(feedback_key, "correctness")).<br/>
+        /// `min_feedback_modified_at` is the inclusive lower bound (RFC3339) on feedback `modified_at`, applied to the feedback conditions in `filter`, `trace_filter`, or `tree_filter` (for example feedback.correctness:*).<br/>
         /// Requires at least one feedback condition. Runs must still fall within the `start_time` window.<br/>
         /// Example: 2024-01-01T00:00:00Z
         /// </param>
@@ -282,9 +282,9 @@ namespace LangSmith
         /// </param>
         /// <param name="traceFilter">
         /// `trace_filter` narrows results to runs whose root trace matches this LangSmith filter expression.<br/>
-        /// Use this to filter by properties of the trace's root run — for example eq(status, "success") to include only traces that completed without error.<br/>
-        /// See https://docs.langchain.com/langsmith/trace-query-syntax#filter-query-language for syntax.<br/>
-        /// Example: eq(status, "success")
+        /// Use this to filter by properties of the trace's root run — for example status:success to include only traces that completed without error.<br/>
+        /// See https://docs.langchain.com/langsmith/filter-traces#query-syntax for syntax.<br/>
+        /// Example: status:success
         /// </param>
         /// <param name="traceId">
         /// `trace_id` optionally limits results to runs belonging to this trace UUID.<br/>
@@ -292,9 +292,9 @@ namespace LangSmith
         /// </param>
         /// <param name="treeFilter">
         /// `tree_filter` narrows results to runs that belong to a trace containing at least one run matching this LangSmith filter expression anywhere in the run tree (not just the root).<br/>
-        /// Use this to find runs inside traces that involved a specific tool, tag, or model — for example has(tags, "production") or eq(name, "my_tool").<br/>
-        /// See https://docs.langchain.com/langsmith/trace-query-syntax#filter-query-language for syntax.<br/>
-        /// Example: has(tags, "production")
+        /// Use this to find runs inside traces that involved a specific tool, tag, or model — for example tags:production or name:my_tool.<br/>
+        /// See https://docs.langchain.com/langsmith/filter-traces#query-syntax for syntax.<br/>
+        /// Example: tags:production
         /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]

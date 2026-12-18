@@ -503,6 +503,15 @@ namespace LangSmith
         /// <param name="awsRoleArn">
         /// AWS IAM role ARN that LangSmith assumes instead of using static credentials.
         /// </param>
+        /// <param name="gcpWorkloadIdentityProvider">
+        /// Switch a GCS destination to LangSmith workload identity; see the destination config field of the same name.
+        /// </param>
+        /// <param name="gcpServiceAccountEmail">
+        /// Service account to impersonate with gcp_workload_identity_provider.
+        /// </param>
+        /// <param name="outboundIdentityId">
+        /// Outbound identity to sign tokens as; required with gcp_workload_identity_provider.
+        /// </param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::System.InvalidOperationException"></exception>
@@ -510,6 +519,9 @@ namespace LangSmith
             global::System.Guid destinationId,
             global::LangSmith.BulkExportDestinationS3Credentials? credentials = default,
             string? awsRoleArn = default,
+            string? gcpWorkloadIdentityProvider = default,
+            string? gcpServiceAccountEmail = default,
+            global::System.Guid? outboundIdentityId = default,
             global::LangSmith.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
         {
@@ -517,6 +529,9 @@ namespace LangSmith
             {
                 Credentials = credentials,
                 AwsRoleArn = awsRoleArn,
+                GcpWorkloadIdentityProvider = gcpWorkloadIdentityProvider,
+                GcpServiceAccountEmail = gcpServiceAccountEmail,
+                OutboundIdentityId = outboundIdentityId,
             };
 
             return await UpdateBulkExportDestinationAsync(
