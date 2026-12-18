@@ -1,5 +1,7 @@
 #nullable enable
 
+#pragma warning disable CS0618 // Type or member is obsolete
+
 namespace LangSmith
 {
     public partial interface IAuditLogsClient
@@ -8,17 +10,21 @@ namespace LangSmith
         /// Get Audit Logs<br/>
         /// Retrieve audit log records for the authenticated user's organization in OCSF format.<br/>
         /// Requires both start_time and end_time parameters to filter logs within a date range.<br/>
-        /// Supports cursor-based pagination.<br/>
+        /// Returns the newest logs first. A page carries next_cursor, which is the value to send<br/>
+        /// back as cursor for the next page, and null once the last page has been read.<br/>
         /// Returns results in OCSF API Activity (Class UID: 6003) format,<br/>
         /// which is compatible with security monitoring and SIEM tools.<br/>
         /// Reference: https://schema.ocsf.io/1.7.0/classes/api_activity
         /// </summary>
+        /// <param name="pageSize">
+        /// Number of audit logs per page, 1 to 100. When omitted, limit is used, which defaults to 10.
+        /// </param>
         /// <param name="limit">
-        /// Number of items to return<br/>
+        /// Number of audit logs per page when page_size is omitted. Replaced by page_size.<br/>
         /// Default Value: 10
         /// </param>
         /// <param name="cursor">
-        /// Cursor for pagination (base64-encoded JSON string)
+        /// The next_cursor value from the previous page.
         /// </param>
         /// <param name="workspaceId">
         /// Filter by workspace ID
@@ -47,6 +53,7 @@ namespace LangSmith
         global::System.Threading.Tasks.Task<global::LangSmith.ListAuditLogsOCSFResponse> GetAuditLogsAsync(
             global::System.DateTime startTime,
             global::System.DateTime endTime,
+            int? pageSize = default,
             int? limit = default,
             string? cursor = default,
             global::System.Guid? workspaceId = default,
@@ -60,17 +67,21 @@ namespace LangSmith
         /// Get Audit Logs<br/>
         /// Retrieve audit log records for the authenticated user's organization in OCSF format.<br/>
         /// Requires both start_time and end_time parameters to filter logs within a date range.<br/>
-        /// Supports cursor-based pagination.<br/>
+        /// Returns the newest logs first. A page carries next_cursor, which is the value to send<br/>
+        /// back as cursor for the next page, and null once the last page has been read.<br/>
         /// Returns results in OCSF API Activity (Class UID: 6003) format,<br/>
         /// which is compatible with security monitoring and SIEM tools.<br/>
         /// Reference: https://schema.ocsf.io/1.7.0/classes/api_activity
         /// </summary>
+        /// <param name="pageSize">
+        /// Number of audit logs per page, 1 to 100. When omitted, limit is used, which defaults to 10.
+        /// </param>
         /// <param name="limit">
-        /// Number of items to return<br/>
+        /// Number of audit logs per page when page_size is omitted. Replaced by page_size.<br/>
         /// Default Value: 10
         /// </param>
         /// <param name="cursor">
-        /// Cursor for pagination (base64-encoded JSON string)
+        /// The next_cursor value from the previous page.
         /// </param>
         /// <param name="workspaceId">
         /// Filter by workspace ID
@@ -99,6 +110,7 @@ namespace LangSmith
         global::System.Threading.Tasks.Task<global::LangSmith.AutoSDKHttpResponse<global::LangSmith.ListAuditLogsOCSFResponse>> GetAuditLogsAsResponseAsync(
             global::System.DateTime startTime,
             global::System.DateTime endTime,
+            int? pageSize = default,
             int? limit = default,
             string? cursor = default,
             global::System.Guid? workspaceId = default,

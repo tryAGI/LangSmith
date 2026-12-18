@@ -339,6 +339,10 @@ namespace LangSmith
         /// <summary>
         ///
         /// </summary>
+        CreateFederationRule,
+        /// <summary>
+        ///
+        /// </summary>
         CreateFeedback,
         /// <summary>
         ///
@@ -823,6 +827,10 @@ namespace LangSmith
         /// <summary>
         ///
         /// </summary>
+        DeleteFederationRule,
+        /// <summary>
+        ///
+        /// </summary>
         DeleteFeedbackConfig,
         /// <summary>
         ///
@@ -1184,6 +1192,14 @@ namespace LangSmith
         ///
         /// </summary>
         EvaluateExperiment,
+        /// <summary>
+        ///
+        /// </summary>
+        ExchangeAgentAuthOutboundIdentityToken,
+        /// <summary>
+        ///
+        /// </summary>
+        ExchangeWorkloadToken,
         /// <summary>
         ///
         /// </summary>
@@ -1595,6 +1611,10 @@ namespace LangSmith
         /// <summary>
         ///
         /// </summary>
+        ListOrgResources,
+        /// <summary>
+        ///
+        /// </summary>
         ListOrgServiceKeys,
         /// <summary>
         ///
@@ -1708,6 +1728,10 @@ namespace LangSmith
         ///
         /// </summary>
         PopulateAnnotationQueue,
+        /// <summary>
+        ///
+        /// </summary>
+        PromoteOrgResource,
         /// <summary>
         ///
         /// </summary>
@@ -1900,6 +1924,10 @@ namespace LangSmith
         ///
         /// </summary>
         RemoveAnnotationQueueReviewer,
+        /// <summary>
+        ///
+        /// </summary>
+        RemoveOrgResource,
         /// <summary>
         ///
         /// </summary>
@@ -2252,6 +2280,10 @@ namespace LangSmith
         ///
         /// </summary>
         UpdateExperimentViewOverride,
+        /// <summary>
+        ///
+        /// </summary>
+        UpdateFederationRule,
         /// <summary>
         ///
         /// </summary>
@@ -2728,6 +2760,7 @@ namespace LangSmith
                 AuditLogOperation.CreateExamples => "create_examples",
                 AuditLogOperation.CreateExperimentViaUpload => "create_experiment_via_upload",
                 AuditLogOperation.CreateExperimentViewOverride => "create_experiment_view_override",
+                AuditLogOperation.CreateFederationRule => "create_federation_rule",
                 AuditLogOperation.CreateFeedback => "create_feedback",
                 AuditLogOperation.CreateFeedbackConfig => "create_feedback_config",
                 AuditLogOperation.CreateFeedbackFormula => "create_feedback_formula",
@@ -2849,6 +2882,7 @@ namespace LangSmith
                 AuditLogOperation.DeleteExperimentViewOverride => "delete_experiment_view_override",
                 AuditLogOperation.DeleteFeatureDefaultModel => "delete_feature_default_model",
                 AuditLogOperation.DeleteFeatureDisabledModel => "delete_feature_disabled_model",
+                AuditLogOperation.DeleteFederationRule => "delete_federation_rule",
                 AuditLogOperation.DeleteFeedbackConfig => "delete_feedback_config",
                 AuditLogOperation.DeleteFeedbackFormula => "delete_feedback_formula",
                 AuditLogOperation.DeleteFilterView => "delete_filter_view",
@@ -2940,6 +2974,8 @@ namespace LangSmith
                 AuditLogOperation.DownloadTasksetRunArtifacts => "download_taskset_run_artifacts",
                 AuditLogOperation.EnableAgentEnvironment => "enable_agent_environment",
                 AuditLogOperation.EvaluateExperiment => "evaluate_experiment",
+                AuditLogOperation.ExchangeAgentAuthOutboundIdentityToken => "exchange_agent_auth_outbound_identity_token",
+                AuditLogOperation.ExchangeWorkloadToken => "exchange_workload_token",
                 AuditLogOperation.ExecuteCustomCode => "execute_custom_code",
                 AuditLogOperation.ExportAnnotationQueue => "export_annotation_queue",
                 AuditLogOperation.ExportGranularUsageDeploymentsCsv => "export_granular_usage_deployments_csv",
@@ -3042,6 +3078,7 @@ namespace LangSmith
                 AuditLogOperation.ListInsightsJobs => "list_insights_jobs",
                 AuditLogOperation.ListOrgMembers => "list_org_members",
                 AuditLogOperation.ListOrgPersonalAccessTokens => "list_org_personal_access_tokens",
+                AuditLogOperation.ListOrgResources => "list_org_resources",
                 AuditLogOperation.ListOrgServiceKeys => "list_org_service_keys",
                 AuditLogOperation.ListOrganizationRoles => "list_organization_roles",
                 AuditLogOperation.ListOrganizations => "list_organizations",
@@ -3071,6 +3108,7 @@ namespace LangSmith
                 AuditLogOperation.MintAgentAccessToken => "mint_agent_access_token",
                 AuditLogOperation.MintSelfHostedLicense => "mint_self_hosted_license",
                 AuditLogOperation.PopulateAnnotationQueue => "populate_annotation_queue",
+                AuditLogOperation.PromoteOrgResource => "promote_org_resource",
                 AuditLogOperation.ProvisionSsoUser => "provision_sso_user",
                 AuditLogOperation.PublishSimulationVersion => "publish_simulation_version",
                 AuditLogOperation.PurchasePrepaidGatewayProviderCredits => "purchase_prepaid_gateway_provider_credits",
@@ -3119,6 +3157,7 @@ namespace LangSmith
                 AuditLogOperation.RegisterSandboxCluster => "register_sandbox_cluster",
                 AuditLogOperation.ReinstatePersonalAccessToken => "reinstate_personal_access_token",
                 AuditLogOperation.RemoveAnnotationQueueReviewer => "remove_annotation_queue_reviewer",
+                AuditLogOperation.RemoveOrgResource => "remove_org_resource",
                 AuditLogOperation.RemoveTeamMember => "remove_team_member",
                 AuditLogOperation.RemoveUserGroupMember => "remove_user_group_member",
                 AuditLogOperation.RenameFilterView => "rename_filter_view",
@@ -3207,6 +3246,7 @@ namespace LangSmith
                 AuditLogOperation.UpdateExamples => "update_examples",
                 AuditLogOperation.UpdateExamplesMetadata => "update_examples_metadata",
                 AuditLogOperation.UpdateExperimentViewOverride => "update_experiment_view_override",
+                AuditLogOperation.UpdateFederationRule => "update_federation_rule",
                 AuditLogOperation.UpdateFeedbackConfig => "update_feedback_config",
                 AuditLogOperation.UpdateFeedbackFormula => "update_feedback_formula",
                 AuditLogOperation.UpdateFilterView => "update_filter_view",
@@ -3394,6 +3434,7 @@ namespace LangSmith
                 "create_examples" => AuditLogOperation.CreateExamples,
                 "create_experiment_via_upload" => AuditLogOperation.CreateExperimentViaUpload,
                 "create_experiment_view_override" => AuditLogOperation.CreateExperimentViewOverride,
+                "create_federation_rule" => AuditLogOperation.CreateFederationRule,
                 "create_feedback" => AuditLogOperation.CreateFeedback,
                 "create_feedback_config" => AuditLogOperation.CreateFeedbackConfig,
                 "create_feedback_formula" => AuditLogOperation.CreateFeedbackFormula,
@@ -3515,6 +3556,7 @@ namespace LangSmith
                 "delete_experiment_view_override" => AuditLogOperation.DeleteExperimentViewOverride,
                 "delete_feature_default_model" => AuditLogOperation.DeleteFeatureDefaultModel,
                 "delete_feature_disabled_model" => AuditLogOperation.DeleteFeatureDisabledModel,
+                "delete_federation_rule" => AuditLogOperation.DeleteFederationRule,
                 "delete_feedback_config" => AuditLogOperation.DeleteFeedbackConfig,
                 "delete_feedback_formula" => AuditLogOperation.DeleteFeedbackFormula,
                 "delete_filter_view" => AuditLogOperation.DeleteFilterView,
@@ -3606,6 +3648,8 @@ namespace LangSmith
                 "download_taskset_run_artifacts" => AuditLogOperation.DownloadTasksetRunArtifacts,
                 "enable_agent_environment" => AuditLogOperation.EnableAgentEnvironment,
                 "evaluate_experiment" => AuditLogOperation.EvaluateExperiment,
+                "exchange_agent_auth_outbound_identity_token" => AuditLogOperation.ExchangeAgentAuthOutboundIdentityToken,
+                "exchange_workload_token" => AuditLogOperation.ExchangeWorkloadToken,
                 "execute_custom_code" => AuditLogOperation.ExecuteCustomCode,
                 "export_annotation_queue" => AuditLogOperation.ExportAnnotationQueue,
                 "export_granular_usage_deployments_csv" => AuditLogOperation.ExportGranularUsageDeploymentsCsv,
@@ -3708,6 +3752,7 @@ namespace LangSmith
                 "list_insights_jobs" => AuditLogOperation.ListInsightsJobs,
                 "list_org_members" => AuditLogOperation.ListOrgMembers,
                 "list_org_personal_access_tokens" => AuditLogOperation.ListOrgPersonalAccessTokens,
+                "list_org_resources" => AuditLogOperation.ListOrgResources,
                 "list_org_service_keys" => AuditLogOperation.ListOrgServiceKeys,
                 "list_organization_roles" => AuditLogOperation.ListOrganizationRoles,
                 "list_organizations" => AuditLogOperation.ListOrganizations,
@@ -3737,6 +3782,7 @@ namespace LangSmith
                 "mint_agent_access_token" => AuditLogOperation.MintAgentAccessToken,
                 "mint_self_hosted_license" => AuditLogOperation.MintSelfHostedLicense,
                 "populate_annotation_queue" => AuditLogOperation.PopulateAnnotationQueue,
+                "promote_org_resource" => AuditLogOperation.PromoteOrgResource,
                 "provision_sso_user" => AuditLogOperation.ProvisionSsoUser,
                 "publish_simulation_version" => AuditLogOperation.PublishSimulationVersion,
                 "purchase_prepaid_gateway_provider_credits" => AuditLogOperation.PurchasePrepaidGatewayProviderCredits,
@@ -3785,6 +3831,7 @@ namespace LangSmith
                 "register_sandbox_cluster" => AuditLogOperation.RegisterSandboxCluster,
                 "reinstate_personal_access_token" => AuditLogOperation.ReinstatePersonalAccessToken,
                 "remove_annotation_queue_reviewer" => AuditLogOperation.RemoveAnnotationQueueReviewer,
+                "remove_org_resource" => AuditLogOperation.RemoveOrgResource,
                 "remove_team_member" => AuditLogOperation.RemoveTeamMember,
                 "remove_user_group_member" => AuditLogOperation.RemoveUserGroupMember,
                 "rename_filter_view" => AuditLogOperation.RenameFilterView,
@@ -3873,6 +3920,7 @@ namespace LangSmith
                 "update_examples" => AuditLogOperation.UpdateExamples,
                 "update_examples_metadata" => AuditLogOperation.UpdateExamplesMetadata,
                 "update_experiment_view_override" => AuditLogOperation.UpdateExperimentViewOverride,
+                "update_federation_rule" => AuditLogOperation.UpdateFederationRule,
                 "update_feedback_config" => AuditLogOperation.UpdateFeedbackConfig,
                 "update_feedback_formula" => AuditLogOperation.UpdateFeedbackFormula,
                 "update_filter_view" => AuditLogOperation.UpdateFilterView,

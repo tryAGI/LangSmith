@@ -45,6 +45,19 @@ namespace LangSmith
         public required string GcpProjectId { get; set; }
 
         /// <summary>
+        /// ImageRegistry is an Artifact Registry Docker repository in gcp_project_id<br/>
+        /// that LangSmith copies its images into, for the data plane to pull them<br/>
+        /// from. The customer creates it. With byoiam_enabled, the customer also<br/>
+        /// creates the langsmith-image-mirror service account and gives it<br/>
+        /// roles/artifactregistry.writer on the repository; otherwise LangSmith<br/>
+        /// grants that. LangSmith never deletes images from it. Until a rollout<br/>
+        /// first copies the images, the data plane pulls them from LangSmith's<br/>
+        /// registry. Omit it to always pull from LangSmith's registry.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("image_registry")]
+        public global::LangSmith.DataPlanesDataPlaneImageRegistry? ImageRegistry { get; set; }
+
+        /// <summary>
         /// MTUBytes is the VPC network's MTU, 1300 to 8896, for example 1440 to match<br/>
         /// a peered network or interconnect. Defaults to GCP's 1460.
         /// </summary>
@@ -139,6 +152,16 @@ namespace LangSmith
         /// for it. It cannot change after creation. Omit it for<br/>
         /// &lt;data plane ID&gt;.&lt;LangSmith BYOC zone&gt;.
         /// </param>
+        /// <param name="imageRegistry">
+        /// ImageRegistry is an Artifact Registry Docker repository in gcp_project_id<br/>
+        /// that LangSmith copies its images into, for the data plane to pull them<br/>
+        /// from. The customer creates it. With byoiam_enabled, the customer also<br/>
+        /// creates the langsmith-image-mirror service account and gives it<br/>
+        /// roles/artifactregistry.writer on the repository; otherwise LangSmith<br/>
+        /// grants that. LangSmith never deletes images from it. Until a rollout<br/>
+        /// first copies the images, the data plane pulls them from LangSmith's<br/>
+        /// registry. Omit it to always pull from LangSmith's registry.
+        /// </param>
         /// <param name="mtuBytes">
         /// MTUBytes is the VPC network's MTU, 1300 to 8896, for example 1440 to match<br/>
         /// a peered network or interconnect. Defaults to GCP's 1460.
@@ -161,6 +184,7 @@ namespace LangSmith
             bool? byoiamEnabled,
             string? certificateSecretId,
             string? customHostname,
+            global::LangSmith.DataPlanesDataPlaneImageRegistry? imageRegistry,
             long? mtuBytes,
             bool? publicLoadBalancer,
             bool? sandboxesEnabled)
@@ -169,6 +193,7 @@ namespace LangSmith
             this.CertificateSecretId = certificateSecretId;
             this.CustomHostname = customHostname;
             this.GcpProjectId = gcpProjectId ?? throw new global::System.ArgumentNullException(nameof(gcpProjectId));
+            this.ImageRegistry = imageRegistry;
             this.MtuBytes = mtuBytes;
             this.Name = name ?? throw new global::System.ArgumentNullException(nameof(name));
             this.ProvisionerServiceAccount = provisionerServiceAccount ?? throw new global::System.ArgumentNullException(nameof(provisionerServiceAccount));

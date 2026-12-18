@@ -58,6 +58,24 @@ namespace LangSmith
         public string? AwsRoleArn { get; set; }
 
         /// <summary>
+        /// Google Cloud Workload Identity Federation provider that trusts LangSmith's issuer, as //iam.googleapis.com/projects/&lt;number&gt;/locations/global/workloadIdentityPools/&lt;pool&gt;/providers/&lt;provider&gt;. LangSmith exchanges a token signed as outbound_identity_id for a short-lived Google access token instead of using HMAC keys. The provider must allow the identity's audience. Requires outbound_identity_id, endpoint_url https://storage.googleapis.com, bucket_name and include_bucket_in_prefix=true; not combinable with credentials or aws_role_arn.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("gcp_workload_identity_provider")]
+        public string? GcpWorkloadIdentityProvider { get; set; }
+
+        /// <summary>
+        /// Service account LangSmith impersonates after the workload identity exchange. Omit to use the federated principal's own access.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("gcp_service_account_email")]
+        public string? GcpServiceAccountEmail { get; set; }
+
+        /// <summary>
+        /// Outbound identity of this workspace that LangSmith signs tokens as for gcp_workload_identity_provider. Its subject, ws:&lt;workspace id&gt;:identity:&lt;identity id&gt;, is what the provider's attribute condition and IAM bindings should match. It must not be limited to agents.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("outbound_identity_id")]
+        public global::System.Guid? OutboundIdentityId { get; set; }
+
+        /// <summary>
         /// Additional properties that are not explicitly defined in the schema
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -81,6 +99,15 @@ namespace LangSmith
         /// <param name="awsRoleArn">
         /// AWS IAM role ARN that LangSmith assumes instead of using static credentials.
         /// </param>
+        /// <param name="gcpWorkloadIdentityProvider">
+        /// Google Cloud Workload Identity Federation provider that trusts LangSmith's issuer, as //iam.googleapis.com/projects/&lt;number&gt;/locations/global/workloadIdentityPools/&lt;pool&gt;/providers/&lt;provider&gt;. LangSmith exchanges a token signed as outbound_identity_id for a short-lived Google access token instead of using HMAC keys. The provider must allow the identity's audience. Requires outbound_identity_id, endpoint_url https://storage.googleapis.com, bucket_name and include_bucket_in_prefix=true; not combinable with credentials or aws_role_arn.
+        /// </param>
+        /// <param name="gcpServiceAccountEmail">
+        /// Service account LangSmith impersonates after the workload identity exchange. Omit to use the federated principal's own access.
+        /// </param>
+        /// <param name="outboundIdentityId">
+        /// Outbound identity of this workspace that LangSmith signs tokens as for gcp_workload_identity_provider. Its subject, ws:&lt;workspace id&gt;:identity:&lt;identity id&gt;, is what the provider's attribute condition and IAM bindings should match. It must not be limited to agents.
+        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
@@ -92,7 +119,10 @@ namespace LangSmith
             object? s3AdditionalKwargs,
             global::LangSmith.BotocoreS3Config? configKwargsS3,
             bool? includeBucketInPrefix,
-            string? awsRoleArn)
+            string? awsRoleArn,
+            string? gcpWorkloadIdentityProvider,
+            string? gcpServiceAccountEmail,
+            global::System.Guid? outboundIdentityId)
         {
             this.EndpointUrl = endpointUrl;
             this.Prefix = prefix;
@@ -102,6 +132,9 @@ namespace LangSmith
             this.ConfigKwargsS3 = configKwargsS3;
             this.IncludeBucketInPrefix = includeBucketInPrefix;
             this.AwsRoleArn = awsRoleArn;
+            this.GcpWorkloadIdentityProvider = gcpWorkloadIdentityProvider;
+            this.GcpServiceAccountEmail = gcpServiceAccountEmail;
+            this.OutboundIdentityId = outboundIdentityId;
         }
 
         /// <summary>

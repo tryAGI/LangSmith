@@ -26,8 +26,8 @@ namespace LangSmith
 
         /// <summary>
         /// `filter` narrows which threads are returned, using a LangSmith filter expression evaluated against each thread's root run.<br/>
-        /// For example: has(tags, "production") or eq(status, "error").<br/>
-        /// See https://docs.langchain.com/langsmith/trace-query-syntax#filter-query-language for syntax.
+        /// For example: tags:production or status:error.<br/>
+        /// See https://docs.langchain.com/langsmith/filter-traces#query-syntax for syntax.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("filter")]
         public string? Filter { get; set; }
@@ -70,10 +70,10 @@ namespace LangSmith
         /// <summary>
         /// `thread_filter` narrows results using a LangSmith filter expression evaluated against each complete thread summary.<br/>
         /// Self-hosted deployments require LangSmith v0.17 or later; unsupported deployments return 501.<br/>
-        /// See https://docs.langchain.com/langsmith/trace-query-syntax#filter-query-language for syntax.<br/>
-        /// Example: gte(turn_count, 3)
+        /// See https://docs.langchain.com/langsmith/filter-traces#query-syntax for syntax.<br/>
+        /// Example: turn_count:&gt;=3
         /// </summary>
-        /// <example>gte(turn_count, 3)</example>
+        /// <example>turn_count:&gt;=3</example>
         [global::System.Text.Json.Serialization.JsonPropertyName("thread_filter")]
         public string? ThreadFilter { get; set; }
 
@@ -81,20 +81,20 @@ namespace LangSmith
         /// `trace_filter` narrows results to threads containing at least one trace whose root run matches this LangSmith filter expression.<br/>
         /// Trace-level aggregate fields are evaluated using the complete trace summary.<br/>
         /// Self-hosted deployments require LangSmith v0.17 or later; unsupported deployments return 501.<br/>
-        /// See https://docs.langchain.com/langsmith/trace-query-syntax#filter-query-language for syntax.<br/>
-        /// Example: eq(status, "error")
+        /// See https://docs.langchain.com/langsmith/filter-traces#query-syntax for syntax.<br/>
+        /// Example: status:error
         /// </summary>
-        /// <example>eq(status, "error")</example>
+        /// <example>status:error</example>
         [global::System.Text.Json.Serialization.JsonPropertyName("trace_filter")]
         public string? TraceFilter { get; set; }
 
         /// <summary>
         /// `tree_filter` narrows results to threads containing at least one trace with a matching run anywhere in its run tree.<br/>
         /// Self-hosted deployments require LangSmith v0.17 or later; unsupported deployments return 501.<br/>
-        /// See https://docs.langchain.com/langsmith/trace-query-syntax#filter-query-language for syntax.<br/>
-        /// Example: has(tags, "production")
+        /// See https://docs.langchain.com/langsmith/filter-traces#query-syntax for syntax.<br/>
+        /// Example: tags:production
         /// </summary>
-        /// <example>has(tags, "production")</example>
+        /// <example>tags:production</example>
         [global::System.Text.Json.Serialization.JsonPropertyName("tree_filter")]
         public string? TreeFilter { get; set; }
 
@@ -118,8 +118,8 @@ namespace LangSmith
         /// </param>
         /// <param name="filter">
         /// `filter` narrows which threads are returned, using a LangSmith filter expression evaluated against each thread's root run.<br/>
-        /// For example: has(tags, "production") or eq(status, "error").<br/>
-        /// See https://docs.langchain.com/langsmith/trace-query-syntax#filter-query-language for syntax.
+        /// For example: tags:production or status:error.<br/>
+        /// See https://docs.langchain.com/langsmith/filter-traces#query-syntax for syntax.
         /// </param>
         /// <param name="maxStartTime">
         /// `max_start_time` is the exclusive upper bound on thread activity (RFC3339 date-time). Defaults to now (UTC) when omitted.
@@ -142,21 +142,21 @@ namespace LangSmith
         /// <param name="threadFilter">
         /// `thread_filter` narrows results using a LangSmith filter expression evaluated against each complete thread summary.<br/>
         /// Self-hosted deployments require LangSmith v0.17 or later; unsupported deployments return 501.<br/>
-        /// See https://docs.langchain.com/langsmith/trace-query-syntax#filter-query-language for syntax.<br/>
-        /// Example: gte(turn_count, 3)
+        /// See https://docs.langchain.com/langsmith/filter-traces#query-syntax for syntax.<br/>
+        /// Example: turn_count:&gt;=3
         /// </param>
         /// <param name="traceFilter">
         /// `trace_filter` narrows results to threads containing at least one trace whose root run matches this LangSmith filter expression.<br/>
         /// Trace-level aggregate fields are evaluated using the complete trace summary.<br/>
         /// Self-hosted deployments require LangSmith v0.17 or later; unsupported deployments return 501.<br/>
-        /// See https://docs.langchain.com/langsmith/trace-query-syntax#filter-query-language for syntax.<br/>
-        /// Example: eq(status, "error")
+        /// See https://docs.langchain.com/langsmith/filter-traces#query-syntax for syntax.<br/>
+        /// Example: status:error
         /// </param>
         /// <param name="treeFilter">
         /// `tree_filter` narrows results to threads containing at least one trace with a matching run anywhere in its run tree.<br/>
         /// Self-hosted deployments require LangSmith v0.17 or later; unsupported deployments return 501.<br/>
-        /// See https://docs.langchain.com/langsmith/trace-query-syntax#filter-query-language for syntax.<br/>
-        /// Example: has(tags, "production")
+        /// See https://docs.langchain.com/langsmith/filter-traces#query-syntax for syntax.<br/>
+        /// Example: tags:production
         /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]

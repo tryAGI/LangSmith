@@ -39,7 +39,7 @@ namespace LangSmith
         public global::System.Collections.Generic.IList<global::LangSmith.SandboxesDownloadURLPayloadCspSourceBundle>? CspSourceBundles { get; set; }
 
         /// <summary>
-        /// ExpiresInSeconds is optional; a link with no expiry never expires.
+        /// ExpiresInSeconds is optional; omitted, the link works for as long as the sandbox exists.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("expires_in_seconds")]
         public int? ExpiresInSeconds { get; set; }
@@ -73,7 +73,7 @@ namespace LangSmith
         /// CSPSourceBundles allow the served file to fetch from named third-party origins; omit to send no fetch directive.
         /// </param>
         /// <param name="expiresInSeconds">
-        /// ExpiresInSeconds is optional; a link with no expiry never expires.
+        /// ExpiresInSeconds is optional; omitted, the link works for as long as the sandbox exists.
         /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]

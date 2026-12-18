@@ -58,25 +58,25 @@ namespace LangSmith
 
         /// <summary>
         /// `thread_filter` narrows eligible threads using a LangSmith filter expression evaluated against the complete thread summary.<br/>
-        /// Example: gte(turn_count, 3)
+        /// Example: turn_count:&gt;=3
         /// </summary>
-        /// <example>gte(turn_count, 3)</example>
+        /// <example>turn_count:&gt;=3</example>
         [global::System.Text.Json.Serialization.JsonPropertyName("thread_filter")]
         public string? ThreadFilter { get; set; }
 
         /// <summary>
         /// `trace_filter` narrows eligible threads to those containing a trace whose root run matches this LangSmith filter expression.<br/>
-        /// Example: eq(status, "error")
+        /// Example: status:error
         /// </summary>
-        /// <example>eq(status, "error")</example>
+        /// <example>status:error</example>
         [global::System.Text.Json.Serialization.JsonPropertyName("trace_filter")]
         public string? TraceFilter { get; set; }
 
         /// <summary>
         /// `tree_filter` narrows eligible threads to those containing a matching run anywhere in a trace tree.<br/>
-        /// Example: has(tags, "production")
+        /// Example: tags:production
         /// </summary>
-        /// <example>has(tags, "production")</example>
+        /// <example>tags:production</example>
         [global::System.Text.Json.Serialization.JsonPropertyName("tree_filter")]
         public string? TreeFilter { get; set; }
 
@@ -116,15 +116,15 @@ namespace LangSmith
         /// </param>
         /// <param name="threadFilter">
         /// `thread_filter` narrows eligible threads using a LangSmith filter expression evaluated against the complete thread summary.<br/>
-        /// Example: gte(turn_count, 3)
+        /// Example: turn_count:&gt;=3
         /// </param>
         /// <param name="traceFilter">
         /// `trace_filter` narrows eligible threads to those containing a trace whose root run matches this LangSmith filter expression.<br/>
-        /// Example: eq(status, "error")
+        /// Example: status:error
         /// </param>
         /// <param name="treeFilter">
         /// `tree_filter` narrows eligible threads to those containing a matching run anywhere in a trace tree.<br/>
-        /// Example: has(tags, "production")
+        /// Example: tags:production
         /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]

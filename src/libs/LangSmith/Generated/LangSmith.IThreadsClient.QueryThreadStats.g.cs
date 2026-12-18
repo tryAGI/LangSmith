@@ -9,6 +9,8 @@ namespace LangSmith
         /// GET with body payload — no resources created. Returns aggregate statistics for threads in a tracing project.<br/>
         /// The response includes the thread counts, run counts, latency percentiles, rates, token totals, and cost totals requested in `select`.<br/>
         /// Set `stride` to return the statistics as a time series in `buckets`.<br/>
+        /// Use `trace_filter` with v2 syntax. For example, `status:error` matches traces whose root run has an error.<br/>
+        /// **Self-hosted LangSmith.** If your deployment uses the legacy query backend, use [legacy function-style filters](https://docs.langchain.com/langsmith/trace-query-syntax#filter-query-language) in the `filter` field. The equivalent filter is `eq(status, "error")`.<br/>
         /// Self-hosted deployments require LangSmith `v0.17` or later.
         /// </summary>
         /// <param name="request"></param>
@@ -25,6 +27,8 @@ namespace LangSmith
         /// GET with body payload — no resources created. Returns aggregate statistics for threads in a tracing project.<br/>
         /// The response includes the thread counts, run counts, latency percentiles, rates, token totals, and cost totals requested in `select`.<br/>
         /// Set `stride` to return the statistics as a time series in `buckets`.<br/>
+        /// Use `trace_filter` with v2 syntax. For example, `status:error` matches traces whose root run has an error.<br/>
+        /// **Self-hosted LangSmith.** If your deployment uses the legacy query backend, use [legacy function-style filters](https://docs.langchain.com/langsmith/trace-query-syntax#filter-query-language) in the `filter` field. The equivalent filter is `eq(status, "error")`.<br/>
         /// Self-hosted deployments require LangSmith `v0.17` or later.
         /// </summary>
         /// <param name="request"></param>
@@ -41,6 +45,8 @@ namespace LangSmith
         /// GET with body payload — no resources created. Returns aggregate statistics for threads in a tracing project.<br/>
         /// The response includes the thread counts, run counts, latency percentiles, rates, token totals, and cost totals requested in `select`.<br/>
         /// Set `stride` to return the statistics as a time series in `buckets`.<br/>
+        /// Use `trace_filter` with v2 syntax. For example, `status:error` matches traces whose root run has an error.<br/>
+        /// **Self-hosted LangSmith.** If your deployment uses the legacy query backend, use [legacy function-style filters](https://docs.langchain.com/langsmith/trace-query-syntax#filter-query-language) in the `filter` field. The equivalent filter is `eq(status, "error")`.<br/>
         /// Self-hosted deployments require LangSmith `v0.17` or later.
         /// </summary>
         /// <param name="filter">
@@ -70,15 +76,15 @@ namespace LangSmith
         /// </param>
         /// <param name="threadFilter">
         /// `thread_filter` narrows eligible threads using a LangSmith filter expression evaluated against the complete thread summary.<br/>
-        /// Example: gte(turn_count, 3)
+        /// Example: turn_count:&gt;=3
         /// </param>
         /// <param name="traceFilter">
         /// `trace_filter` narrows eligible threads to those containing a trace whose root run matches this LangSmith filter expression.<br/>
-        /// Example: eq(status, "error")
+        /// Example: status:error
         /// </param>
         /// <param name="treeFilter">
         /// `tree_filter` narrows eligible threads to those containing a matching run anywhere in a trace tree.<br/>
-        /// Example: has(tags, "production")
+        /// Example: tags:production
         /// </param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>

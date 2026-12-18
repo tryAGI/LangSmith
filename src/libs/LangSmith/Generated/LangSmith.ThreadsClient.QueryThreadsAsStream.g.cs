@@ -55,8 +55,8 @@ namespace LangSmith
         /// Query Threads<br/>
         /// GET with body payload — no resources created. Returns the threads in a tracing project matching the query passed as the request payload.<br/>
         /// Results are filtered by the given time range and optional filters, with cursor-based pagination.<br/>
-        /// On deployments that support v2 filter syntax, use `trace_filter` to require a matching trace in the thread. It evaluates root-run fields (for example, `status:error`) and supported trace-wide aggregates. For example, `total_tokens:&gt;100` uses the token total for that trace, not just its root run. Use `tree_filter` (for example, `run_type:tool`) to require a matching run anywhere in the thread. These filters can match in different traces within the same thread. Use `thread_filter` for conditions on the complete thread summary, such as `turn_count:&gt;2`. All supplied filters must match.<br/>
-        /// On deployments that route queries to the legacy backend, v2 filter expressions return HTTP 501. Use [legacy function-style filters](https://docs.langchain.com/langsmith/trace-query-syntax#filter-query-language) instead and omit `trace_filter`, `tree_filter`, and `thread_filter`.<br/>
+        /// Use `trace_filter` to require a matching trace in the thread. It evaluates root-run fields (for example, `status:error`) and supported trace-wide aggregates. For example, `total_tokens:&gt;100` uses the token total for that trace, not just its root run. Use `tree_filter` (for example, `run_type:tool`) to require a matching run anywhere in the thread. These filters can match in different traces within the same thread. Use `thread_filter` for conditions on the complete thread summary, such as `turn_count:&gt;2`. All supplied filters must match.<br/>
+        /// **Self-hosted LangSmith.** If your deployment uses the legacy query backend, use [legacy function-style filters](https://docs.langchain.com/langsmith/trace-query-syntax#filter-query-language) in `filter` and omit `trace_filter`, `tree_filter`, and `thread_filter`. V2 filters return HTTP 501 on these deployments.<br/>
         /// `ai_search` cannot be combined with `sem_filter`. With full AI search enabled, `ai_search` translates natural language into query filters and time bounds and cannot be combined with explicit filter expressions. Otherwise, `ai_search` retains legacy semantic-only behavior. Use `sem_filter` for semantic-only matching combined with structured filters. AI search requires organization consent.<br/>
         /// When semantic matching is needed, `Accept: text/event-stream` is required; requests without it return 406. AI search is unavailable on deployments that route queries to the v1 backend and returns 501 there.<br/>
         /// Self-hosted deployments require LangSmith `v0.16` or later.
@@ -602,8 +602,8 @@ namespace LangSmith
         /// Query Threads<br/>
         /// GET with body payload — no resources created. Returns the threads in a tracing project matching the query passed as the request payload.<br/>
         /// Results are filtered by the given time range and optional filters, with cursor-based pagination.<br/>
-        /// On deployments that support v2 filter syntax, use `trace_filter` to require a matching trace in the thread. It evaluates root-run fields (for example, `status:error`) and supported trace-wide aggregates. For example, `total_tokens:&gt;100` uses the token total for that trace, not just its root run. Use `tree_filter` (for example, `run_type:tool`) to require a matching run anywhere in the thread. These filters can match in different traces within the same thread. Use `thread_filter` for conditions on the complete thread summary, such as `turn_count:&gt;2`. All supplied filters must match.<br/>
-        /// On deployments that route queries to the legacy backend, v2 filter expressions return HTTP 501. Use [legacy function-style filters](https://docs.langchain.com/langsmith/trace-query-syntax#filter-query-language) instead and omit `trace_filter`, `tree_filter`, and `thread_filter`.<br/>
+        /// Use `trace_filter` to require a matching trace in the thread. It evaluates root-run fields (for example, `status:error`) and supported trace-wide aggregates. For example, `total_tokens:&gt;100` uses the token total for that trace, not just its root run. Use `tree_filter` (for example, `run_type:tool`) to require a matching run anywhere in the thread. These filters can match in different traces within the same thread. Use `thread_filter` for conditions on the complete thread summary, such as `turn_count:&gt;2`. All supplied filters must match.<br/>
+        /// **Self-hosted LangSmith.** If your deployment uses the legacy query backend, use [legacy function-style filters](https://docs.langchain.com/langsmith/trace-query-syntax#filter-query-language) in `filter` and omit `trace_filter`, `tree_filter`, and `thread_filter`. V2 filters return HTTP 501 on these deployments.<br/>
         /// `ai_search` cannot be combined with `sem_filter`. With full AI search enabled, `ai_search` translates natural language into query filters and time bounds and cannot be combined with explicit filter expressions. Otherwise, `ai_search` retains legacy semantic-only behavior. Use `sem_filter` for semantic-only matching combined with structured filters. AI search requires organization consent.<br/>
         /// When semantic matching is needed, `Accept: text/event-stream` is required; requests without it return 406. AI search is unavailable on deployments that route queries to the v1 backend and returns 501 there.<br/>
         /// Self-hosted deployments require LangSmith `v0.16` or later.
@@ -620,8 +620,8 @@ namespace LangSmith
         /// </param>
         /// <param name="filter">
         /// `filter` narrows which threads are returned, using a LangSmith filter expression evaluated against each thread's root run.<br/>
-        /// For example: has(tags, "production") or eq(status, "error").<br/>
-        /// See https://docs.langchain.com/langsmith/trace-query-syntax#filter-query-language for syntax.
+        /// For example: tags:production or status:error.<br/>
+        /// See https://docs.langchain.com/langsmith/filter-traces#query-syntax for syntax.
         /// </param>
         /// <param name="maxStartTime">
         /// `max_start_time` is the exclusive upper bound on thread activity (RFC3339 date-time). Defaults to now (UTC) when omitted.
@@ -644,21 +644,21 @@ namespace LangSmith
         /// <param name="threadFilter">
         /// `thread_filter` narrows results using a LangSmith filter expression evaluated against each complete thread summary.<br/>
         /// Self-hosted deployments require LangSmith v0.17 or later; unsupported deployments return 501.<br/>
-        /// See https://docs.langchain.com/langsmith/trace-query-syntax#filter-query-language for syntax.<br/>
-        /// Example: gte(turn_count, 3)
+        /// See https://docs.langchain.com/langsmith/filter-traces#query-syntax for syntax.<br/>
+        /// Example: turn_count:&gt;=3
         /// </param>
         /// <param name="traceFilter">
         /// `trace_filter` narrows results to threads containing at least one trace whose root run matches this LangSmith filter expression.<br/>
         /// Trace-level aggregate fields are evaluated using the complete trace summary.<br/>
         /// Self-hosted deployments require LangSmith v0.17 or later; unsupported deployments return 501.<br/>
-        /// See https://docs.langchain.com/langsmith/trace-query-syntax#filter-query-language for syntax.<br/>
-        /// Example: eq(status, "error")
+        /// See https://docs.langchain.com/langsmith/filter-traces#query-syntax for syntax.<br/>
+        /// Example: status:error
         /// </param>
         /// <param name="treeFilter">
         /// `tree_filter` narrows results to threads containing at least one trace with a matching run anywhere in its run tree.<br/>
         /// Self-hosted deployments require LangSmith v0.17 or later; unsupported deployments return 501.<br/>
-        /// See https://docs.langchain.com/langsmith/trace-query-syntax#filter-query-language for syntax.<br/>
-        /// Example: has(tags, "production")
+        /// See https://docs.langchain.com/langsmith/filter-traces#query-syntax for syntax.<br/>
+        /// Example: tags:production
         /// </param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>

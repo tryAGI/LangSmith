@@ -44,9 +44,9 @@ namespace LangSmith
         /// </param>
         /// <param name="filter">
         /// Filter narrows which completed root runs count toward a user, using a LangSmith filter expression evaluated<br/>
-        /// against each root run; users with no matching root run are not returned. For example: eq(status, "error").<br/>
-        /// See https://docs.langchain.com/langsmith/trace-query-syntax#filter-query-language for syntax.<br/>
-        /// Example: eq(status, "error")
+        /// against each root run; users with no matching root run are not returned. For example: status:error.<br/>
+        /// See https://docs.langchain.com/langsmith/filter-traces#query-syntax for syntax.<br/>
+        /// Example: status:error
         /// </param>
         /// <param name="maxStartTime">
         /// MaxStartTime is an exclusive upper bound on root start time; defaults to the current time on the first page. Continuation preserves the original window.

@@ -59,8 +59,8 @@ namespace LangSmith
         /// Returns a paginated list of traces (root runs) for a single tracing project. Each item carries the trace's root run plus optional trace-wide aggregates (`total_tokens`, `total_cost`, `first_token_time`) under `trace_aggregates`, so clients never have to merge by `trace_id`.<br/>
         /// Traces are scanned within a `start_time` window: `min_start_time` defaults to 24 hours before the request, `max_start_time` defaults to the request time. Set either explicitly to widen or narrow the window.<br/>
         /// Supports filters (`trace_filter`, `tree_filter`), cursor pagination (`cursor`), and field projection (`selects`).<br/>
-        /// Use `trace_filter` to match root-run fields and supported trace-wide aggregates. For example, `total_tokens:&gt;100` uses the token total for the entire trace, not just the root run. Use `tree_filter` to require a matching run anywhere in the trace, including the root. If you supply both, both must match. On deployments that support v2 filter syntax, for example, use `status:error` in `trace_filter` and `run_type:tool` in `tree_filter` to find failed traces that contain a tool run.<br/>
-        /// On deployments that route queries to the legacy backend, v2 filter expressions return HTTP 501. Use [legacy function-style filters](https://docs.langchain.com/langsmith/trace-query-syntax#filter-query-language) instead.<br/>
+        /// Use `trace_filter` to match root-run fields and supported trace-wide aggregates. For example, `total_tokens:&gt;100` uses the token total for the entire trace, not just the root run. Use `tree_filter` to require a matching run anywhere in the trace, including the root. If you supply both, both must match. For example, use `status:error` in `trace_filter` and `run_type:tool` in `tree_filter` to find failed traces that contain a tool run.<br/>
+        /// **Self-hosted LangSmith.** If your deployment uses the legacy query backend, use [legacy function-style filters](https://docs.langchain.com/langsmith/trace-query-syntax#filter-query-language). V2 filters return HTTP 501 on these deployments.<br/>
         /// `ai_search` cannot be combined with `sem_filter`. With full AI search enabled, `ai_search` translates natural language into query filters and time bounds and cannot be combined with explicit filter expressions. Otherwise, `ai_search` retains legacy semantic-only behavior. Use `sem_filter` for semantic-only matching combined with structured filters. AI search requires organization consent.<br/>
         /// When semantic matching is needed, `Accept: text/event-stream` is required; requests without it return 406. AI search is unavailable on deployments that route queries to the v1 backend and returns 501 there.<br/>
         /// Self-hosted deployments require LangSmith `v0.16` or later.
@@ -801,8 +801,8 @@ namespace LangSmith
         /// Returns a paginated list of traces (root runs) for a single tracing project. Each item carries the trace's root run plus optional trace-wide aggregates (`total_tokens`, `total_cost`, `first_token_time`) under `trace_aggregates`, so clients never have to merge by `trace_id`.<br/>
         /// Traces are scanned within a `start_time` window: `min_start_time` defaults to 24 hours before the request, `max_start_time` defaults to the request time. Set either explicitly to widen or narrow the window.<br/>
         /// Supports filters (`trace_filter`, `tree_filter`), cursor pagination (`cursor`), and field projection (`selects`).<br/>
-        /// Use `trace_filter` to match root-run fields and supported trace-wide aggregates. For example, `total_tokens:&gt;100` uses the token total for the entire trace, not just the root run. Use `tree_filter` to require a matching run anywhere in the trace, including the root. If you supply both, both must match. On deployments that support v2 filter syntax, for example, use `status:error` in `trace_filter` and `run_type:tool` in `tree_filter` to find failed traces that contain a tool run.<br/>
-        /// On deployments that route queries to the legacy backend, v2 filter expressions return HTTP 501. Use [legacy function-style filters](https://docs.langchain.com/langsmith/trace-query-syntax#filter-query-language) instead.<br/>
+        /// Use `trace_filter` to match root-run fields and supported trace-wide aggregates. For example, `total_tokens:&gt;100` uses the token total for the entire trace, not just the root run. Use `tree_filter` to require a matching run anywhere in the trace, including the root. If you supply both, both must match. For example, use `status:error` in `trace_filter` and `run_type:tool` in `tree_filter` to find failed traces that contain a tool run.<br/>
+        /// **Self-hosted LangSmith.** If your deployment uses the legacy query backend, use [legacy function-style filters](https://docs.langchain.com/langsmith/trace-query-syntax#filter-query-language). V2 filters return HTTP 501 on these deployments.<br/>
         /// `ai_search` cannot be combined with `sem_filter`. With full AI search enabled, `ai_search` translates natural language into query filters and time bounds and cannot be combined with explicit filter expressions. Otherwise, `ai_search` retains legacy semantic-only behavior. Use `sem_filter` for semantic-only matching combined with structured filters. AI search requires organization consent.<br/>
         /// When semantic matching is needed, `Accept: text/event-stream` is required; requests without it return 406. AI search is unavailable on deployments that route queries to the v1 backend and returns 501 there.<br/>
         /// Self-hosted deployments require LangSmith `v0.16` or later.
@@ -819,7 +819,7 @@ namespace LangSmith
         /// `cursor` is the opaque string returned in a previous response's `next_cursor`.
         /// </param>
         /// <param name="maxFeedbackModifiedAt">
-        /// `max_feedback_modified_at` is the exclusive upper bound (RFC3339) on feedback `modified_at`, applied to the feedback conditions in `trace_filter` or `tree_filter` (for example eq(feedback_key, "correctness")).<br/>
+        /// `max_feedback_modified_at` is the exclusive upper bound (RFC3339) on feedback `modified_at`, applied to the feedback conditions in `trace_filter` or `tree_filter` (for example feedback.correctness:*).<br/>
         /// Requires at least one feedback condition. Root runs must still fall within the `start_time` window.<br/>
         /// Example: 2024-12-31T23:59:59Z
         /// </param>
@@ -828,7 +828,7 @@ namespace LangSmith
         /// Example: 2024-12-31T23:59:59Z
         /// </param>
         /// <param name="minFeedbackModifiedAt">
-        /// `min_feedback_modified_at` is the inclusive lower bound (RFC3339) on feedback `modified_at`, applied to the feedback conditions in `trace_filter` or `tree_filter` (for example eq(feedback_key, "correctness")).<br/>
+        /// `min_feedback_modified_at` is the inclusive lower bound (RFC3339) on feedback `modified_at`, applied to the feedback conditions in `trace_filter` or `tree_filter` (for example feedback.correctness:*).<br/>
         /// Requires at least one feedback condition. Root runs must still fall within the `start_time` window.<br/>
         /// Example: 2024-01-01T00:00:00Z
         /// </param>
@@ -854,15 +854,15 @@ namespace LangSmith
         /// </param>
         /// <param name="traceFilter">
         /// `trace_filter` narrows results to traces whose root run matches this LangSmith filter expression. This filter targets root runs only — `is_root = true` is implied.<br/>
-        /// See https://docs.langchain.com/langsmith/trace-query-syntax#filter-query-language for syntax.<br/>
-        /// Example: eq(status, "error")
+        /// See https://docs.langchain.com/langsmith/filter-traces#query-syntax for syntax.<br/>
+        /// Example: status:error
         /// </param>
         /// <param name="traceIds">
         /// `trace_ids` is an optional fast-path restriction to a known set of trace UUIDs. Equivalent in result to including each UUID in a `trace_filter`, but more efficient at scale.
         /// </param>
         /// <param name="treeFilter">
         /// `tree_filter` narrows results to traces containing at least one run anywhere in the run tree (root or descendant) that matches this LangSmith filter expression.<br/>
-        /// Example: has(tags, "production")
+        /// Example: tags:production
         /// </param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>

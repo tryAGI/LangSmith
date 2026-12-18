@@ -25,7 +25,7 @@ namespace LangSmith
         public string? Cursor { get; set; }
 
         /// <summary>
-        /// `max_feedback_modified_at` is the exclusive upper bound (RFC3339) on feedback `modified_at`, applied to the feedback conditions in `trace_filter` or `tree_filter` (for example eq(feedback_key, "correctness")).<br/>
+        /// `max_feedback_modified_at` is the exclusive upper bound (RFC3339) on feedback `modified_at`, applied to the feedback conditions in `trace_filter` or `tree_filter` (for example feedback.correctness:*).<br/>
         /// Requires at least one feedback condition. Root runs must still fall within the `start_time` window.<br/>
         /// Example: 2024-12-31T23:59:59Z
         /// </summary>
@@ -42,7 +42,7 @@ namespace LangSmith
         public global::System.DateTime? MaxStartTime { get; set; }
 
         /// <summary>
-        /// `min_feedback_modified_at` is the inclusive lower bound (RFC3339) on feedback `modified_at`, applied to the feedback conditions in `trace_filter` or `tree_filter` (for example eq(feedback_key, "correctness")).<br/>
+        /// `min_feedback_modified_at` is the inclusive lower bound (RFC3339) on feedback `modified_at`, applied to the feedback conditions in `trace_filter` or `tree_filter` (for example feedback.correctness:*).<br/>
         /// Requires at least one feedback condition. Root runs must still fall within the `start_time` window.<br/>
         /// Example: 2024-01-01T00:00:00Z
         /// </summary>
@@ -91,10 +91,10 @@ namespace LangSmith
 
         /// <summary>
         /// `trace_filter` narrows results to traces whose root run matches this LangSmith filter expression. This filter targets root runs only — `is_root = true` is implied.<br/>
-        /// See https://docs.langchain.com/langsmith/trace-query-syntax#filter-query-language for syntax.<br/>
-        /// Example: eq(status, "error")
+        /// See https://docs.langchain.com/langsmith/filter-traces#query-syntax for syntax.<br/>
+        /// Example: status:error
         /// </summary>
-        /// <example>eq(status, "error")</example>
+        /// <example>status:error</example>
         [global::System.Text.Json.Serialization.JsonPropertyName("trace_filter")]
         public string? TraceFilter { get; set; }
 
@@ -106,9 +106,9 @@ namespace LangSmith
 
         /// <summary>
         /// `tree_filter` narrows results to traces containing at least one run anywhere in the run tree (root or descendant) that matches this LangSmith filter expression.<br/>
-        /// Example: has(tags, "production")
+        /// Example: tags:production
         /// </summary>
-        /// <example>has(tags, "production")</example>
+        /// <example>tags:production</example>
         [global::System.Text.Json.Serialization.JsonPropertyName("tree_filter")]
         public string? TreeFilter { get; set; }
 
@@ -131,7 +131,7 @@ namespace LangSmith
         /// `cursor` is the opaque string returned in a previous response's `next_cursor`.
         /// </param>
         /// <param name="maxFeedbackModifiedAt">
-        /// `max_feedback_modified_at` is the exclusive upper bound (RFC3339) on feedback `modified_at`, applied to the feedback conditions in `trace_filter` or `tree_filter` (for example eq(feedback_key, "correctness")).<br/>
+        /// `max_feedback_modified_at` is the exclusive upper bound (RFC3339) on feedback `modified_at`, applied to the feedback conditions in `trace_filter` or `tree_filter` (for example feedback.correctness:*).<br/>
         /// Requires at least one feedback condition. Root runs must still fall within the `start_time` window.<br/>
         /// Example: 2024-12-31T23:59:59Z
         /// </param>
@@ -140,7 +140,7 @@ namespace LangSmith
         /// Example: 2024-12-31T23:59:59Z
         /// </param>
         /// <param name="minFeedbackModifiedAt">
-        /// `min_feedback_modified_at` is the inclusive lower bound (RFC3339) on feedback `modified_at`, applied to the feedback conditions in `trace_filter` or `tree_filter` (for example eq(feedback_key, "correctness")).<br/>
+        /// `min_feedback_modified_at` is the inclusive lower bound (RFC3339) on feedback `modified_at`, applied to the feedback conditions in `trace_filter` or `tree_filter` (for example feedback.correctness:*).<br/>
         /// Requires at least one feedback condition. Root runs must still fall within the `start_time` window.<br/>
         /// Example: 2024-01-01T00:00:00Z
         /// </param>
@@ -166,15 +166,15 @@ namespace LangSmith
         /// </param>
         /// <param name="traceFilter">
         /// `trace_filter` narrows results to traces whose root run matches this LangSmith filter expression. This filter targets root runs only — `is_root = true` is implied.<br/>
-        /// See https://docs.langchain.com/langsmith/trace-query-syntax#filter-query-language for syntax.<br/>
-        /// Example: eq(status, "error")
+        /// See https://docs.langchain.com/langsmith/filter-traces#query-syntax for syntax.<br/>
+        /// Example: status:error
         /// </param>
         /// <param name="traceIds">
         /// `trace_ids` is an optional fast-path restriction to a known set of trace UUIDs. Equivalent in result to including each UUID in a `trace_filter`, but more efficient at scale.
         /// </param>
         /// <param name="treeFilter">
         /// `tree_filter` narrows results to traces containing at least one run anywhere in the run tree (root or descendant) that matches this LangSmith filter expression.<br/>
-        /// Example: has(tags, "production")
+        /// Example: tags:production
         /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]

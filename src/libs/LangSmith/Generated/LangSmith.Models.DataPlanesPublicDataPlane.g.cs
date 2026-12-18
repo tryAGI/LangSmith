@@ -45,6 +45,12 @@ namespace LangSmith
         public string? Id { get; set; }
 
         /// <summary>
+        /// ImageRegistry is the customer's repository a GCP data plane pulls LangSmith's images from. Omitted when it pulls them from LangSmith's registry.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("image_registry")]
+        public global::LangSmith.DataPlanesDataPlaneImageRegistry? ImageRegistry { get; set; }
+
+        /// <summary>
         ///
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("ingress")]
@@ -120,6 +126,9 @@ namespace LangSmith
         /// <param name="firewall"></param>
         /// <param name="fleetOidc"></param>
         /// <param name="id"></param>
+        /// <param name="imageRegistry">
+        /// ImageRegistry is the customer's repository a GCP data plane pulls LangSmith's images from. Omitted when it pulls them from LangSmith's registry.
+        /// </param>
         /// <param name="ingress"></param>
         /// <param name="maintenanceWindow"></param>
         /// <param name="name"></param>
@@ -142,6 +151,7 @@ namespace LangSmith
             global::LangSmith.DataPlanesDataPlaneFirewallSettings? firewall,
             global::LangSmith.DataPlanesDataPlaneFleetOIDCSettings? fleetOidc,
             string? id,
+            global::LangSmith.DataPlanesDataPlaneImageRegistry? imageRegistry,
             global::LangSmith.DataPlanesDataPlaneIngressSettings? ingress,
             string? maintenanceWindow,
             string? name,
@@ -159,6 +169,7 @@ namespace LangSmith
             this.Firewall = firewall;
             this.FleetOidc = fleetOidc;
             this.Id = id;
+            this.ImageRegistry = imageRegistry;
             this.Ingress = ingress;
             this.MaintenanceWindow = maintenanceWindow;
             this.Name = name;
