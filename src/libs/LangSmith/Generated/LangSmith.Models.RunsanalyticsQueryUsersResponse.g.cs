@@ -20,14 +20,14 @@ namespace LangSmith
         public required bool IsPartial { get; set; }
 
         /// <summary>
-        ///
+        /// Users on this page, most recently active first.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("items")]
         [global::System.Text.Json.Serialization.JsonRequired]
         public required global::System.Collections.Generic.IList<global::LangSmith.RunsanalyticsProjectUser> Items { get; set; }
 
         /// <summary>
-        ///
+        /// Cursor for the next page, or null when there are no more users.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("next_cursor")]
         public string? NextCursor { get; set; }
@@ -48,8 +48,12 @@ namespace LangSmith
         /// Available statistics for returned users cover the entire requested window.<br/>
         /// Missing statistics are indicated by each user's stats_status, not is_partial.
         /// </param>
-        /// <param name="items"></param>
-        /// <param name="nextCursor"></param>
+        /// <param name="items">
+        /// Users on this page, most recently active first.
+        /// </param>
+        /// <param name="nextCursor">
+        /// Cursor for the next page, or null when there are no more users.
+        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif

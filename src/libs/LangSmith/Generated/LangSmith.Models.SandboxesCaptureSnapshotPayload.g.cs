@@ -86,6 +86,14 @@ namespace LangSmith
         public global::LangSmith.SandboxapiRunConfig? RunConfig { get; set; }
 
         /// <summary>
+        /// StartupCommand replaces the command the snapshot carries for sandboxes created from it to keep running in the background. By default a capture of the running VM keeps the sandbox's own and a docker_image export carries none; an empty string or<br/>
+        /// array sets none.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("startup_command")]
+        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::LangSmith.JsonConverters.OneOfJsonConverter<string, global::System.Collections.Generic.IList<string>>))]
+        public global::LangSmith.OneOf<string, global::System.Collections.Generic.IList<string>>? StartupCommand { get; set; }
+
+        /// <summary>
         /// mutable Docker-style tag; defaults to "latest"
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("tag")]
@@ -141,6 +149,10 @@ namespace LangSmith
         /// the running VM, the sandbox's own. user and work_dir replace, env_vars<br/>
         /// merge.
         /// </param>
+        /// <param name="startupCommand">
+        /// StartupCommand replaces the command the snapshot carries for sandboxes created from it to keep running in the background. By default a capture of the running VM keeps the sandbox's own and a docker_image export carries none; an empty string or<br/>
+        /// array sets none.
+        /// </param>
         /// <param name="tag">
         /// mutable Docker-style tag; defaults to "latest"
         /// </param>
@@ -159,6 +171,7 @@ namespace LangSmith
             bool? includeMemory,
             global::System.Collections.Generic.Dictionary<string, string>? labels,
             global::LangSmith.SandboxapiRunConfig? runConfig,
+            global::LangSmith.OneOf<string, global::System.Collections.Generic.IList<string>>? startupCommand,
             string? tag)
         {
             this.Checkpoint = checkpoint;
@@ -172,6 +185,7 @@ namespace LangSmith
             this.Labels = labels;
             this.Name = name ?? throw new global::System.ArgumentNullException(nameof(name));
             this.RunConfig = runConfig;
+            this.StartupCommand = startupCommand;
             this.Tag = tag;
         }
 

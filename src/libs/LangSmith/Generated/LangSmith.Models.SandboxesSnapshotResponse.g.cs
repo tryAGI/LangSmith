@@ -131,6 +131,13 @@ namespace LangSmith
         public string? SourceSandboxId { get; set; }
 
         /// <summary>
+        /// StartupCommand is what sandboxes from this snapshot keep running in the background, unless their create request sets their own. Absent when it carries none.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("startup_command")]
+        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::LangSmith.JsonConverters.OneOfJsonConverter<string, global::System.Collections.Generic.IList<string>>))]
+        public global::LangSmith.OneOf<string, global::System.Collections.Generic.IList<string>>? StartupCommand { get; set; }
+
+        /// <summary>
         ///
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("status")]
@@ -206,6 +213,9 @@ namespace LangSmith
         /// snapshots built before it was recorded, which run as root with their own env.
         /// </param>
         /// <param name="sourceSandboxId"></param>
+        /// <param name="startupCommand">
+        /// StartupCommand is what sandboxes from this snapshot keep running in the background, unless their create request sets their own. Absent when it carries none.
+        /// </param>
         /// <param name="status"></param>
         /// <param name="statusMessage"></param>
         /// <param name="tags">
@@ -236,6 +246,7 @@ namespace LangSmith
             string? registryId,
             global::LangSmith.SandboxapiRunConfig? runConfig,
             string? sourceSandboxId,
+            global::LangSmith.OneOf<string, global::System.Collections.Generic.IList<string>>? startupCommand,
             string? status,
             string? statusMessage,
             global::System.Collections.Generic.IList<string>? tags,
@@ -260,6 +271,7 @@ namespace LangSmith
             this.RegistryId = registryId;
             this.RunConfig = runConfig;
             this.SourceSandboxId = sourceSandboxId;
+            this.StartupCommand = startupCommand;
             this.Status = status;
             this.StatusMessage = statusMessage;
             this.Tags = tags;

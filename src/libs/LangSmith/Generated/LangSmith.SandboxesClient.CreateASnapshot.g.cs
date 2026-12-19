@@ -662,6 +662,12 @@ namespace LangSmith
         /// WORKDIR, with its ENV beneath the sandbox's own env_vars; user and<br/>
         /// work_dir given here replace the image's, and env_vars merge over it.
         /// </param>
+        /// <param name="startupCommand">
+        /// StartupCommand is what sandboxes created from the snapshot keep running in the background, unless their create request sets their<br/>
+        /// own. A string runs through the sandbox's shell; an array is an argv. Unlike a Docker image's CMD, it runs in the<br/>
+        /// background alongside the sandbox rather than as its main process.<br/>
+        /// Anyone who can read the snapshot sees it, so pass credentials in run_config.env_vars, not on its command line.
+        /// </param>
         /// <param name="tag">
         /// mutable Docker-style tag; defaults to "latest"
         /// </param>
@@ -678,6 +684,7 @@ namespace LangSmith
             bool? nestedVirtualization = default,
             string? registryId = default,
             global::LangSmith.SandboxapiRunConfig? runConfig = default,
+            global::LangSmith.OneOf<string, global::System.Collections.Generic.IList<string>>? startupCommand = default,
             string? tag = default,
             global::LangSmith.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
@@ -693,6 +700,7 @@ namespace LangSmith
                 NestedVirtualization = nestedVirtualization,
                 RegistryId = registryId,
                 RunConfig = runConfig,
+                StartupCommand = startupCommand,
                 Tag = tag,
             };
 

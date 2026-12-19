@@ -138,6 +138,13 @@ namespace LangSmith
         public string? SnapshotId { get; set; }
 
         /// <summary>
+        /// StartupCommand is the command the sandbox keeps running in the background. Absent when it has none.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("startup_command")]
+        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::LangSmith.JsonConverters.OneOfJsonConverter<string, global::System.Collections.Generic.IList<string>>))]
+        public global::LangSmith.OneOf<string, global::System.Collections.Generic.IList<string>>? StartupCommand { get; set; }
+
+        /// <summary>
         ///
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("status")]
@@ -221,6 +228,9 @@ namespace LangSmith
         /// </param>
         /// <param name="sizeClass"></param>
         /// <param name="snapshotId"></param>
+        /// <param name="startupCommand">
+        /// StartupCommand is the command the sandbox keeps running in the background. Absent when it has none.
+        /// </param>
         /// <param name="status"></param>
         /// <param name="statusMessage"></param>
         /// <param name="stoppedAt"></param>
@@ -255,6 +265,7 @@ namespace LangSmith
             global::LangSmith.SandboxapiRunConfig? runConfig,
             string? sizeClass,
             string? snapshotId,
+            global::LangSmith.OneOf<string, global::System.Collections.Generic.IList<string>>? startupCommand,
             string? status,
             string? statusMessage,
             string? stoppedAt,
@@ -284,6 +295,7 @@ namespace LangSmith
             this.RunConfig = runConfig;
             this.SizeClass = sizeClass;
             this.SnapshotId = snapshotId;
+            this.StartupCommand = startupCommand;
             this.Status = status;
             this.StatusMessage = statusMessage;
             this.StoppedAt = stoppedAt;

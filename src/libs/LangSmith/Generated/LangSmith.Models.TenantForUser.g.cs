@@ -78,6 +78,12 @@ namespace LangSmith
         /// <summary>
         /// Default Value: false
         /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("data_plane_frontend_enabled")]
+        public bool? DataPlaneFrontendEnabled { get; set; }
+
+        /// <summary>
+        /// Default Value: false
+        /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("read_only")]
         [global::System.Obsolete("This property marked as deprecated.")]
         public bool? ReadOnly { get; set; }
@@ -119,6 +125,9 @@ namespace LangSmith
         /// <param name="dataPlaneUrl"></param>
         /// <param name="dataPlaneName"></param>
         /// <param name="dataPlaneRegion"></param>
+        /// <param name="dataPlaneFrontendEnabled">
+        /// Default Value: false
+        /// </param>
         /// <param name="roleId"></param>
         /// <param name="roleName"></param>
         /// <param name="permissions"></param>
@@ -136,6 +145,7 @@ namespace LangSmith
             string? dataPlaneUrl,
             string? dataPlaneName,
             string? dataPlaneRegion,
+            bool? dataPlaneFrontendEnabled,
             global::System.Guid? roleId,
             string? roleName,
             global::System.Collections.Generic.IList<string>? permissions)
@@ -150,6 +160,7 @@ namespace LangSmith
             this.DataPlaneUrl = dataPlaneUrl;
             this.DataPlaneName = dataPlaneName;
             this.DataPlaneRegion = dataPlaneRegion;
+            this.DataPlaneFrontendEnabled = dataPlaneFrontendEnabled;
             this.RoleId = roleId;
             this.RoleName = roleName;
             this.Permissions = permissions;

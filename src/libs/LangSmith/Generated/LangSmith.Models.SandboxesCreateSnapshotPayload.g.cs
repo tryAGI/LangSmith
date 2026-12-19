@@ -73,6 +73,16 @@ namespace LangSmith
         public global::LangSmith.SandboxapiRunConfig? RunConfig { get; set; }
 
         /// <summary>
+        /// StartupCommand is what sandboxes created from the snapshot keep running in the background, unless their create request sets their<br/>
+        /// own. A string runs through the sandbox's shell; an array is an argv. Unlike a Docker image's CMD, it runs in the<br/>
+        /// background alongside the sandbox rather than as its main process.<br/>
+        /// Anyone who can read the snapshot sees it, so pass credentials in run_config.env_vars, not on its command line.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("startup_command")]
+        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::LangSmith.JsonConverters.OneOfJsonConverter<string, global::System.Collections.Generic.IList<string>>))]
+        public global::LangSmith.OneOf<string, global::System.Collections.Generic.IList<string>>? StartupCommand { get; set; }
+
+        /// <summary>
         /// mutable Docker-style tag; defaults to "latest"
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("tag")]
@@ -112,6 +122,12 @@ namespace LangSmith
         /// WORKDIR, with its ENV beneath the sandbox's own env_vars; user and<br/>
         /// work_dir given here replace the image's, and env_vars merge over it.
         /// </param>
+        /// <param name="startupCommand">
+        /// StartupCommand is what sandboxes created from the snapshot keep running in the background, unless their create request sets their<br/>
+        /// own. A string runs through the sandbox's shell; an array is an argv. Unlike a Docker image's CMD, it runs in the<br/>
+        /// background alongside the sandbox rather than as its main process.<br/>
+        /// Anyone who can read the snapshot sees it, so pass credentials in run_config.env_vars, not on its command line.
+        /// </param>
         /// <param name="tag">
         /// mutable Docker-style tag; defaults to "latest"
         /// </param>
@@ -128,6 +144,7 @@ namespace LangSmith
             bool? nestedVirtualization,
             string? registryId,
             global::LangSmith.SandboxapiRunConfig? runConfig,
+            global::LangSmith.OneOf<string, global::System.Collections.Generic.IList<string>>? startupCommand,
             string? tag)
         {
             this.Architecture = architecture;
@@ -139,6 +156,7 @@ namespace LangSmith
             this.NestedVirtualization = nestedVirtualization;
             this.RegistryId = registryId;
             this.RunConfig = runConfig;
+            this.StartupCommand = startupCommand;
             this.Tag = tag;
         }
 
