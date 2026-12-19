@@ -59,6 +59,15 @@ namespace LangSmith
         public global::LangSmith.SandboxapiRunConfig? RunConfig { get; set; }
 
         /// <summary>
+        /// StartupCommand replaces the command the sandbox keeps running, from its next start: that start stops the old command and starts the<br/>
+        /// new one, even when it restores memory. An empty string or array removes it. The running sandbox is unaffected until then.<br/>
+        /// Anyone who can read the sandbox sees it, so pass credentials in run_config.env_vars, not on its command line.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("startup_command")]
+        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::LangSmith.JsonConverters.OneOfJsonConverter<string, global::System.Collections.Generic.IList<string>>))]
+        public global::LangSmith.OneOf<string, global::System.Collections.Generic.IList<string>>? StartupCommand { get; set; }
+
+        /// <summary>
         ///
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("tag_value_ids")]
@@ -93,6 +102,11 @@ namespace LangSmith
         /// replace the current values, env_vars merge over them. Commands already<br/>
         /// running are unaffected.
         /// </param>
+        /// <param name="startupCommand">
+        /// StartupCommand replaces the command the sandbox keeps running, from its next start: that start stops the old command and starts the<br/>
+        /// new one, even when it restores memory. An empty string or array removes it. The running sandbox is unaffected until then.<br/>
+        /// Anyone who can read the sandbox sees it, so pass credentials in run_config.env_vars, not on its command line.
+        /// </param>
         /// <param name="tagValueIds"></param>
         /// <param name="vcpus"></param>
 #if NET7_0_OR_GREATER
@@ -107,6 +121,7 @@ namespace LangSmith
             string? name,
             global::LangSmith.SandboxesProxyConfig? proxyConfig,
             global::LangSmith.SandboxapiRunConfig? runConfig,
+            global::LangSmith.OneOf<string, global::System.Collections.Generic.IList<string>>? startupCommand,
             global::System.Collections.Generic.IList<string>? tagValueIds,
             int? vcpus)
         {
@@ -118,6 +133,7 @@ namespace LangSmith
             this.Name = name;
             this.ProxyConfig = proxyConfig;
             this.RunConfig = runConfig;
+            this.StartupCommand = startupCommand;
             this.TagValueIds = tagValueIds;
             this.Vcpus = vcpus;
         }

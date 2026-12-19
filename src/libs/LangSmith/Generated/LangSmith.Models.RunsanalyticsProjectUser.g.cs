@@ -9,41 +9,41 @@ namespace LangSmith
     public sealed partial class RunsanalyticsProjectUser
     {
         /// <summary>
-        /// ErrorCount counts finished root runs that failed. Null while statistics<br/>
-        /// are pending, or when SmithDB returns no error rate.
+        /// Number of finished root runs that failed. Null while statistics<br/>
+        /// are pending, or when no error rate is available.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("error_count")]
         public int? ErrorCount { get; set; }
 
         /// <summary>
-        ///
+        /// Fraction of finished root runs that failed, from 0 to 1. Omitted while statistics are pending or when the user has no finished root runs.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("error_rate")]
         public double? ErrorRate { get; set; }
 
         /// <summary>
-        /// LastSeen is the latest start time among matching root runs.
+        /// Latest start time among matching root runs.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("last_seen")]
         [global::System.Text.Json.Serialization.JsonRequired]
         public required global::System.DateTime LastSeen { get; set; }
 
         /// <summary>
-        ///
+        /// Median latency of the user's root runs, in seconds. Omitted while statistics are pending or when unavailable.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("latency_p50_seconds")]
         public double? LatencyP50Seconds { get; set; }
 
         /// <summary>
-        ///
+        /// 99th percentile latency of the user's root runs, in seconds. Omitted while statistics are pending or when unavailable.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("latency_p99_seconds")]
         public double? LatencyP99Seconds { get; set; }
 
         /// <summary>
-        /// StatsStatus is pending when no statistics group is available, or ready when<br/>
-        /// statistics were returned. Ready statistics may still lag recent activity.<br/>
-        /// Query again to retrieve statistics that were pending.
+        /// Whether statistics were returned: pending when none are available yet, or ready when<br/>
+        /// they were returned. Ready statistics may still lag recent activity.<br/>
+        /// Query again with the same activity window and filters to retrieve statistics that were pending.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("stats_status")]
         [global::System.Text.Json.Serialization.JsonConverter(typeof(global::LangSmith.JsonConverters.RunsanalyticsProjectUserStatsStatusJsonConverter))]
@@ -51,29 +51,29 @@ namespace LangSmith
         public required global::LangSmith.RunsanalyticsProjectUserStatsStatus StatsStatus { get; set; }
 
         /// <summary>
-        ///
+        /// Total cost in US dollars of the same runs as total_tokens. Omitted while statistics are pending or when unavailable.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("total_cost")]
         public double? TotalCost { get; set; }
 
         /// <summary>
-        /// TotalTokens and TotalCost sum the window's runs that carry this user's<br/>
-        /// metadata.user_id. That is not the total for the user's traces: a run tagged<br/>
-        /// with a different user is not counted here, and an untagged run counts for<br/>
-        /// no user at all.
+        /// Total tokens of the window's runs that carry this user's metadata.user_id.<br/>
+        /// That is not the total for the user's traces: a run tagged with a different<br/>
+        /// user is not counted here, and an untagged run counts for no user at all.<br/>
+        /// Omitted while statistics are pending.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("total_tokens")]
         public int? TotalTokens { get; set; }
 
         /// <summary>
-        /// TraceCount counts finished root runs; runs that have not finished are not<br/>
+        /// Number of finished root runs; runs that have not finished are not<br/>
         /// counted. Null while statistics are pending.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("trace_count")]
         public int? TraceCount { get; set; }
 
         /// <summary>
-        /// UserID is the application-defined identity from a root run's metadata.user_id,<br/>
+        /// Application-defined user identity from a root run's metadata.user_id,<br/>
         /// returned as a string. Values need not be UUIDs.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("user_id")]
@@ -90,33 +90,41 @@ namespace LangSmith
         /// Initializes a new instance of the <see cref="RunsanalyticsProjectUser" /> class.
         /// </summary>
         /// <param name="lastSeen">
-        /// LastSeen is the latest start time among matching root runs.
+        /// Latest start time among matching root runs.
         /// </param>
         /// <param name="statsStatus">
-        /// StatsStatus is pending when no statistics group is available, or ready when<br/>
-        /// statistics were returned. Ready statistics may still lag recent activity.<br/>
-        /// Query again to retrieve statistics that were pending.
+        /// Whether statistics were returned: pending when none are available yet, or ready when<br/>
+        /// they were returned. Ready statistics may still lag recent activity.<br/>
+        /// Query again with the same activity window and filters to retrieve statistics that were pending.
         /// </param>
         /// <param name="userId">
-        /// UserID is the application-defined identity from a root run's metadata.user_id,<br/>
+        /// Application-defined user identity from a root run's metadata.user_id,<br/>
         /// returned as a string. Values need not be UUIDs.
         /// </param>
         /// <param name="errorCount">
-        /// ErrorCount counts finished root runs that failed. Null while statistics<br/>
-        /// are pending, or when SmithDB returns no error rate.
+        /// Number of finished root runs that failed. Null while statistics<br/>
+        /// are pending, or when no error rate is available.
         /// </param>
-        /// <param name="errorRate"></param>
-        /// <param name="latencyP50Seconds"></param>
-        /// <param name="latencyP99Seconds"></param>
-        /// <param name="totalCost"></param>
+        /// <param name="errorRate">
+        /// Fraction of finished root runs that failed, from 0 to 1. Omitted while statistics are pending or when the user has no finished root runs.
+        /// </param>
+        /// <param name="latencyP50Seconds">
+        /// Median latency of the user's root runs, in seconds. Omitted while statistics are pending or when unavailable.
+        /// </param>
+        /// <param name="latencyP99Seconds">
+        /// 99th percentile latency of the user's root runs, in seconds. Omitted while statistics are pending or when unavailable.
+        /// </param>
+        /// <param name="totalCost">
+        /// Total cost in US dollars of the same runs as total_tokens. Omitted while statistics are pending or when unavailable.
+        /// </param>
         /// <param name="totalTokens">
-        /// TotalTokens and TotalCost sum the window's runs that carry this user's<br/>
-        /// metadata.user_id. That is not the total for the user's traces: a run tagged<br/>
-        /// with a different user is not counted here, and an untagged run counts for<br/>
-        /// no user at all.
+        /// Total tokens of the window's runs that carry this user's metadata.user_id.<br/>
+        /// That is not the total for the user's traces: a run tagged with a different<br/>
+        /// user is not counted here, and an untagged run counts for no user at all.<br/>
+        /// Omitted while statistics are pending.
         /// </param>
         /// <param name="traceCount">
-        /// TraceCount counts finished root runs; runs that have not finished are not<br/>
+        /// Number of finished root runs; runs that have not finished are not<br/>
         /// counted. Null while statistics are pending.
         /// </param>
 #if NET7_0_OR_GREATER

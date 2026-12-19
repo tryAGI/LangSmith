@@ -148,6 +148,19 @@ namespace LangSmith
         public string? SnapshotName { get; set; }
 
         /// <summary>
+        /// StartupCommand is a command the sandbox keeps running in the background, as its run_config user and in its work_dir. It starts at<br/>
+        /// create and at every start after a stop that discarded memory, and again whenever it exits: a second later at first, waiting twice as<br/>
+        /// long after each quick exit, up to five minutes. It must stay in the foreground, as a container's main process does: once it exits,<br/>
+        /// whatever it left running (`cmd &amp;`, a daemon that forked) is killed before it restarts. A start that restores memory keeps it running<br/>
+        /// as it was. A string runs through the sandbox's shell; an array is an argv. Omitted, the sandbox takes its snapshot's; an empty<br/>
+        /// string or array sets none.<br/>
+        /// Anyone who can read the sandbox sees it, so pass credentials in run_config.env_vars, not on its command line.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("startup_command")]
+        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::LangSmith.JsonConverters.OneOfJsonConverter<string, global::System.Collections.Generic.IList<string>>))]
+        public global::LangSmith.OneOf<string, global::System.Collections.Generic.IList<string>>? StartupCommand { get; set; }
+
+        /// <summary>
         ///
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("tag_value_ids")]
@@ -238,6 +251,15 @@ namespace LangSmith
         /// <param name="snapshotName">
         /// SnapshotName is a synonym for Snapshot, accepted for compatibility with clients that predate it. Set one or the other.
         /// </param>
+        /// <param name="startupCommand">
+        /// StartupCommand is a command the sandbox keeps running in the background, as its run_config user and in its work_dir. It starts at<br/>
+        /// create and at every start after a stop that discarded memory, and again whenever it exits: a second later at first, waiting twice as<br/>
+        /// long after each quick exit, up to five minutes. It must stay in the foreground, as a container's main process does: once it exits,<br/>
+        /// whatever it left running (`cmd &amp;`, a daemon that forked) is killed before it restarts. A start that restores memory keeps it running<br/>
+        /// as it was. A string runs through the sandbox's shell; an array is an argv. Omitted, the sandbox takes its snapshot's; an empty<br/>
+        /// string or array sets none.<br/>
+        /// Anyone who can read the sandbox sees it, so pass credentials in run_config.env_vars, not on its command line.
+        /// </param>
         /// <param name="tagValueIds"></param>
         /// <param name="vcpus"></param>
         /// <param name="volumes">
@@ -267,6 +289,7 @@ namespace LangSmith
             string? snapshot,
             string? snapshotId,
             string? snapshotName,
+            global::LangSmith.OneOf<string, global::System.Collections.Generic.IList<string>>? startupCommand,
             global::System.Collections.Generic.IList<string>? tagValueIds,
             int? vcpus,
             global::System.Collections.Generic.IList<global::LangSmith.SandboxesVolumeMountRequest>? volumes)
@@ -291,6 +314,7 @@ namespace LangSmith
             this.Snapshot = snapshot;
             this.SnapshotId = snapshotId;
             this.SnapshotName = snapshotName;
+            this.StartupCommand = startupCommand;
             this.TagValueIds = tagValueIds;
             this.Vcpus = vcpus;
             this.Volumes = volumes;

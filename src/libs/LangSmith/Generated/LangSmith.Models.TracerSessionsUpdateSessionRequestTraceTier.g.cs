@@ -4,16 +4,16 @@
 namespace LangSmith
 {
     /// <summary>
-    ///
+    /// Retention tier for new traces: LONG_LIVED or SHORT_LIVED. Changing it requires the permission to increase or decrease the project's trace tier.
     /// </summary>
     public enum TracerSessionsUpdateSessionRequestTraceTier
     {
         /// <summary>
-        ///
+        /// LONG_LIVED or SHORT_LIVED. Changing it requires the permission to increase or decrease the project's trace tier.
         /// </summary>
         LongLived,
         /// <summary>
-        ///
+        /// LONG_LIVED or SHORT_LIVED. Changing it requires the permission to increase or decrease the project's trace tier.
         /// </summary>
         ShortLived,
     }

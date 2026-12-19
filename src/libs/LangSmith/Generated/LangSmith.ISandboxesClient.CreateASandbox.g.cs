@@ -98,6 +98,15 @@ namespace LangSmith
         /// <param name="snapshotName">
         /// SnapshotName is a synonym for Snapshot, accepted for compatibility with clients that predate it. Set one or the other.
         /// </param>
+        /// <param name="startupCommand">
+        /// StartupCommand is a command the sandbox keeps running in the background, as its run_config user and in its work_dir. It starts at<br/>
+        /// create and at every start after a stop that discarded memory, and again whenever it exits: a second later at first, waiting twice as<br/>
+        /// long after each quick exit, up to five minutes. It must stay in the foreground, as a container's main process does: once it exits,<br/>
+        /// whatever it left running (`cmd &amp;`, a daemon that forked) is killed before it restarts. A start that restores memory keeps it running<br/>
+        /// as it was. A string runs through the sandbox's shell; an array is an argv. Omitted, the sandbox takes its snapshot's; an empty<br/>
+        /// string or array sets none.<br/>
+        /// Anyone who can read the sandbox sees it, so pass credentials in run_config.env_vars, not on its command line.
+        /// </param>
         /// <param name="tagValueIds"></param>
         /// <param name="vcpus"></param>
         /// <param name="volumes">
@@ -127,6 +136,7 @@ namespace LangSmith
             string? snapshot = default,
             string? snapshotId = default,
             string? snapshotName = default,
+            global::LangSmith.OneOf<string, global::System.Collections.Generic.IList<string>>? startupCommand = default,
             global::System.Collections.Generic.IList<string>? tagValueIds = default,
             int? vcpus = default,
             global::System.Collections.Generic.IList<global::LangSmith.SandboxesVolumeMountRequest>? volumes = default,

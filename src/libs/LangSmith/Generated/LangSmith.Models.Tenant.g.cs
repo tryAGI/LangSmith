@@ -74,6 +74,12 @@ namespace LangSmith
         public string? DataPlaneRegion { get; set; }
 
         /// <summary>
+        /// Default Value: false
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("data_plane_frontend_enabled")]
+        public bool? DataPlaneFrontendEnabled { get; set; }
+
+        /// <summary>
         /// Additional properties that are not explicitly defined in the schema
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -92,6 +98,9 @@ namespace LangSmith
         /// <param name="dataPlaneUrl"></param>
         /// <param name="dataPlaneName"></param>
         /// <param name="dataPlaneRegion"></param>
+        /// <param name="dataPlaneFrontendEnabled">
+        /// Default Value: false
+        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
@@ -105,7 +114,8 @@ namespace LangSmith
             string? tenantHandle,
             string? dataPlaneUrl,
             string? dataPlaneName,
-            string? dataPlaneRegion)
+            string? dataPlaneRegion,
+            bool? dataPlaneFrontendEnabled)
         {
             this.Id = id;
             this.OrganizationId = organizationId;
@@ -117,6 +127,7 @@ namespace LangSmith
             this.DataPlaneUrl = dataPlaneUrl;
             this.DataPlaneName = dataPlaneName;
             this.DataPlaneRegion = dataPlaneRegion;
+            this.DataPlaneFrontendEnabled = dataPlaneFrontendEnabled;
         }
 
         /// <summary>

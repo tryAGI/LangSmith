@@ -80,6 +80,10 @@ namespace LangSmith
         /// the running VM, the sandbox's own. user and work_dir replace, env_vars<br/>
         /// merge.
         /// </param>
+        /// <param name="startupCommand">
+        /// StartupCommand replaces the command the snapshot carries for sandboxes created from it to keep running in the background. By default a capture of the running VM keeps the sandbox's own and a docker_image export carries none; an empty string or<br/>
+        /// array sets none.
+        /// </param>
         /// <param name="tag">
         /// mutable Docker-style tag; defaults to "latest"
         /// </param>
@@ -99,6 +103,7 @@ namespace LangSmith
             bool? includeMemory = default,
             global::System.Collections.Generic.Dictionary<string, string>? labels = default,
             global::LangSmith.SandboxapiRunConfig? runConfig = default,
+            global::LangSmith.OneOf<string, global::System.Collections.Generic.IList<string>>? startupCommand = default,
             string? tag = default,
             global::LangSmith.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default);

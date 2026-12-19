@@ -53,6 +53,11 @@ namespace LangSmith
         /// replace the current values, env_vars merge over them. Commands already<br/>
         /// running are unaffected.
         /// </param>
+        /// <param name="startupCommand">
+        /// StartupCommand replaces the command the sandbox keeps running, from its next start: that start stops the old command and starts the<br/>
+        /// new one, even when it restores memory. An empty string or array removes it. The running sandbox is unaffected until then.<br/>
+        /// Anyone who can read the sandbox sees it, so pass credentials in run_config.env_vars, not on its command line.
+        /// </param>
         /// <param name="tagValueIds"></param>
         /// <param name="vcpus"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
@@ -68,6 +73,7 @@ namespace LangSmith
             string? requestName = default,
             global::LangSmith.SandboxesProxyConfig? proxyConfig = default,
             global::LangSmith.SandboxapiRunConfig? runConfig = default,
+            global::LangSmith.OneOf<string, global::System.Collections.Generic.IList<string>>? startupCommand = default,
             global::System.Collections.Generic.IList<string>? tagValueIds = default,
             int? vcpus = default,
             global::LangSmith.AutoSDKRequestOptions? requestOptions = default,

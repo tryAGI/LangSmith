@@ -4,18 +4,18 @@
 namespace LangSmith
 {
     /// <summary>
-    /// StatsStatus is pending when no statistics group is available, or ready when<br/>
-    /// statistics were returned. Ready statistics may still lag recent activity.<br/>
-    /// Query again to retrieve statistics that were pending.
+    /// Whether statistics were returned: pending when none are available yet, or ready when<br/>
+    /// they were returned. Ready statistics may still lag recent activity.<br/>
+    /// Query again with the same activity window and filters to retrieve statistics that were pending.
     /// </summary>
     public enum RunsanalyticsProjectUserStatsStatus
     {
         /// <summary>
-        ///
+        /// pending when none are available yet, or ready when
         /// </summary>
         Pending,
         /// <summary>
-        ///
+        /// pending when none are available yet, or ready when
         /// </summary>
         Ready,
     }
