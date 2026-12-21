@@ -9,6 +9,12 @@ namespace LangSmith
     public sealed partial class GatewayPoliciesSpendUsage
     {
         /// <summary>
+        /// EndTime is when a custom window closes; set only for window "custom".
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("end_time")]
+        public global::System.DateTime? EndTime { get; set; }
+
+        /// <summary>
         ///
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("providers")]
@@ -27,6 +33,12 @@ namespace LangSmith
         public double? SpendUsd { get; set; }
 
         /// <summary>
+        /// StartTime is when a custom window opens; set only for window "custom".
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("start_time")]
+        public global::System.DateTime? StartTime { get; set; }
+
+        /// <summary>
         /// Window is the spend limit period.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("window")]
@@ -41,10 +53,16 @@ namespace LangSmith
         /// <summary>
         /// Initializes a new instance of the <see cref="GatewayPoliciesSpendUsage" /> class.
         /// </summary>
+        /// <param name="endTime">
+        /// EndTime is when a custom window closes; set only for window "custom".
+        /// </param>
         /// <param name="providers"></param>
         /// <param name="scope"></param>
         /// <param name="spendUsd">
         /// SpendUSD is the spend recorded in this window.
+        /// </param>
+        /// <param name="startTime">
+        /// StartTime is when a custom window opens; set only for window "custom".
         /// </param>
         /// <param name="window">
         /// Window is the spend limit period.
@@ -53,14 +71,18 @@ namespace LangSmith
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public GatewayPoliciesSpendUsage(
+            global::System.DateTime? endTime,
             global::System.Collections.Generic.IList<string>? providers,
             string? scope,
             double? spendUsd,
+            global::System.DateTime? startTime,
             string? window)
         {
+            this.EndTime = endTime;
             this.Providers = providers;
             this.Scope = scope;
             this.SpendUsd = spendUsd;
+            this.StartTime = startTime;
             this.Window = window;
         }
 

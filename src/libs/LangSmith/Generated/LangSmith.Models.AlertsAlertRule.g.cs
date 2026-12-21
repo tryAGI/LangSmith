@@ -122,7 +122,7 @@ namespace LangSmith
         public string? UpdatedAt { get; set; }
 
         /// <summary>
-        /// threshold rules: up to 60; change rules: up to 1440
+        /// Change rules support up to 1440 minutes, or 10080 with a 10080-minute shift.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("window_minutes")]
         [global::System.Text.Json.Serialization.JsonRequired]
@@ -144,7 +144,7 @@ namespace LangSmith
         /// <param name="operator"></param>
         /// <param name="type"></param>
         /// <param name="windowMinutes">
-        /// threshold rules: up to 60; change rules: up to 1440
+        /// Change rules support up to 1440 minutes, or 10080 with a 10080-minute shift.
         /// </param>
         /// <param name="createdAt"></param>
         /// <param name="denominatorFilter"></param>

@@ -919,7 +919,7 @@ namespace LangSmith
         /// Example: 2024-12-31T23:59:59Z
         /// </param>
         /// <param name="maxStartTime">
-        /// `max_start_time` is the upper bound for run `start_time` (RFC3339). Defaults to now.<br/>
+        /// `max_start_time` is the exclusive upper bound for run `start_time` (RFC3339). Defaults to now.<br/>
         /// Example: 2024-12-31T23:59:59Z
         /// </param>
         /// <param name="minFeedbackModifiedAt">
@@ -928,7 +928,8 @@ namespace LangSmith
         /// Example: 2024-01-01T00:00:00Z
         /// </param>
         /// <param name="minStartTime">
-        /// `min_start_time` is the lower bound for run `start_time` (RFC3339). Defaults to 1 day ago.<br/>
+        /// `min_start_time` is the inclusive lower bound for run `start_time` (RFC3339). Defaults to 1 day ago.<br/>
+        /// The window from `min_start_time` to `max_start_time` can span at most 401 days.<br/>
         /// Example: 2024-01-01T00:00:00Z
         /// </param>
         /// <param name="pageSize">
