@@ -9,7 +9,7 @@ namespace LangSmith
     public sealed partial class AnnotationqueuesAddReviewerRequest
     {
         /// <summary>
-        ///
+        /// Identity ID of the workspace member to add: the id in a queue's assigned_reviewers, not a user ID.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("identity_id")]
         [global::System.Text.Json.Serialization.JsonRequired]
@@ -30,7 +30,9 @@ namespace LangSmith
         /// <summary>
         /// Initializes a new instance of the <see cref="AnnotationqueuesAddReviewerRequest" /> class.
         /// </summary>
-        /// <param name="identityId"></param>
+        /// <param name="identityId">
+        /// Identity ID of the workspace member to add: the id in a queue's assigned_reviewers, not a user ID.
+        /// </param>
         /// <param name="shouldRedistribute">
         /// Give the new reviewer pending reviews nobody has opened. Defaults to true. Only applies when the queue's reviews per item is a number.
         /// </param>

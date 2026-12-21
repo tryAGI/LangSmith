@@ -9,15 +9,15 @@ namespace LangSmith
     public enum GetFleetAgentsAudience
     {
         /// <summary>
-        ///
+        /// resources:read-metadata` in addition to `fleet-agents:read`.
         /// </summary>
         Tenant,
         /// <summary>
-        ///
+        /// resources:read-metadata` in addition to `fleet-agents:read`.
         /// </summary>
         User,
         /// <summary>
-        ///
+        /// resources:read-metadata` in addition to `fleet-agents:read`.
         /// </summary>
         WorkspaceAdmin,
     }

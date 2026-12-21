@@ -1,4 +1,6 @@
 
+#pragma warning disable CS0618 // Type or member is obsolete
+
 #nullable enable
 
 namespace LangSmith
@@ -15,9 +17,10 @@ namespace LangSmith
         public string? MountPath { get; set; }
 
         /// <summary>
-        ///
+        /// ReadOnly reports whether the volume is mounted read-only. Deprecated: multi-sandbox access is moving to volume-level access_mode.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("read_only")]
+        [global::System.Obsolete("This property marked as deprecated.")]
         public bool? ReadOnly { get; set; }
 
         /// <summary>
@@ -42,7 +45,6 @@ namespace LangSmith
         /// Initializes a new instance of the <see cref="SandboxesSandboxVolumeResponse" /> class.
         /// </summary>
         /// <param name="mountPath"></param>
-        /// <param name="readOnly"></param>
         /// <param name="volumeId"></param>
         /// <param name="volumeName"></param>
 #if NET7_0_OR_GREATER
@@ -50,12 +52,10 @@ namespace LangSmith
 #endif
         public SandboxesSandboxVolumeResponse(
             string? mountPath,
-            bool? readOnly,
             string? volumeId,
             string? volumeName)
         {
             this.MountPath = mountPath;
-            this.ReadOnly = readOnly;
             this.VolumeId = volumeId;
             this.VolumeName = volumeName;
         }
