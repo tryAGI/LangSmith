@@ -44,6 +44,14 @@ namespace LangSmith
         public int? IdleTimeoutSeconds { get; set; }
 
         /// <summary>
+        /// KillOnDisconnect kills the command once no client has streamed it for 30<br/>
+        /// seconds, the time a client has to resume after an ack_required or a<br/>
+        /// broken stream.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("kill_on_disconnect")]
+        public bool? KillOnDisconnect { get; set; }
+
+        /// <summary>
         /// RunConfig overrides, for this command only, the user, working directory and env the sandbox's commands run with.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("run_config")]
@@ -56,12 +64,18 @@ namespace LangSmith
         public string? Shell { get; set; }
 
         /// <summary>
-        /// Stdin is the process's entire standard input, base64 on the wire. It is<br/>
-        /// written once when the command is spawned and then closed, so the process<br/>
-        /// reads EOF; there is no stdin streaming on this endpoint.
+        /// Stdin is written to the process as it spawns, base64 on the wire. Stdin<br/>
+        /// is then closed, so the process reads EOF, unless StdinOpen is set.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("stdin")]
         public byte[]? Stdin { get; set; }
+
+        /// <summary>
+        /// StdinOpen keeps stdin open after Stdin, for POST /execute/stream/stdin to<br/>
+        /// write more and close it.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("stdin_open")]
+        public bool? StdinOpen { get; set; }
 
         /// <summary>
         /// 0 = no timeout
@@ -94,14 +108,22 @@ namespace LangSmith
         /// <param name="idleTimeoutSeconds">
         /// 0 = default, -1 = never idle-kill
         /// </param>
+        /// <param name="killOnDisconnect">
+        /// KillOnDisconnect kills the command once no client has streamed it for 30<br/>
+        /// seconds, the time a client has to resume after an ack_required or a<br/>
+        /// broken stream.
+        /// </param>
         /// <param name="runConfig">
         /// RunConfig overrides, for this command only, the user, working directory and env the sandbox's commands run with.
         /// </param>
         /// <param name="shell"></param>
         /// <param name="stdin">
-        /// Stdin is the process's entire standard input, base64 on the wire. It is<br/>
-        /// written once when the command is spawned and then closed, so the process<br/>
-        /// reads EOF; there is no stdin streaming on this endpoint.
+        /// Stdin is written to the process as it spawns, base64 on the wire. Stdin<br/>
+        /// is then closed, so the process reads EOF, unless StdinOpen is set.
+        /// </param>
+        /// <param name="stdinOpen">
+        /// StdinOpen keeps stdin open after Stdin, for POST /execute/stream/stdin to<br/>
+        /// write more and close it.
         /// </param>
         /// <param name="timeoutSeconds">
         /// 0 = no timeout
@@ -116,18 +138,22 @@ namespace LangSmith
             global::System.Collections.Generic.IList<string>? command,
             string? commandId,
             int? idleTimeoutSeconds,
+            bool? killOnDisconnect,
             global::LangSmith.SandboxapiRunConfig? runConfig,
             string? shell,
             byte[]? stdin,
+            bool? stdinOpen,
             int? timeoutSeconds,
             int? ttlSeconds)
         {
             this.Command = command;
             this.CommandId = commandId;
             this.IdleTimeoutSeconds = idleTimeoutSeconds;
+            this.KillOnDisconnect = killOnDisconnect;
             this.RunConfig = runConfig;
             this.Shell = shell;
             this.Stdin = stdin;
+            this.StdinOpen = stdinOpen;
             this.TimeoutSeconds = timeoutSeconds;
             this.TtlSeconds = ttlSeconds;
         }

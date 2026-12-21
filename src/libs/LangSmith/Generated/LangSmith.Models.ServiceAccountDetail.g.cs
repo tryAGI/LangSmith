@@ -51,9 +51,11 @@ namespace LangSmith
         public global::System.Guid? DefaultWorkspaceId { get; set; }
 
         /// <summary>
-        /// What deleting the account's last key does.<br/>
+        /// What ends the account's life.<br/>
         /// key_managed: the account is deleted with its key.<br/>
         /// independent: the account is kept until it is deleted itself.<br/>
+        /// agent_managed: the account belongs to one agent environment, holds no<br/>
+        /// keys, and is changed and deleted only through that agent.<br/>
         /// Default Value: KEY_MANAGED
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("lifecycle")]
@@ -130,9 +132,11 @@ namespace LangSmith
         /// <param name="accessScope"></param>
         /// <param name="defaultWorkspaceId"></param>
         /// <param name="lifecycle">
-        /// What deleting the account's last key does.<br/>
+        /// What ends the account's life.<br/>
         /// key_managed: the account is deleted with its key.<br/>
         /// independent: the account is kept until it is deleted itself.<br/>
+        /// agent_managed: the account belongs to one agent environment, holds no<br/>
+        /// keys, and is changed and deleted only through that agent.<br/>
         /// Default Value: KEY_MANAGED
         /// </param>
         /// <param name="organizationIdentityId"></param>

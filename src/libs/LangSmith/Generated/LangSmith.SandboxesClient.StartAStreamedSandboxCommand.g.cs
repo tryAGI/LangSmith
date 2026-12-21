@@ -55,7 +55,7 @@ namespace LangSmith
 
         /// <summary>
         /// Start a streamed sandbox command<br/>
-        /// Execute a command inside a sandbox and stream stdout/stderr as Server-Sent Events with base64 payloads. Requires a sandbox on the v2 runtime. Passing a command_id reuses a running command instead of starting a second one. The response ends with an ack_required event when the sandbox's output buffer needs an ack; continue from the reported offsets with the resume endpoint.
+        /// Execute a command inside a sandbox and stream stdout/stderr as Server-Sent Events with base64 payloads. Requires a sandbox on the v2 runtime. Passing a command_id reuses a running command instead of starting a second one. The response ends with an ack_required event when the sandbox's output buffer needs an ack; continue from the reported offsets with the resume endpoint. Set stdin_open to keep stdin open after the stdin given here, and write more with the stream stdin endpoint. Set kill_on_disconnect to kill the command once no client has streamed it for 30 seconds, the time a client has to resume after an ack_required or a broken stream.
         /// </summary>
         /// <param name="sandboxId"></param>
         /// <param name="request"></param>
@@ -586,7 +586,7 @@ namespace LangSmith
         }
         /// <summary>
         /// Start a streamed sandbox command<br/>
-        /// Execute a command inside a sandbox and stream stdout/stderr as Server-Sent Events with base64 payloads. Requires a sandbox on the v2 runtime. Passing a command_id reuses a running command instead of starting a second one. The response ends with an ack_required event when the sandbox's output buffer needs an ack; continue from the reported offsets with the resume endpoint.
+        /// Execute a command inside a sandbox and stream stdout/stderr as Server-Sent Events with base64 payloads. Requires a sandbox on the v2 runtime. Passing a command_id reuses a running command instead of starting a second one. The response ends with an ack_required event when the sandbox's output buffer needs an ack; continue from the reported offsets with the resume endpoint. Set stdin_open to keep stdin open after the stdin given here, and write more with the stream stdin endpoint. Set kill_on_disconnect to kill the command once no client has streamed it for 30 seconds, the time a client has to resume after an ack_required or a broken stream.
         /// </summary>
         /// <param name="sandboxId"></param>
         /// <param name="command">
@@ -599,14 +599,22 @@ namespace LangSmith
         /// <param name="idleTimeoutSeconds">
         /// 0 = default, -1 = never idle-kill
         /// </param>
+        /// <param name="killOnDisconnect">
+        /// KillOnDisconnect kills the command once no client has streamed it for 30<br/>
+        /// seconds, the time a client has to resume after an ack_required or a<br/>
+        /// broken stream.
+        /// </param>
         /// <param name="runConfig">
         /// RunConfig overrides, for this command only, the user, working directory and env the sandbox's commands run with.
         /// </param>
         /// <param name="shell"></param>
         /// <param name="stdin">
-        /// Stdin is the process's entire standard input, base64 on the wire. It is<br/>
-        /// written once when the command is spawned and then closed, so the process<br/>
-        /// reads EOF; there is no stdin streaming on this endpoint.
+        /// Stdin is written to the process as it spawns, base64 on the wire. Stdin<br/>
+        /// is then closed, so the process reads EOF, unless StdinOpen is set.
+        /// </param>
+        /// <param name="stdinOpen">
+        /// StdinOpen keeps stdin open after Stdin, for POST /execute/stream/stdin to<br/>
+        /// write more and close it.
         /// </param>
         /// <param name="timeoutSeconds">
         /// 0 = no timeout
@@ -622,9 +630,11 @@ namespace LangSmith
             global::System.Collections.Generic.IList<string>? command = default,
             string? commandId = default,
             int? idleTimeoutSeconds = default,
+            bool? killOnDisconnect = default,
             global::LangSmith.SandboxapiRunConfig? runConfig = default,
             string? shell = default,
             byte[]? stdin = default,
+            bool? stdinOpen = default,
             int? timeoutSeconds = default,
             int? ttlSeconds = default,
             global::LangSmith.AutoSDKRequestOptions? requestOptions = default,
@@ -635,9 +645,11 @@ namespace LangSmith
                 Command = command,
                 CommandId = commandId,
                 IdleTimeoutSeconds = idleTimeoutSeconds,
+                KillOnDisconnect = killOnDisconnect,
                 RunConfig = runConfig,
                 Shell = shell,
                 Stdin = stdin,
+                StdinOpen = stdinOpen,
                 TimeoutSeconds = timeoutSeconds,
                 TtlSeconds = ttlSeconds,
             };

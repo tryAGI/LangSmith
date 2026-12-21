@@ -4,19 +4,19 @@
 namespace LangSmith
 {
     /// <summary>
-    /// Agent a request was refused or flagged for, and how the request named it.
+    /// Agent a request was refused or flagged for, or ran as, and how the request named it.
     /// </summary>
     public sealed partial class AuditLogAgentCheck
     {
         /// <summary>
-        /// agent_disabled: a workspace admin disabled the agent. agent_mismatch: the request's agent access token names another agent than its API key.
+        /// agent_disabled: a workspace admin disabled the agent. agent_mismatch: the request's agent access token names another agent than its API key. agent_found: the request ran as the agent its agent service account belongs to.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("outcome")]
         [global::System.Text.Json.Serialization.JsonRequired]
         public required string Outcome { get; set; }
 
         /// <summary>
-        /// How the request named the agent: key (an API key bound to the agent), access_token, or fleet_agent. For a refused token request, how the agent proved itself, as in ls_proof.
+        /// How the request named the agent: key (an API key bound to the agent), agent_service_account (a federated login as the agent's service account), access_token, or fleet_agent. For a refused token request, how the agent proved itself, as in ls_proof.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("found_by")]
         public string? FoundBy { get; set; }
@@ -55,10 +55,10 @@ namespace LangSmith
         /// Initializes a new instance of the <see cref="AuditLogAgentCheck" /> class.
         /// </summary>
         /// <param name="outcome">
-        /// agent_disabled: a workspace admin disabled the agent. agent_mismatch: the request's agent access token names another agent than its API key.
+        /// agent_disabled: a workspace admin disabled the agent. agent_mismatch: the request's agent access token names another agent than its API key. agent_found: the request ran as the agent its agent service account belongs to.
         /// </param>
         /// <param name="foundBy">
-        /// How the request named the agent: key (an API key bound to the agent), access_token, or fleet_agent. For a refused token request, how the agent proved itself, as in ls_proof.
+        /// How the request named the agent: key (an API key bound to the agent), agent_service_account (a federated login as the agent's service account), access_token, or fleet_agent. For a refused token request, how the agent proved itself, as in ls_proof.
         /// </param>
         /// <param name="lsAgentId"></param>
         /// <param name="lsAgentUuid"></param>

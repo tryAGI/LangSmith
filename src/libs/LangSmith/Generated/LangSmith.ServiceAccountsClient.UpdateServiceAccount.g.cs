@@ -369,7 +369,7 @@ namespace LangSmith
                                 retryReason: global::System.String.Empty,
                                 cancellationToken: __effectiveCancellationToken)).ConfigureAwait(false);
                 }
-                            // Invalid change, such as an empty workspace list or editing a tracing account.
+                            // Invalid change, such as an empty workspace list or editing a tracing account or an agent's account.
                             if ((int)__response.StatusCode == 400)
                             {
                                 string? __content_400 = null;

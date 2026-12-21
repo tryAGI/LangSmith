@@ -345,7 +345,7 @@ namespace LangSmith
                                 retryReason: global::System.String.Empty,
                                 cancellationToken: __effectiveCancellationToken)).ConfigureAwait(false);
                 }
-                            // This account can't be deleted here, such as a tracing account.
+                            // This account can't be deleted here, such as a tracing account or an agent's account.
                             if ((int)__response.StatusCode == 400)
                             {
                                 string? __content_400 = null;
