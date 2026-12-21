@@ -14,6 +14,11 @@ namespace LangSmith
         /// `{"window": "hourly"|"daily"|"weekly"|"monthly", "limit_usd": &lt;number&gt;}`<br/>
         /// - `spend_cap` / `default_spend_cap`, a limit per window:<br/>
         /// `{"version": 2, "limits": [{"window": "hourly"|"daily"|"weekly"|"monthly", "limit_usd": &lt;number&gt;}]}`<br/>
+        /// - `spend_cap` / `default_spend_cap`, a budget for a fixed period:<br/>
+        /// `{"version": 2, "limits": [{"window": "custom", "limit_usd": &lt;number&gt;, "start_time": "&lt;RFC 3339&gt;", "end_time": "&lt;RFC 3339&gt;"}]}`<br/>
+        /// `start_time` and `end_time` fall on the hour (UTC) and are at most 3 years apart. Custom limits may use<br/>
+        /// different periods, e.g. one per semester; each caps spend within its own period. Requests are blocked<br/>
+        /// unless at least one of the policy's custom periods is open.<br/>
         /// - `guard`:<br/>
         /// `{"version": 1, "detect": {"pii": &lt;bool&gt;, "secrets": &lt;bool&gt;, "custom": [{"pattern": "&lt;regex&gt;"}]}, "timeout_seconds": &lt;number&gt;, "timeout_action": "allow"|"block"}`<br/>
         /// `timeout_seconds` (optional, 0.1–30) caps guard pipeline execution time; defaults to 2s. `timeout_action` defaults to `allow`.<br/>
@@ -94,6 +99,11 @@ namespace LangSmith
         /// `{"window": "hourly"|"daily"|"weekly"|"monthly", "limit_usd": &lt;number&gt;}`<br/>
         /// - `spend_cap` / `default_spend_cap`, a limit per window:<br/>
         /// `{"version": 2, "limits": [{"window": "hourly"|"daily"|"weekly"|"monthly", "limit_usd": &lt;number&gt;}]}`<br/>
+        /// - `spend_cap` / `default_spend_cap`, a budget for a fixed period:<br/>
+        /// `{"version": 2, "limits": [{"window": "custom", "limit_usd": &lt;number&gt;, "start_time": "&lt;RFC 3339&gt;", "end_time": "&lt;RFC 3339&gt;"}]}`<br/>
+        /// `start_time` and `end_time` fall on the hour (UTC) and are at most 3 years apart. Custom limits may use<br/>
+        /// different periods, e.g. one per semester; each caps spend within its own period. Requests are blocked<br/>
+        /// unless at least one of the policy's custom periods is open.<br/>
         /// - `guard`:<br/>
         /// `{"version": 1, "detect": {"pii": &lt;bool&gt;, "secrets": &lt;bool&gt;, "custom": [{"pattern": "&lt;regex&gt;"}]}, "timeout_seconds": &lt;number&gt;, "timeout_action": "allow"|"block"}`<br/>
         /// `timeout_seconds` (optional, 0.1–30) caps guard pipeline execution time; defaults to 2s. `timeout_action` defaults to `allow`.<br/>
@@ -174,6 +184,11 @@ namespace LangSmith
         /// `{"window": "hourly"|"daily"|"weekly"|"monthly", "limit_usd": &lt;number&gt;}`<br/>
         /// - `spend_cap` / `default_spend_cap`, a limit per window:<br/>
         /// `{"version": 2, "limits": [{"window": "hourly"|"daily"|"weekly"|"monthly", "limit_usd": &lt;number&gt;}]}`<br/>
+        /// - `spend_cap` / `default_spend_cap`, a budget for a fixed period:<br/>
+        /// `{"version": 2, "limits": [{"window": "custom", "limit_usd": &lt;number&gt;, "start_time": "&lt;RFC 3339&gt;", "end_time": "&lt;RFC 3339&gt;"}]}`<br/>
+        /// `start_time` and `end_time` fall on the hour (UTC) and are at most 3 years apart. Custom limits may use<br/>
+        /// different periods, e.g. one per semester; each caps spend within its own period. Requests are blocked<br/>
+        /// unless at least one of the policy's custom periods is open.<br/>
         /// - `guard`:<br/>
         /// `{"version": 1, "detect": {"pii": &lt;bool&gt;, "secrets": &lt;bool&gt;, "custom": [{"pattern": "&lt;regex&gt;"}]}, "timeout_seconds": &lt;number&gt;, "timeout_action": "allow"|"block"}`<br/>
         /// `timeout_seconds` (optional, 0.1–30) caps guard pipeline execution time; defaults to 2s. `timeout_action` defaults to `allow`.<br/>
