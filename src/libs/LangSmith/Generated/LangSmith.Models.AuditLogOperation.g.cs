@@ -211,6 +211,10 @@ namespace LangSmith
         /// <summary>
         ///
         /// </summary>
+        CreateAgentFederatedLogin,
+        /// <summary>
+        ///
+        /// </summary>
         CreateAgentPolicy,
         /// <summary>
         ///
@@ -696,6 +700,10 @@ namespace LangSmith
         ///
         /// </summary>
         DeleteAgentEnvironmentApiKey,
+        /// <summary>
+        ///
+        /// </summary>
+        DeleteAgentFederatedLogin,
         /// <summary>
         ///
         /// </summary>
@@ -2728,6 +2736,7 @@ namespace LangSmith
                 AuditLogOperation.CreateAgentAuthOutboundIdentity => "create_agent_auth_outbound_identity",
                 AuditLogOperation.CreateAgentEnvironment => "create_agent_environment",
                 AuditLogOperation.CreateAgentEnvironmentApiKey => "create_agent_environment_api_key",
+                AuditLogOperation.CreateAgentFederatedLogin => "create_agent_federated_login",
                 AuditLogOperation.CreateAgentPolicy => "create_agent_policy",
                 AuditLogOperation.CreateAgentRuntimeBinding => "create_agent_runtime_binding",
                 AuditLogOperation.CreateAlertRule => "create_alert_rule",
@@ -2850,6 +2859,7 @@ namespace LangSmith
                 AuditLogOperation.DeleteAgentAuthOidcIntegration => "delete_agent_auth_oidc_integration",
                 AuditLogOperation.DeleteAgentAuthOutboundIdentity => "delete_agent_auth_outbound_identity",
                 AuditLogOperation.DeleteAgentEnvironmentApiKey => "delete_agent_environment_api_key",
+                AuditLogOperation.DeleteAgentFederatedLogin => "delete_agent_federated_login",
                 AuditLogOperation.DeleteAgentPolicy => "delete_agent_policy",
                 AuditLogOperation.DeleteAlertRule => "delete_alert_rule",
                 AuditLogOperation.DeleteAnnotationQueue => "delete_annotation_queue",
@@ -3402,6 +3412,7 @@ namespace LangSmith
                 "create_agent_auth_outbound_identity" => AuditLogOperation.CreateAgentAuthOutboundIdentity,
                 "create_agent_environment" => AuditLogOperation.CreateAgentEnvironment,
                 "create_agent_environment_api_key" => AuditLogOperation.CreateAgentEnvironmentApiKey,
+                "create_agent_federated_login" => AuditLogOperation.CreateAgentFederatedLogin,
                 "create_agent_policy" => AuditLogOperation.CreateAgentPolicy,
                 "create_agent_runtime_binding" => AuditLogOperation.CreateAgentRuntimeBinding,
                 "create_alert_rule" => AuditLogOperation.CreateAlertRule,
@@ -3524,6 +3535,7 @@ namespace LangSmith
                 "delete_agent_auth_oidc_integration" => AuditLogOperation.DeleteAgentAuthOidcIntegration,
                 "delete_agent_auth_outbound_identity" => AuditLogOperation.DeleteAgentAuthOutboundIdentity,
                 "delete_agent_environment_api_key" => AuditLogOperation.DeleteAgentEnvironmentApiKey,
+                "delete_agent_federated_login" => AuditLogOperation.DeleteAgentFederatedLogin,
                 "delete_agent_policy" => AuditLogOperation.DeleteAgentPolicy,
                 "delete_alert_rule" => AuditLogOperation.DeleteAlertRule,
                 "delete_annotation_queue" => AuditLogOperation.DeleteAnnotationQueue,
