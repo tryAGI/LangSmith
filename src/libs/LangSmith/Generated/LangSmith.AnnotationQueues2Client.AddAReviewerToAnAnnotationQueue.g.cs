@@ -58,7 +58,7 @@ namespace LangSmith
 
         /// <summary>
         /// Add a reviewer to an annotation queue<br/>
-        /// Assigns a single identity as a reviewer for the queue. Idempotent.
+        /// Adds a workspace member, by identity ID, to the queue's assigned reviewers. Adding someone who is already a reviewer changes nothing and still returns 201. Requires permission to update the queue. When multi-reviewer queues are on for the workspace and the queue is a single queue, the person must be an active workspace member who can update the queue and create feedback, or the request fails with 400; if the queue's reviews per item is set, the new reviewer can be given pending reviews nobody has opened (see should_redistribute).
         /// </summary>
         /// <param name="queueId"></param>
         /// <param name="request"></param>
@@ -84,7 +84,7 @@ namespace LangSmith
         }
         /// <summary>
         /// Add a reviewer to an annotation queue<br/>
-        /// Assigns a single identity as a reviewer for the queue. Idempotent.
+        /// Adds a workspace member, by identity ID, to the queue's assigned reviewers. Adding someone who is already a reviewer changes nothing and still returns 201. Requires permission to update the queue. When multi-reviewer queues are on for the workspace and the queue is a single queue, the person must be an active workspace member who can update the queue and create feedback, or the request fails with 400; if the queue's reviews per item is set, the new reviewer can be given pending reviews nobody has opened (see should_redistribute).
         /// </summary>
         /// <param name="queueId"></param>
         /// <param name="request"></param>
@@ -366,19 +366,19 @@ namespace LangSmith
                             {
                                 string? __content_400 = null;
                                 global::System.Exception? __exception_400 = null;
-                                global::System.Collections.Generic.Dictionary<string, string>? __value_400 = null;
+                                global::LangSmith.AnnotationqueuesReviewerErrorResponse? __value_400 = null;
                                 try
                                 {
                                     if (__effectiveReadResponseAsString)
                                     {
                                         __content_400 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
-                                        __value_400 = __content_400 is not { Length: > 0 } ? null : (global::System.Collections.Generic.Dictionary<string, string>?)global::System.Text.Json.JsonSerializer.Deserialize(__content_400, typeof(global::System.Collections.Generic.Dictionary<string, string>), JsonSerializerContext);
+                                        __value_400 = __content_400 is not { Length: > 0 } ? null : global::LangSmith.AnnotationqueuesReviewerErrorResponse.FromJson(__content_400, JsonSerializerContext);
                                     }
                                     else
                                     {
                                         __content_400 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
 
-                                        __value_400 = __content_400 is not { Length: > 0 } ? null : (global::System.Collections.Generic.Dictionary<string, string>?)global::System.Text.Json.JsonSerializer.Deserialize(__content_400, typeof(global::System.Collections.Generic.Dictionary<string, string>), JsonSerializerContext);
+                                        __value_400 = __content_400 is not { Length: > 0 } ? null : global::LangSmith.AnnotationqueuesReviewerErrorResponse.FromJson(__content_400, JsonSerializerContext);
                                     }
                                 }
                                 catch (global::System.Exception __ex)
@@ -387,7 +387,7 @@ namespace LangSmith
                                 }
 
 
-                                throw global::LangSmith.ApiException<global::System.Collections.Generic.Dictionary<string, string>>.Create(
+                                throw global::LangSmith.ApiException<global::LangSmith.AnnotationqueuesReviewerErrorResponse>.Create(
                                     statusCode: __response.StatusCode,
                                     message: __content_400 is { Length: > 0 } ? __content_400 : __response.ReasonPhrase ?? string.Empty,
                                     innerException: __exception_400,
@@ -398,24 +398,61 @@ namespace LangSmith
                                         h => h.Key,
                                         h => h.Value));
                             }
-                            // Not Found
+                            // Missing the queue update permission (text/plain), or denied access to this queue (JSON with detail)
+                            if ((int)__response.StatusCode == 403)
+                            {
+                                string? __content_403 = null;
+                                global::System.Exception? __exception_403 = null;
+                                global::System.Collections.Generic.Dictionary<string, string>? __value_403 = null;
+                                try
+                                {
+                                    if (__effectiveReadResponseAsString)
+                                    {
+                                        __content_403 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
+                                        __value_403 = __content_403 is not { Length: > 0 } ? null : (global::System.Collections.Generic.Dictionary<string, string>?)global::System.Text.Json.JsonSerializer.Deserialize(__content_403, typeof(global::System.Collections.Generic.Dictionary<string, string>), JsonSerializerContext);
+                                    }
+                                    else
+                                    {
+                                        __content_403 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
+
+                                        __value_403 = __content_403 is not { Length: > 0 } ? null : (global::System.Collections.Generic.Dictionary<string, string>?)global::System.Text.Json.JsonSerializer.Deserialize(__content_403, typeof(global::System.Collections.Generic.Dictionary<string, string>), JsonSerializerContext);
+                                    }
+                                }
+                                catch (global::System.Exception __ex)
+                                {
+                                    __exception_403 = __ex;
+                                }
+
+
+                                throw global::LangSmith.ApiException<global::System.Collections.Generic.Dictionary<string, string>>.Create(
+                                    statusCode: __response.StatusCode,
+                                    message: __content_403 is { Length: > 0 } ? __content_403 : __response.ReasonPhrase ?? string.Empty,
+                                    innerException: __exception_403,
+                                    responseBody: __content_403,
+                                    responseObject: __value_403,
+                                    responseHeaders: global::System.Linq.Enumerable.ToDictionary(
+                                        __response.Headers,
+                                        h => h.Key,
+                                        h => h.Value));
+                            }
+                            // Queue not found. When the access check finds no queue, the body is JSON with only detail.
                             if ((int)__response.StatusCode == 404)
                             {
                                 string? __content_404 = null;
                                 global::System.Exception? __exception_404 = null;
-                                global::System.Collections.Generic.Dictionary<string, string>? __value_404 = null;
+                                global::LangSmith.AnnotationqueuesReviewerErrorResponse? __value_404 = null;
                                 try
                                 {
                                     if (__effectiveReadResponseAsString)
                                     {
                                         __content_404 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
-                                        __value_404 = __content_404 is not { Length: > 0 } ? null : (global::System.Collections.Generic.Dictionary<string, string>?)global::System.Text.Json.JsonSerializer.Deserialize(__content_404, typeof(global::System.Collections.Generic.Dictionary<string, string>), JsonSerializerContext);
+                                        __value_404 = __content_404 is not { Length: > 0 } ? null : global::LangSmith.AnnotationqueuesReviewerErrorResponse.FromJson(__content_404, JsonSerializerContext);
                                     }
                                     else
                                     {
                                         __content_404 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
 
-                                        __value_404 = __content_404 is not { Length: > 0 } ? null : (global::System.Collections.Generic.Dictionary<string, string>?)global::System.Text.Json.JsonSerializer.Deserialize(__content_404, typeof(global::System.Collections.Generic.Dictionary<string, string>), JsonSerializerContext);
+                                        __value_404 = __content_404 is not { Length: > 0 } ? null : global::LangSmith.AnnotationqueuesReviewerErrorResponse.FromJson(__content_404, JsonSerializerContext);
                                     }
                                 }
                                 catch (global::System.Exception __ex)
@@ -424,7 +461,7 @@ namespace LangSmith
                                 }
 
 
-                                throw global::LangSmith.ApiException<global::System.Collections.Generic.Dictionary<string, string>>.Create(
+                                throw global::LangSmith.ApiException<global::LangSmith.AnnotationqueuesReviewerErrorResponse>.Create(
                                     statusCode: __response.StatusCode,
                                     message: __content_404 is { Length: > 0 } ? __content_404 : __response.ReasonPhrase ?? string.Empty,
                                     innerException: __exception_404,
@@ -440,19 +477,19 @@ namespace LangSmith
                             {
                                 string? __content_500 = null;
                                 global::System.Exception? __exception_500 = null;
-                                global::System.Collections.Generic.Dictionary<string, string>? __value_500 = null;
+                                global::LangSmith.AnnotationqueuesReviewerErrorResponse? __value_500 = null;
                                 try
                                 {
                                     if (__effectiveReadResponseAsString)
                                     {
                                         __content_500 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
-                                        __value_500 = __content_500 is not { Length: > 0 } ? null : (global::System.Collections.Generic.Dictionary<string, string>?)global::System.Text.Json.JsonSerializer.Deserialize(__content_500, typeof(global::System.Collections.Generic.Dictionary<string, string>), JsonSerializerContext);
+                                        __value_500 = __content_500 is not { Length: > 0 } ? null : global::LangSmith.AnnotationqueuesReviewerErrorResponse.FromJson(__content_500, JsonSerializerContext);
                                     }
                                     else
                                     {
                                         __content_500 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
 
-                                        __value_500 = __content_500 is not { Length: > 0 } ? null : (global::System.Collections.Generic.Dictionary<string, string>?)global::System.Text.Json.JsonSerializer.Deserialize(__content_500, typeof(global::System.Collections.Generic.Dictionary<string, string>), JsonSerializerContext);
+                                        __value_500 = __content_500 is not { Length: > 0 } ? null : global::LangSmith.AnnotationqueuesReviewerErrorResponse.FromJson(__content_500, JsonSerializerContext);
                                     }
                                 }
                                 catch (global::System.Exception __ex)
@@ -461,7 +498,7 @@ namespace LangSmith
                                 }
 
 
-                                throw global::LangSmith.ApiException<global::System.Collections.Generic.Dictionary<string, string>>.Create(
+                                throw global::LangSmith.ApiException<global::LangSmith.AnnotationqueuesReviewerErrorResponse>.Create(
                                     statusCode: __response.StatusCode,
                                     message: __content_500 is { Length: > 0 } ? __content_500 : __response.ReasonPhrase ?? string.Empty,
                                     innerException: __exception_500,
@@ -570,10 +607,12 @@ namespace LangSmith
         }
         /// <summary>
         /// Add a reviewer to an annotation queue<br/>
-        /// Assigns a single identity as a reviewer for the queue. Idempotent.
+        /// Adds a workspace member, by identity ID, to the queue's assigned reviewers. Adding someone who is already a reviewer changes nothing and still returns 201. Requires permission to update the queue. When multi-reviewer queues are on for the workspace and the queue is a single queue, the person must be an active workspace member who can update the queue and create feedback, or the request fails with 400; if the queue's reviews per item is set, the new reviewer can be given pending reviews nobody has opened (see should_redistribute).
         /// </summary>
         /// <param name="queueId"></param>
-        /// <param name="identityId"></param>
+        /// <param name="identityId">
+        /// Identity ID of the workspace member to add: the id in a queue's assigned_reviewers, not a user ID.
+        /// </param>
         /// <param name="shouldRedistribute">
         /// Give the new reviewer pending reviews nobody has opened. Defaults to true. Only applies when the queue's reviews per item is a number.
         /// </param>

@@ -63,7 +63,9 @@ namespace LangSmith
         /// file tree (system prompt, tools, subagents, skills) at the<br/>
         /// latest commit. Pass `include=owner` to resolve `owner_id` into<br/>
         /// an `owner` object, and/or `include=files` to also receive the<br/>
-        /// raw file map.<br/>
+        /// raw file map. For agents shared from another workspace, the<br/>
+        /// response is read-only and contains only files stored directly<br/>
+        /// in the home workspace's agent repository, not linked files.<br/>
         /// Responses include `system_prompt` and `instructions` with the<br/>
         /// same value; `instructions` is deprecated.
         /// </summary>
@@ -94,7 +96,9 @@ namespace LangSmith
         /// file tree (system prompt, tools, subagents, skills) at the<br/>
         /// latest commit. Pass `include=owner` to resolve `owner_id` into<br/>
         /// an `owner` object, and/or `include=files` to also receive the<br/>
-        /// raw file map.<br/>
+        /// raw file map. For agents shared from another workspace, the<br/>
+        /// response is read-only and contains only files stored directly<br/>
+        /// in the home workspace's agent repository, not linked files.<br/>
         /// Responses include `system_prompt` and `instructions` with the<br/>
         /// same value; `instructions` is deprecated.
         /// </summary>

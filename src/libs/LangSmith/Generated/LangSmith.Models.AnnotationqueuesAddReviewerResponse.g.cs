@@ -9,7 +9,7 @@ namespace LangSmith
     public sealed partial class AnnotationqueuesAddReviewerResponse
     {
         /// <summary>
-        ///
+        /// Identity ID of the reviewer that was added.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("identity_id")]
         public string? IdentityId { get; set; }
@@ -23,7 +23,9 @@ namespace LangSmith
         /// <summary>
         /// Initializes a new instance of the <see cref="AnnotationqueuesAddReviewerResponse" /> class.
         /// </summary>
-        /// <param name="identityId"></param>
+        /// <param name="identityId">
+        /// Identity ID of the reviewer that was added.
+        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif

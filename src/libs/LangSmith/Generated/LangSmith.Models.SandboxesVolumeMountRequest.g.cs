@@ -1,4 +1,6 @@
 
+#pragma warning disable CS0618 // Type or member is obsolete
+
 #nullable enable
 
 namespace LangSmith
@@ -16,9 +18,10 @@ namespace LangSmith
         public required string MountPath { get; set; }
 
         /// <summary>
-        /// ReadOnly mounts the volume read-only; many sandboxes may do so at once.
+        /// ReadOnly mounts the volume read-only; many sandboxes may do so at once. Deprecated: multi-sandbox access is moving to volume-level access_mode.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("read_only")]
+        [global::System.Obsolete("This property marked as deprecated.")]
         public bool? ReadOnly { get; set; }
 
         /// <summary>
@@ -43,19 +46,14 @@ namespace LangSmith
         /// <param name="volume">
         /// Volume is the volume's ID or name.
         /// </param>
-        /// <param name="readOnly">
-        /// ReadOnly mounts the volume read-only; many sandboxes may do so at once.
-        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public SandboxesVolumeMountRequest(
             string mountPath,
-            string volume,
-            bool? readOnly)
+            string volume)
         {
             this.MountPath = mountPath ?? throw new global::System.ArgumentNullException(nameof(mountPath));
-            this.ReadOnly = readOnly;
             this.Volume = volume ?? throw new global::System.ArgumentNullException(nameof(volume));
         }
 
