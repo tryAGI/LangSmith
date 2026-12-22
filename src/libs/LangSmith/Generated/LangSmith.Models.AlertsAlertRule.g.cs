@@ -65,6 +65,12 @@ namespace LangSmith
         /// <summary>
         ///
         /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("muted_until")]
+        public string? MutedUntil { get; set; }
+
+        /// <summary>
+        ///
+        /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("name")]
         [global::System.Text.Json.Serialization.JsonRequired]
         public required string Name { get; set; }
@@ -88,6 +94,13 @@ namespace LangSmith
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("session_name")]
         public string? SessionName { get; set; }
+
+        /// <summary>
+        ///
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("status")]
+        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::LangSmith.JsonConverters.AlertsAlertRuleStatusJsonConverter))]
+        public global::LangSmith.AlertsAlertRuleStatus? Status { get; set; }
 
         /// <summary>
         ///
@@ -154,8 +167,10 @@ namespace LangSmith
         /// evaluated on. Edits that change what is counted move it forward.
         /// </param>
         /// <param name="id"></param>
+        /// <param name="mutedUntil"></param>
         /// <param name="sessionId"></param>
         /// <param name="sessionName"></param>
+        /// <param name="status"></param>
         /// <param name="threshold"></param>
         /// <param name="thresholdMultiplier"></param>
         /// <param name="thresholdWindowMinutes"></param>
@@ -176,8 +191,10 @@ namespace LangSmith
             string? filter,
             string? historyStartedAt,
             string? id,
+            string? mutedUntil,
             string? sessionId,
             string? sessionName,
+            global::LangSmith.AlertsAlertRuleStatus? status,
             double? threshold,
             double? thresholdMultiplier,
             int? thresholdWindowMinutes,
@@ -191,10 +208,12 @@ namespace LangSmith
             this.Filter = filter;
             this.HistoryStartedAt = historyStartedAt;
             this.Id = id;
+            this.MutedUntil = mutedUntil;
             this.Name = name ?? throw new global::System.ArgumentNullException(nameof(name));
             this.Operator = @operator;
             this.SessionId = sessionId;
             this.SessionName = sessionName;
+            this.Status = status;
             this.Threshold = threshold;
             this.ThresholdMultiplier = thresholdMultiplier;
             this.ThresholdWindowMinutes = thresholdWindowMinutes;
