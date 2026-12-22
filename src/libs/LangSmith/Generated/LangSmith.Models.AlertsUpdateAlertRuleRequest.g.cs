@@ -9,25 +9,25 @@ namespace LangSmith
     public sealed partial class AlertsUpdateAlertRuleRequest
     {
         /// <summary>
-        ///
+        /// The rule's actions. Replaces every current action; resend an action with its ID to keep it. At least one. Required unless the request only sets status.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("actions")]
         public global::System.Collections.Generic.IList<global::LangSmith.AlertsAlertActionBase>? Actions { get; set; }
 
         /// <summary>
-        ///
+        /// For a timed mute, when the mute ends. Must be in the future; omit for an indefinite mute.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("muted_until")]
         public string? MutedUntil { get; set; }
 
         /// <summary>
-        ///
+        /// The full rule. Required unless the request only sets status.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("rule")]
         public global::LangSmith.AlertsAlertRuleBase? Rule { get; set; }
 
         /// <summary>
-        ///
+        /// Set to muted or active to mute or unmute the rule without changing it or its actions.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("status")]
         [global::System.Text.Json.Serialization.JsonConverter(typeof(global::LangSmith.JsonConverters.AlertsUpdateAlertRuleRequestStatusJsonConverter))]
@@ -42,10 +42,18 @@ namespace LangSmith
         /// <summary>
         /// Initializes a new instance of the <see cref="AlertsUpdateAlertRuleRequest" /> class.
         /// </summary>
-        /// <param name="actions"></param>
-        /// <param name="mutedUntil"></param>
-        /// <param name="rule"></param>
-        /// <param name="status"></param>
+        /// <param name="actions">
+        /// The rule's actions. Replaces every current action; resend an action with its ID to keep it. At least one. Required unless the request only sets status.
+        /// </param>
+        /// <param name="mutedUntil">
+        /// For a timed mute, when the mute ends. Must be in the future; omit for an indefinite mute.
+        /// </param>
+        /// <param name="rule">
+        /// The full rule. Required unless the request only sets status.
+        /// </param>
+        /// <param name="status">
+        /// Set to muted or active to mute or unmute the rule without changing it or its actions.
+        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif

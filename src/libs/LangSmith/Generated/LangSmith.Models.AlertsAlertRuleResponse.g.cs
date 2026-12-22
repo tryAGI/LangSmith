@@ -9,7 +9,7 @@ namespace LangSmith
     public sealed partial class AlertsAlertRuleResponse
     {
         /// <summary>
-        ///
+        /// Notifications the rule sends when it fires.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("actions")]
         public global::System.Collections.Generic.IList<global::LangSmith.AlertsAlertAction>? Actions { get; set; }
@@ -29,7 +29,9 @@ namespace LangSmith
         /// <summary>
         /// Initializes a new instance of the <see cref="AlertsAlertRuleResponse" /> class.
         /// </summary>
-        /// <param name="actions"></param>
+        /// <param name="actions">
+        /// Notifications the rule sends when it fires.
+        /// </param>
         /// <param name="rule"></param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]

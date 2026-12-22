@@ -9,7 +9,7 @@ namespace LangSmith
     public sealed partial class AlertsCreateAlertRuleRequest
     {
         /// <summary>
-        ///
+        /// Notifications sent when the rule fires. At least one.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("actions")]
         [global::System.Text.Json.Serialization.JsonRequired]
@@ -31,7 +31,9 @@ namespace LangSmith
         /// <summary>
         /// Initializes a new instance of the <see cref="AlertsCreateAlertRuleRequest" /> class.
         /// </summary>
-        /// <param name="actions"></param>
+        /// <param name="actions">
+        /// Notifications sent when the rule fires. At least one.
+        /// </param>
         /// <param name="rule"></param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]

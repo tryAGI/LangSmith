@@ -4,20 +4,20 @@
 namespace LangSmith
 {
     /// <summary>
-    ///
+    /// How runs in the window are combined: avg (run_latency, feedback_score), sum (counts), or pct (counts as a percentage of the runs matching denominator_filter).
     /// </summary>
     public enum AlertsAlertRuleBaseAggregation
     {
         /// <summary>
-        ///
+        /// avg (run_latency, feedback_score), sum (counts), or pct (counts as a percentage of the runs matching denominator_filter).
         /// </summary>
         Avg,
         /// <summary>
-        ///
+        /// avg (run_latency, feedback_score), sum (counts), or pct (counts as a percentage of the runs matching denominator_filter).
         /// </summary>
         Pct,
         /// <summary>
-        ///
+        /// avg (run_latency, feedback_score), sum (counts), or pct (counts as a percentage of the runs matching denominator_filter).
         /// </summary>
         Sum,
     }

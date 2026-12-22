@@ -4,16 +4,16 @@
 namespace LangSmith
 {
     /// <summary>
-    ///
+    /// Type of rule: threshold fires when the metric crosses threshold; change fires when the metric moves by threshold_multiplier compared with an earlier window.
     /// </summary>
     public enum AlertsAlertRuleBaseType
     {
         /// <summary>
-        ///
+        /// threshold fires when the metric crosses threshold; change fires when the metric moves by threshold_multiplier compared with an earlier window.
         /// </summary>
         Change,
         /// <summary>
-        ///
+        /// threshold fires when the metric crosses threshold; change fires when the metric moves by threshold_multiplier compared with an earlier window.
         /// </summary>
         Threshold,
     }

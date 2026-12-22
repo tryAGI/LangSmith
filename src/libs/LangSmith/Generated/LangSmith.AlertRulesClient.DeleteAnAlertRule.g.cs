@@ -58,7 +58,7 @@ namespace LangSmith
 
         /// <summary>
         /// Delete an alert rule<br/>
-        /// Deletes an alert rule
+        /// Deletes an alert rule and its actions.
         /// </summary>
         /// <param name="sessionId"></param>
         /// <param name="alertRuleId"></param>
@@ -82,7 +82,7 @@ namespace LangSmith
         }
         /// <summary>
         /// Delete an alert rule<br/>
-        /// Deletes an alert rule
+        /// Deletes an alert rule and its actions.
         /// </summary>
         /// <param name="sessionId"></param>
         /// <param name="alertRuleId"></param>

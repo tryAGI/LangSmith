@@ -4,24 +4,24 @@
 namespace LangSmith
 {
     /// <summary>
-    ///
+    /// Comparison with the threshold: gte, lte, gt or lt.
     /// </summary>
     public enum AlertsAlertRuleBaseOperator
     {
         /// <summary>
-        ///
+        /// gte, lte, gt or lt.
         /// </summary>
         Gt,
         /// <summary>
-        ///
+        /// gte, lte, gt or lt.
         /// </summary>
         Gte,
         /// <summary>
-        ///
+        /// gte, lte, gt or lt.
         /// </summary>
         Lt,
         /// <summary>
-        ///
+        /// gte, lte, gt or lt.
         /// </summary>
         Lte,
     }
