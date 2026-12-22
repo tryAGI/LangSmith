@@ -4,7 +4,7 @@
 namespace LangSmith
 {
     /// <summary>
-    ///
+    /// Set to muted or active to mute or unmute the rule without changing it or its actions.
     /// </summary>
     public enum AlertsUpdateAlertRuleRequestStatus
     {

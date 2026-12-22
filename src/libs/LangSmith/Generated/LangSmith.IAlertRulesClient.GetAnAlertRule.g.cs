@@ -6,7 +6,7 @@ namespace LangSmith
     {
         /// <summary>
         /// Get an alert rule<br/>
-        /// Gets an alert rule.
+        /// Gets an alert rule and its actions.
         /// </summary>
         /// <param name="sessionId"></param>
         /// <param name="alertRuleId"></param>
@@ -20,7 +20,7 @@ namespace LangSmith
             global::System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Get an alert rule<br/>
-        /// Gets an alert rule.
+        /// Gets an alert rule and its actions.
         /// </summary>
         /// <param name="sessionId"></param>
         /// <param name="alertRuleId"></param>

@@ -4,7 +4,7 @@
 namespace LangSmith
 {
     /// <summary>
-    ///
+    /// Whether the rule is active or muted. A muted rule is evaluated but sends no notifications.
     /// </summary>
     public enum AlertsAlertRuleStatus
     {

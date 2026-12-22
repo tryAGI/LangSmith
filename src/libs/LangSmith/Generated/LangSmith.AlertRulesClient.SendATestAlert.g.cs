@@ -6,7 +6,7 @@ namespace LangSmith
     public partial class AlertRulesClient
     {
 
-        private static readonly global::LangSmith.AutoSDKServer[] s_TestAnAlertActionToDetermineIfConfigurationIsValidServers = new global::LangSmith.AutoSDKServer[]
+        private static readonly global::LangSmith.AutoSDKServer[] s_SendATestAlertServers = new global::LangSmith.AutoSDKServer[]
         {            new global::LangSmith.AutoSDKServer(
                 id: "https-api-smith-langchain-com",
                 name: "api.smith.langchain.com",
@@ -20,7 +20,7 @@ namespace LangSmith
         };
 
 
-        private static readonly global::LangSmith.EndPointSecurityRequirement s_TestAnAlertActionToDetermineIfConfigurationIsValidSecurityRequirement0 =
+        private static readonly global::LangSmith.EndPointSecurityRequirement s_SendATestAlertSecurityRequirement0 =
             new global::LangSmith.EndPointSecurityRequirement
             {
                 Authorizations = new global::LangSmith.EndPointAuthorizationRequirement[]
@@ -34,46 +34,48 @@ namespace LangSmith
                     },
                 },
             };
-        private static readonly global::LangSmith.EndPointSecurityRequirement[] s_TestAnAlertActionToDetermineIfConfigurationIsValidSecurityRequirements =
+        private static readonly global::LangSmith.EndPointSecurityRequirement[] s_SendATestAlertSecurityRequirements =
             new global::LangSmith.EndPointSecurityRequirement[]
-            {                s_TestAnAlertActionToDetermineIfConfigurationIsValidSecurityRequirement0,
+            {                s_SendATestAlertSecurityRequirement0,
             };
-        partial void PrepareTestAnAlertActionToDetermineIfConfigurationIsValidArguments(
+        partial void PrepareSendATestAlertArguments(
             global::System.Net.Http.HttpClient httpClient,
             ref string sessionId,
-            ref string alertRuleId);
-        partial void PrepareTestAnAlertActionToDetermineIfConfigurationIsValidRequest(
+            global::LangSmith.AlertsCreateAlertRuleRequest request);
+        partial void PrepareSendATestAlertRequest(
             global::System.Net.Http.HttpClient httpClient,
             global::System.Net.Http.HttpRequestMessage httpRequestMessage,
             string sessionId,
-            string alertRuleId);
-        partial void ProcessTestAnAlertActionToDetermineIfConfigurationIsValidResponse(
+            global::LangSmith.AlertsCreateAlertRuleRequest request);
+        partial void ProcessSendATestAlertResponse(
             global::System.Net.Http.HttpClient httpClient,
             global::System.Net.Http.HttpResponseMessage httpResponseMessage);
 
-        partial void ProcessTestAnAlertActionToDetermineIfConfigurationIsValidResponseContent(
+        partial void ProcessSendATestAlertResponseContent(
             global::System.Net.Http.HttpClient httpClient,
             global::System.Net.Http.HttpResponseMessage httpResponseMessage,
             ref string content);
 
         /// <summary>
-        /// Test an alert action to determine if configuration is valid<br/>
-        /// Tests an alert action which will fire a notification to all configured recipients if the configuration is valid.
+        /// Send a test alert<br/>
+        /// Sends a test notification to each action in the request body, with [Test] before the rule's name and description, so you can check the configuration before saving. Nothing is saved, and Engine is never notified. Requires runs:read on the project; a Dynatrace or PagerDuty action that uses a workspace secret also requires workspaces:manage-secrets.
         /// </summary>
         /// <param name="sessionId"></param>
-        /// <param name="alertRuleId"></param>
+        /// <param name="request"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::LangSmith.ApiException"></exception>
-        public async global::System.Threading.Tasks.Task<string> TestAnAlertActionToDetermineIfConfigurationIsValidAsync(
+        public async global::System.Threading.Tasks.Task<string> SendATestAlertAsync(
             string sessionId,
-            string alertRuleId,
+
+            global::LangSmith.AlertsCreateAlertRuleRequest request,
             global::LangSmith.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
         {
-            var __response = await TestAnAlertActionToDetermineIfConfigurationIsValidAsResponseAsync(
+            var __response = await SendATestAlertAsResponseAsync(
                 sessionId: sessionId,
-                alertRuleId: alertRuleId,
+
+                request: request,
                 requestOptions: requestOptions,
                 cancellationToken: cancellationToken
             ).ConfigureAwait(false);
@@ -81,32 +83,35 @@ namespace LangSmith
             return __response.Body;
         }
         /// <summary>
-        /// Test an alert action to determine if configuration is valid<br/>
-        /// Tests an alert action which will fire a notification to all configured recipients if the configuration is valid.
+        /// Send a test alert<br/>
+        /// Sends a test notification to each action in the request body, with [Test] before the rule's name and description, so you can check the configuration before saving. Nothing is saved, and Engine is never notified. Requires runs:read on the project; a Dynatrace or PagerDuty action that uses a workspace secret also requires workspaces:manage-secrets.
         /// </summary>
         /// <param name="sessionId"></param>
-        /// <param name="alertRuleId"></param>
+        /// <param name="request"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::LangSmith.ApiException"></exception>
-        public async global::System.Threading.Tasks.Task<global::LangSmith.AutoSDKHttpResponse<string>> TestAnAlertActionToDetermineIfConfigurationIsValidAsResponseAsync(
+        public async global::System.Threading.Tasks.Task<global::LangSmith.AutoSDKHttpResponse<string>> SendATestAlertAsResponseAsync(
             string sessionId,
-            string alertRuleId,
+
+            global::LangSmith.AlertsCreateAlertRuleRequest request,
             global::LangSmith.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
         {
+            request = request ?? throw new global::System.ArgumentNullException(nameof(request));
+
             PrepareArguments(
                 client: HttpClient);
-            PrepareTestAnAlertActionToDetermineIfConfigurationIsValidArguments(
+            PrepareSendATestAlertArguments(
                 httpClient: HttpClient,
                 sessionId: ref sessionId,
-                alertRuleId: ref alertRuleId);
+                request: request);
 
 
             var __authorizations = global::LangSmith.EndPointSecurityResolver.ResolveAuthorizations(
                 availableAuthorizations: Authorizations,
-                securityRequirements: s_TestAnAlertActionToDetermineIfConfigurationIsValidSecurityRequirements,
-                operationName: "TestAnAlertActionToDetermineIfConfigurationIsValidAsync");
+                securityRequirements: s_SendATestAlertSecurityRequirements,
+                operationName: "SendATestAlertAsync");
 
             using var __timeoutCancellationTokenSource = global::LangSmith.AutoSDKRequestOptionsSupport.CreateTimeoutCancellationTokenSource(
                 clientOptions: Options,
@@ -128,7 +133,7 @@ namespace LangSmith
                             var __pathBuilder = new global::LangSmith.PathBuilder(
                                 path: $"/api/v1/platform/alerts/{sessionId}/test",
                                 baseUri: ResolveBaseUri(
-                                servers: s_TestAnAlertActionToDetermineIfConfigurationIsValidServers,
+                                servers: s_SendATestAlertServers,
                                 defaultBaseUrl: "https://api.smith.langchain.com/"));
                             var __path = __pathBuilder.ToString();
                 __path = global::LangSmith.AutoSDKRequestOptionsSupport.AppendQueryParameters(
@@ -159,6 +164,12 @@ namespace LangSmith
                     __httpRequest.Headers.Add(__authorization.Name, __authorization.Value);
                 }
             }
+                            var __httpRequestContentBody = request.ToJson(JsonSerializerContext);
+                            var __httpRequestContent = new global::System.Net.Http.StringContent(
+                                content: __httpRequestContentBody,
+                                encoding: global::System.Text.Encoding.UTF8,
+                                mediaType: "application/json");
+                            __httpRequest.Content = __httpRequestContent;
                 global::LangSmith.AutoSDKRequestOptionsSupport.ApplyHeaders(
                     request: __httpRequest,
                     clientHeaders: Options.Headers,
@@ -167,11 +178,11 @@ namespace LangSmith
                 PrepareRequest(
                     client: HttpClient,
                     request: __httpRequest);
-                PrepareTestAnAlertActionToDetermineIfConfigurationIsValidRequest(
+                PrepareSendATestAlertRequest(
                     httpClient: HttpClient,
                     httpRequestMessage: __httpRequest,
                     sessionId: sessionId,
-                    alertRuleId: alertRuleId);
+                    request: request);
 
                 return __httpRequest;
             }
@@ -188,8 +199,8 @@ namespace LangSmith
                     await global::LangSmith.AutoSDKRequestOptionsSupport.OnBeforeRequestAsync(
                             clientOptions: Options,
                             context: global::LangSmith.AutoSDKRequestOptionsSupport.CreateHookContext(
-                                operationId: "TestAnAlertActionToDetermineIfConfigurationIsValid",
-                                methodName: "TestAnAlertActionToDetermineIfConfigurationIsValidAsync",
+                                operationId: "SendATestAlert",
+                                methodName: "SendATestAlertAsync",
                                 pathTemplate: "$\"/api/v1/platform/alerts/{sessionId}/test\"",
                                 httpMethod: "POST",
                                 baseUri: BaseUri,
@@ -222,8 +233,8 @@ namespace LangSmith
                         await global::LangSmith.AutoSDKRequestOptionsSupport.OnAfterErrorAsync(
                             clientOptions: Options,
                             context: global::LangSmith.AutoSDKRequestOptionsSupport.CreateHookContext(
-                                operationId: "TestAnAlertActionToDetermineIfConfigurationIsValid",
-                                methodName: "TestAnAlertActionToDetermineIfConfigurationIsValidAsync",
+                                operationId: "SendATestAlert",
+                                methodName: "SendATestAlertAsync",
                                 pathTemplate: "$\"/api/v1/platform/alerts/{sessionId}/test\"",
                                 httpMethod: "POST",
                                 baseUri: BaseUri,
@@ -263,8 +274,8 @@ namespace LangSmith
                         await global::LangSmith.AutoSDKRequestOptionsSupport.OnAfterErrorAsync(
                             clientOptions: Options,
                             context: global::LangSmith.AutoSDKRequestOptionsSupport.CreateHookContext(
-                                operationId: "TestAnAlertActionToDetermineIfConfigurationIsValid",
-                                methodName: "TestAnAlertActionToDetermineIfConfigurationIsValidAsync",
+                                operationId: "SendATestAlert",
+                                methodName: "SendATestAlertAsync",
                                 pathTemplate: "$\"/api/v1/platform/alerts/{sessionId}/test\"",
                                 httpMethod: "POST",
                                 baseUri: BaseUri,
@@ -303,7 +314,7 @@ namespace LangSmith
                 ProcessResponse(
                     client: HttpClient,
                     response: __response);
-                ProcessTestAnAlertActionToDetermineIfConfigurationIsValidResponse(
+                ProcessSendATestAlertResponse(
                     httpClient: HttpClient,
                     httpResponseMessage: __response);
                 if (__response.IsSuccessStatusCode)
@@ -311,8 +322,8 @@ namespace LangSmith
                     await global::LangSmith.AutoSDKRequestOptionsSupport.OnAfterSuccessAsync(
                             clientOptions: Options,
                             context: global::LangSmith.AutoSDKRequestOptionsSupport.CreateHookContext(
-                                operationId: "TestAnAlertActionToDetermineIfConfigurationIsValid",
-                                methodName: "TestAnAlertActionToDetermineIfConfigurationIsValidAsync",
+                                operationId: "SendATestAlert",
+                                methodName: "SendATestAlertAsync",
                                 pathTemplate: "$\"/api/v1/platform/alerts/{sessionId}/test\"",
                                 httpMethod: "POST",
                                 baseUri: BaseUri,
@@ -333,8 +344,8 @@ namespace LangSmith
                     await global::LangSmith.AutoSDKRequestOptionsSupport.OnAfterErrorAsync(
                             clientOptions: Options,
                             context: global::LangSmith.AutoSDKRequestOptionsSupport.CreateHookContext(
-                                operationId: "TestAnAlertActionToDetermineIfConfigurationIsValid",
-                                methodName: "TestAnAlertActionToDetermineIfConfigurationIsValidAsync",
+                                operationId: "SendATestAlert",
+                                methodName: "SendATestAlertAsync",
                                 pathTemplate: "$\"/api/v1/platform/alerts/{sessionId}/test\"",
                                 httpMethod: "POST",
                                 baseUri: BaseUri,
@@ -511,7 +522,7 @@ namespace LangSmith
                                     client: HttpClient,
                                     response: __response,
                                     content: ref __content);
-                                ProcessTestAnAlertActionToDetermineIfConfigurationIsValidResponseContent(
+                                ProcessSendATestAlertResponseContent(
                                     httpClient: HttpClient,
                                     httpResponseMessage: __response,
                                     content: ref __content);
@@ -589,6 +600,37 @@ namespace LangSmith
             {
                 __httpRequest?.Dispose();
             }
+        }
+        /// <summary>
+        /// Send a test alert<br/>
+        /// Sends a test notification to each action in the request body, with [Test] before the rule's name and description, so you can check the configuration before saving. Nothing is saved, and Engine is never notified. Requires runs:read on the project; a Dynatrace or PagerDuty action that uses a workspace secret also requires workspaces:manage-secrets.
+        /// </summary>
+        /// <param name="sessionId"></param>
+        /// <param name="actions">
+        /// Notifications sent when the rule fires. At least one.
+        /// </param>
+        /// <param name="rule"></param>
+        /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
+        /// <param name="cancellationToken">The token to cancel the operation with</param>
+        /// <exception cref="global::System.InvalidOperationException"></exception>
+        public async global::System.Threading.Tasks.Task<string> SendATestAlertAsync(
+            string sessionId,
+            global::System.Collections.Generic.IList<global::LangSmith.AlertsAlertActionBase> actions,
+            global::LangSmith.AlertsAlertRuleBase rule,
+            global::LangSmith.AutoSDKRequestOptions? requestOptions = default,
+            global::System.Threading.CancellationToken cancellationToken = default)
+        {
+            var __request = new global::LangSmith.AlertsCreateAlertRuleRequest
+            {
+                Actions = actions,
+                Rule = rule,
+            };
+
+            return await SendATestAlertAsync(
+                sessionId: sessionId,
+                request: __request,
+                requestOptions: requestOptions,
+                cancellationToken: cancellationToken).ConfigureAwait(false);
         }
     }
 }

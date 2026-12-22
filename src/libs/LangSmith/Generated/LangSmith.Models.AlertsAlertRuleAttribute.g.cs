@@ -4,32 +4,32 @@
 namespace LangSmith
 {
     /// <summary>
-    ///
+    /// Metric to watch: run_count (matching runs), error_count (matching runs with status error), run_latency (seconds), feedback_score (score of the feedback key named in filter), or total_cost (cost of every LLM run in the project; filter is ignored). latency is a legacy value that is never evaluated; use run_latency.
     /// </summary>
     public enum AlertsAlertRuleAttribute
     {
         /// <summary>
-        ///
+        /// run_count (matching runs), error_count (matching runs with status error), run_latency (seconds), feedback_score (score of the feedback key named in filter), or total_cost (cost of every LLM run in the project; filter is ignored). latency is a legacy value that is never evaluated; use run_latency.
         /// </summary>
         ErrorCount,
         /// <summary>
-        ///
+        /// run_count (matching runs), error_count (matching runs with status error), run_latency (seconds), feedback_score (score of the feedback key named in filter), or total_cost (cost of every LLM run in the project; filter is ignored). latency is a legacy value that is never evaluated; use run_latency.
         /// </summary>
         FeedbackScore,
         /// <summary>
-        ///
+        /// run_count (matching runs), error_count (matching runs with status error), run_latency (seconds), feedback_score (score of the feedback key named in filter), or total_cost (cost of every LLM run in the project; filter is ignored). latency is a legacy value that is never evaluated; use run_latency.
         /// </summary>
         Latency,
         /// <summary>
-        ///
+        /// run_count (matching runs), error_count (matching runs with status error), run_latency (seconds), feedback_score (score of the feedback key named in filter), or total_cost (cost of every LLM run in the project; filter is ignored). latency is a legacy value that is never evaluated; use run_latency.
         /// </summary>
         RunCount,
         /// <summary>
-        ///
+        /// run_count (matching runs), error_count (matching runs with status error), run_latency (seconds), feedback_score (score of the feedback key named in filter), or total_cost (cost of every LLM run in the project; filter is ignored). latency is a legacy value that is never evaluated; use run_latency.
         /// </summary>
         RunLatency,
         /// <summary>
-        ///
+        /// run_count (matching runs), error_count (matching runs with status error), run_latency (seconds), feedback_score (score of the feedback key named in filter), or total_cost (cost of every LLM run in the project; filter is ignored). latency is a legacy value that is never evaluated; use run_latency.
         /// </summary>
         TotalCost,
     }

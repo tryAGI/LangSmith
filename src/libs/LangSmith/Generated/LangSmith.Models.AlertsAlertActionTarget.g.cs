@@ -4,24 +4,24 @@
 namespace LangSmith
 {
     /// <summary>
-    ///
+    /// Where the notification goes: slack, webhook, pagerduty or dynatrace.
     /// </summary>
     public enum AlertsAlertActionTarget
     {
         /// <summary>
-        ///
+        /// slack, webhook, pagerduty or dynatrace.
         /// </summary>
         Dynatrace,
         /// <summary>
-        ///
+        /// slack, webhook, pagerduty or dynatrace.
         /// </summary>
         Pagerduty,
         /// <summary>
-        ///
+        /// slack, webhook, pagerduty or dynatrace.
         /// </summary>
         Slack,
         /// <summary>
-        ///
+        /// slack, webhook, pagerduty or dynatrace.
         /// </summary>
         Webhook,
     }

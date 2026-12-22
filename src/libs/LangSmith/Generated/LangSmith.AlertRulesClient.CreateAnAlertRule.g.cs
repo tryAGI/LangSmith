@@ -58,7 +58,7 @@ namespace LangSmith
 
         /// <summary>
         /// Create an alert rule<br/>
-        /// Creates a new alert rule. The request body must be a JSON-encoded alert rule object that follows the CreateAlertRuleRequest schema.
+        /// Creates an alert rule on a tracing project, with the actions it notifies when it fires. A project can have at most 30 rules by default. Requires runs:read on the project; a Dynatrace or PagerDuty action that uses a workspace secret also requires workspaces:manage-secrets.
         /// </summary>
         /// <param name="sessionId"></param>
         /// <param name="request"></param>
@@ -84,7 +84,7 @@ namespace LangSmith
         }
         /// <summary>
         /// Create an alert rule<br/>
-        /// Creates a new alert rule. The request body must be a JSON-encoded alert rule object that follows the CreateAlertRuleRequest schema.
+        /// Creates an alert rule on a tracing project, with the actions it notifies when it fires. A project can have at most 30 rules by default. Requires runs:read on the project; a Dynatrace or PagerDuty action that uses a workspace secret also requires workspaces:manage-secrets.
         /// </summary>
         /// <param name="sessionId"></param>
         /// <param name="request"></param>
@@ -644,10 +644,12 @@ namespace LangSmith
         }
         /// <summary>
         /// Create an alert rule<br/>
-        /// Creates a new alert rule. The request body must be a JSON-encoded alert rule object that follows the CreateAlertRuleRequest schema.
+        /// Creates an alert rule on a tracing project, with the actions it notifies when it fires. A project can have at most 30 rules by default. Requires runs:read on the project; a Dynatrace or PagerDuty action that uses a workspace secret also requires workspaces:manage-secrets.
         /// </summary>
         /// <param name="sessionId"></param>
-        /// <param name="actions"></param>
+        /// <param name="actions">
+        /// Notifications sent when the rule fires. At least one.
+        /// </param>
         /// <param name="rule"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>

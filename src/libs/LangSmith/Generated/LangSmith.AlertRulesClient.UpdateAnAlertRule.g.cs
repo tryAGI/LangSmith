@@ -60,7 +60,7 @@ namespace LangSmith
 
         /// <summary>
         /// Update an alert rule<br/>
-        /// Updates an alert rule. To mute or unmute without changing the rule or actions, send only status (muted or active) and, for a timed mute, a future muted_until timestamp.
+        /// Replaces an alert rule and its actions. Send every rule field; actions not sent back are deleted, and an action resent with its ID is kept. Saving clears any suspended actions. Changing what the rule counts restarts the data a change rule needs before it can fire. To mute or unmute without changing the rule or actions, send only status (muted or active) and, for a timed mute, a future muted_until timestamp.
         /// </summary>
         /// <param name="sessionId"></param>
         /// <param name="alertRuleId"></param>
@@ -68,7 +68,7 @@ namespace LangSmith
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::LangSmith.ApiException"></exception>
-        public async global::System.Threading.Tasks.Task<string> UpdateAnAlertRuleAsync(
+        public async global::System.Threading.Tasks.Task<global::LangSmith.AlertsUpdateAlertRuleResponse> UpdateAnAlertRuleAsync(
             string sessionId,
             string alertRuleId,
 
@@ -89,7 +89,7 @@ namespace LangSmith
         }
         /// <summary>
         /// Update an alert rule<br/>
-        /// Updates an alert rule. To mute or unmute without changing the rule or actions, send only status (muted or active) and, for a timed mute, a future muted_until timestamp.
+        /// Replaces an alert rule and its actions. Send every rule field; actions not sent back are deleted, and an action resent with its ID is kept. Saving clears any suspended actions. Changing what the rule counts restarts the data a change rule needs before it can fire. To mute or unmute without changing the rule or actions, send only status (muted or active) and, for a timed mute, a future muted_until timestamp.
         /// </summary>
         /// <param name="sessionId"></param>
         /// <param name="alertRuleId"></param>
@@ -97,7 +97,7 @@ namespace LangSmith
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::LangSmith.ApiException"></exception>
-        public async global::System.Threading.Tasks.Task<global::LangSmith.AutoSDKHttpResponse<string>> UpdateAnAlertRuleAsResponseAsync(
+        public async global::System.Threading.Tasks.Task<global::LangSmith.AutoSDKHttpResponse<global::LangSmith.AlertsUpdateAlertRuleResponse>> UpdateAnAlertRuleAsResponseAsync(
             string sessionId,
             string alertRuleId,
 
@@ -577,11 +577,13 @@ namespace LangSmith
                                 {
                                     __response.EnsureSuccessStatusCode();
 
-                                    return new global::LangSmith.AutoSDKHttpResponse<string>(
+                                    var __value = global::LangSmith.AlertsUpdateAlertRuleResponse.FromJson(__content, JsonSerializerContext) ??
+                                        throw new global::System.InvalidOperationException($"Response deserialization failed for \"{__content}\" ");
+                                    return new global::LangSmith.AutoSDKHttpResponse<global::LangSmith.AlertsUpdateAlertRuleResponse>(
                                         statusCode: __response.StatusCode,
                                         headers: global::LangSmith.AutoSDKHttpResponse.CreateHeaders(__response),
                                         requestUri: __response.RequestMessage?.RequestUri,
-                                        body: __content);
+                                        body: __value);
                                 }
                                 catch (global::System.Exception __ex)
                                 {
@@ -601,17 +603,19 @@ namespace LangSmith
                                 try
                                 {
                                     __response.EnsureSuccessStatusCode();
-                                    var __content = await __response.Content.ReadAsStringAsync(
+                                    using var __content = await __response.Content.ReadAsStreamAsync(
                 #if NET5_0_OR_GREATER
                                         __effectiveCancellationToken
                 #endif
                                     ).ConfigureAwait(false);
 
-                                    return new global::LangSmith.AutoSDKHttpResponse<string>(
+                                    var __value = await global::LangSmith.AlertsUpdateAlertRuleResponse.FromJsonStreamAsync(__content, JsonSerializerContext).ConfigureAwait(false) ??
+                                        throw new global::System.InvalidOperationException("Response deserialization failed.");
+                                    return new global::LangSmith.AutoSDKHttpResponse<global::LangSmith.AlertsUpdateAlertRuleResponse>(
                                         statusCode: __response.StatusCode,
                                         headers: global::LangSmith.AutoSDKHttpResponse.CreateHeaders(__response),
                                         requestUri: __response.RequestMessage?.RequestUri,
-                                        body: __content);
+                                        body: __value);
                                 }
                                 catch (global::System.Exception __ex)
                                 {
@@ -649,18 +653,26 @@ namespace LangSmith
         }
         /// <summary>
         /// Update an alert rule<br/>
-        /// Updates an alert rule. To mute or unmute without changing the rule or actions, send only status (muted or active) and, for a timed mute, a future muted_until timestamp.
+        /// Replaces an alert rule and its actions. Send every rule field; actions not sent back are deleted, and an action resent with its ID is kept. Saving clears any suspended actions. Changing what the rule counts restarts the data a change rule needs before it can fire. To mute or unmute without changing the rule or actions, send only status (muted or active) and, for a timed mute, a future muted_until timestamp.
         /// </summary>
         /// <param name="sessionId"></param>
         /// <param name="alertRuleId"></param>
-        /// <param name="actions"></param>
-        /// <param name="mutedUntil"></param>
-        /// <param name="rule"></param>
-        /// <param name="status"></param>
+        /// <param name="actions">
+        /// The rule's actions. Replaces every current action; resend an action with its ID to keep it. At least one. Required unless the request only sets status.
+        /// </param>
+        /// <param name="mutedUntil">
+        /// For a timed mute, when the mute ends. Must be in the future; omit for an indefinite mute.
+        /// </param>
+        /// <param name="rule">
+        /// The full rule. Required unless the request only sets status.
+        /// </param>
+        /// <param name="status">
+        /// Set to muted or active to mute or unmute the rule without changing it or its actions.
+        /// </param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::System.InvalidOperationException"></exception>
-        public async global::System.Threading.Tasks.Task<string> UpdateAnAlertRuleAsync(
+        public async global::System.Threading.Tasks.Task<global::LangSmith.AlertsUpdateAlertRuleResponse> UpdateAnAlertRuleAsync(
             string sessionId,
             string alertRuleId,
             global::System.Collections.Generic.IList<global::LangSmith.AlertsAlertActionBase>? actions = default,
