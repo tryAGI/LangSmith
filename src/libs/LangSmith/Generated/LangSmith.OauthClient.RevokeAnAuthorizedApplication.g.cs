@@ -51,7 +51,7 @@ namespace LangSmith
 
         /// <summary>
         /// Revoke an authorized application<br/>
-        /// Revokes the authenticated user's authorization for an application and invalidates that application's active tokens for the user.
+        /// Revokes the authenticated user's authorization for an application and invalidates that application's active tokens for the user. Succeeds if the application is already not authorized.
         /// </summary>
         /// <param name="clientID"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
@@ -70,7 +70,7 @@ namespace LangSmith
         }
         /// <summary>
         /// Revoke an authorized application<br/>
-        /// Revokes the authenticated user's authorization for an application and invalidates that application's active tokens for the user.
+        /// Revokes the authenticated user's authorization for an application and invalidates that application's active tokens for the user. Succeeds if the application is already not authorized.
         /// </summary>
         /// <param name="clientID"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
@@ -366,43 +366,6 @@ namespace LangSmith
                                     innerException: __exception_401,
                                     responseBody: __content_401,
                                     responseObject: __value_401,
-                                    responseHeaders: global::System.Linq.Enumerable.ToDictionary(
-                                        __response.Headers,
-                                        h => h.Key,
-                                        h => h.Value));
-                            }
-                            // Not Found
-                            if ((int)__response.StatusCode == 404)
-                            {
-                                string? __content_404 = null;
-                                global::System.Exception? __exception_404 = null;
-                                global::LangSmith.ErrutilUserError? __value_404 = null;
-                                try
-                                {
-                                    if (__effectiveReadResponseAsString)
-                                    {
-                                        __content_404 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
-                                        __value_404 = __content_404 is not { Length: > 0 } ? null : global::LangSmith.ErrutilUserError.FromJson(__content_404, JsonSerializerContext);
-                                    }
-                                    else
-                                    {
-                                        __content_404 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
-
-                                        __value_404 = __content_404 is not { Length: > 0 } ? null : global::LangSmith.ErrutilUserError.FromJson(__content_404, JsonSerializerContext);
-                                    }
-                                }
-                                catch (global::System.Exception __ex)
-                                {
-                                    __exception_404 = __ex;
-                                }
-
-
-                                throw global::LangSmith.ApiException<global::LangSmith.ErrutilUserError>.Create(
-                                    statusCode: __response.StatusCode,
-                                    message: __content_404 is { Length: > 0 } ? __content_404 : __response.ReasonPhrase ?? string.Empty,
-                                    innerException: __exception_404,
-                                    responseBody: __content_404,
-                                    responseObject: __value_404,
                                     responseHeaders: global::System.Linq.Enumerable.ToDictionary(
                                         __response.Headers,
                                         h => h.Key,

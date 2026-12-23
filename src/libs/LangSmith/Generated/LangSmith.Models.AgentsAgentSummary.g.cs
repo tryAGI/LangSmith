@@ -149,6 +149,12 @@ namespace LangSmith
         public global::LangSmith.AgentsAgentPermissions? Permissions { get; set; }
 
         /// <summary>
+        /// The tracing project the agent's runs are traced to.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("tracing")]
+        public global::LangSmith.AgentsAgentTracing? Tracing { get; set; }
+
+        /// <summary>
         /// Example: 2026-01-15T09:30:00Z
         /// </summary>
         /// <example>2026-01-15T09:30:00Z</example>
@@ -216,6 +222,9 @@ namespace LangSmith
         /// Example: 7f8e9d0c-1b2a-3948-5766-8594a3b2c1d0
         /// </param>
         /// <param name="permissions"></param>
+        /// <param name="tracing">
+        /// The tracing project the agent's runs are traced to.
+        /// </param>
         /// <param name="updatedAt">
         /// Example: 2026-01-15T09:30:00Z
         /// </param>
@@ -243,6 +252,7 @@ namespace LangSmith
             global::LangSmith.UsersUserRef? owner,
             global::System.Guid? ownerId,
             global::LangSmith.AgentsAgentPermissions? permissions,
+            global::LangSmith.AgentsAgentTracing? tracing,
             global::System.DateTime? updatedAt)
         {
             this.AccessLevel = accessLevel;
@@ -265,6 +275,7 @@ namespace LangSmith
             this.Owner = owner;
             this.OwnerId = ownerId;
             this.Permissions = permissions;
+            this.Tracing = tracing;
             this.UpdatedAt = updatedAt;
         }
 

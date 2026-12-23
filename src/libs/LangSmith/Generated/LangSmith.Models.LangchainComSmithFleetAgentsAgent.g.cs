@@ -196,6 +196,12 @@ namespace LangSmith
         public global::LangSmith.AgentsToolsConfig? Tools { get; set; }
 
         /// <summary>
+        /// The tracing project the agent's runs are traced to.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("tracing")]
+        public global::LangSmith.AgentsAgentTracing? Tracing { get; set; }
+
+        /// <summary>
         /// Example: 2026-01-15T09:30:00Z
         /// </summary>
         /// <example>2026-01-15T09:30:00Z</example>
@@ -285,6 +291,9 @@ namespace LangSmith
         /// <param name="tools">
         /// Tool config parsed from `tools.json`.
         /// </param>
+        /// <param name="tracing">
+        /// The tracing project the agent's runs are traced to.
+        /// </param>
         /// <param name="updatedAt">
         /// Example: 2026-01-15T09:30:00Z
         /// </param>
@@ -319,6 +328,7 @@ namespace LangSmith
             global::System.Collections.Generic.IList<global::LangSmith.AgentsSubagentSpec>? subagents,
             string? systemPrompt,
             global::LangSmith.AgentsToolsConfig? tools,
+            global::LangSmith.AgentsAgentTracing? tracing,
             global::System.DateTime? updatedAt)
         {
             this.AccessLevel = accessLevel;
@@ -348,6 +358,7 @@ namespace LangSmith
             this.Subagents = subagents;
             this.SystemPrompt = systemPrompt;
             this.Tools = tools;
+            this.Tracing = tracing;
             this.UpdatedAt = updatedAt;
         }
 
