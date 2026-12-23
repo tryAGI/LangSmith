@@ -63,6 +63,13 @@ namespace LangSmith
         public string? LsUserId { get; set; }
 
         /// <summary>
+        ///
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("provisioning_method")]
+        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::LangSmith.JsonConverters.OrgsOrgMemberEnrichedProvisioningMethodJsonConverter))]
+        public global::LangSmith.OrgsOrgMemberEnrichedProvisioningMethod? ProvisioningMethod { get; set; }
+
+        /// <summary>
         /// org role
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("role_id")]
@@ -114,6 +121,7 @@ namespace LangSmith
         /// <param name="lsUserId">
         /// nil for pending members
         /// </param>
+        /// <param name="provisioningMethod"></param>
         /// <param name="roleId">
         /// org role
         /// </param>
@@ -135,6 +143,7 @@ namespace LangSmith
             bool? isPending,
             global::System.Collections.Generic.IList<global::LangSmith.OrgsLinkedLoginMethod>? linkedLoginMethods,
             string? lsUserId,
+            global::LangSmith.OrgsOrgMemberEnrichedProvisioningMethod? provisioningMethod,
             string? roleId,
             string? roleName,
             global::System.Collections.Generic.IList<global::LangSmith.OrgsSCIMGroup>? scimGroups,
@@ -149,6 +158,7 @@ namespace LangSmith
             this.IsPending = isPending;
             this.LinkedLoginMethods = linkedLoginMethods;
             this.LsUserId = lsUserId;
+            this.ProvisioningMethod = provisioningMethod;
             this.RoleId = roleId;
             this.RoleName = roleName;
             this.ScimGroups = scimGroups;

@@ -51,7 +51,9 @@ namespace LangSmith
             global::System.Collections.Generic.IList<global::System.Guid>? userIds,
             bool? isDisabled,
             ref global::LangSmith.MemberSortField? sortBy,
-            ref bool? needsOidcSsoSignIn);
+            ref bool? needsOidcSsoSignIn,
+            global::System.Collections.Generic.IList<global::LangSmith.GetCurrentActiveOrgMembersApiV1OrgsCurrentMembersActiveGetProvisioningMethodItem>? provisioningMethod,
+            global::System.Collections.Generic.IList<string>? groupLike);
         partial void PrepareGetCurrentActiveOrgMembersRequest(
             global::System.Net.Http.HttpClient httpClient,
             global::System.Net.Http.HttpRequestMessage httpRequestMessage,
@@ -64,7 +66,9 @@ namespace LangSmith
             global::System.Collections.Generic.IList<global::System.Guid>? userIds,
             bool? isDisabled,
             global::LangSmith.MemberSortField? sortBy,
-            bool? needsOidcSsoSignIn);
+            bool? needsOidcSsoSignIn,
+            global::System.Collections.Generic.IList<global::LangSmith.GetCurrentActiveOrgMembersApiV1OrgsCurrentMembersActiveGetProvisioningMethodItem>? provisioningMethod,
+            global::System.Collections.Generic.IList<string>? groupLike);
         partial void ProcessGetCurrentActiveOrgMembersResponse(
             global::System.Net.Http.HttpClient httpClient,
             global::System.Net.Http.HttpResponseMessage httpResponseMessage);
@@ -105,6 +109,12 @@ namespace LangSmith
         /// <param name="needsOidcSsoSignIn">
         /// Default Value: false
         /// </param>
+        /// <param name="provisioningMethod">
+        /// Match any selected organization provisioning method. SCIM also matches a linked SCIM login.
+        /// </param>
+        /// <param name="groupLike">
+        /// Match any SCIM group or visible organization User Group by name, including synced IdP names. Case-insensitive; use * as a wildcard.
+        /// </param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::LangSmith.ApiException"></exception>
@@ -119,6 +129,8 @@ namespace LangSmith
             bool? isDisabled = default,
             global::LangSmith.MemberSortField? sortBy = default,
             bool? needsOidcSsoSignIn = default,
+            global::System.Collections.Generic.IList<global::LangSmith.GetCurrentActiveOrgMembersApiV1OrgsCurrentMembersActiveGetProvisioningMethodItem>? provisioningMethod = default,
+            global::System.Collections.Generic.IList<string>? groupLike = default,
             global::LangSmith.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
         {
@@ -133,6 +145,8 @@ namespace LangSmith
                 isDisabled: isDisabled,
                 sortBy: sortBy,
                 needsOidcSsoSignIn: needsOidcSsoSignIn,
+                provisioningMethod: provisioningMethod,
+                groupLike: groupLike,
                 requestOptions: requestOptions,
                 cancellationToken: cancellationToken
             ).ConfigureAwait(false);
@@ -170,6 +184,12 @@ namespace LangSmith
         /// <param name="needsOidcSsoSignIn">
         /// Default Value: false
         /// </param>
+        /// <param name="provisioningMethod">
+        /// Match any selected organization provisioning method. SCIM also matches a linked SCIM login.
+        /// </param>
+        /// <param name="groupLike">
+        /// Match any SCIM group or visible organization User Group by name, including synced IdP names. Case-insensitive; use * as a wildcard.
+        /// </param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::LangSmith.ApiException"></exception>
@@ -184,6 +204,8 @@ namespace LangSmith
             bool? isDisabled = default,
             global::LangSmith.MemberSortField? sortBy = default,
             bool? needsOidcSsoSignIn = default,
+            global::System.Collections.Generic.IList<global::LangSmith.GetCurrentActiveOrgMembersApiV1OrgsCurrentMembersActiveGetProvisioningMethodItem>? provisioningMethod = default,
+            global::System.Collections.Generic.IList<string>? groupLike = default,
             global::LangSmith.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
         {
@@ -200,7 +222,9 @@ namespace LangSmith
                 userIds: userIds,
                 isDisabled: isDisabled,
                 sortBy: ref sortBy,
-                needsOidcSsoSignIn: ref needsOidcSsoSignIn);
+                needsOidcSsoSignIn: ref needsOidcSsoSignIn,
+                provisioningMethod: provisioningMethod,
+                groupLike: groupLike);
 
 
             var __authorizations = global::LangSmith.EndPointSecurityResolver.ResolveAuthorizations(
@@ -241,6 +265,8 @@ namespace LangSmith
                                 .AddOptionalParameter("is_disabled", isDisabled?.ToString().ToLowerInvariant())
                                 .AddOptionalParameter("sort_by", sortBy?.ToValueString())
                                 .AddOptionalParameter("needs_oidc_sso_sign_in", needsOidcSsoSignIn?.ToString().ToLowerInvariant())
+                                .AddOptionalParameter("provisioning_method", provisioningMethod, selector: static x => x.ToValueString(), delimiter: ",", explode: true)
+                                .AddOptionalParameter("group_like", groupLike, delimiter: ",", explode: true)
                                 ;
                             var __path = __pathBuilder.ToString();
                 __path = global::LangSmith.AutoSDKRequestOptionsSupport.AppendQueryParameters(
@@ -291,7 +317,9 @@ namespace LangSmith
                     userIds: userIds,
                     isDisabled: isDisabled,
                     sortBy: sortBy,
-                    needsOidcSsoSignIn: needsOidcSsoSignIn);
+                    needsOidcSsoSignIn: needsOidcSsoSignIn,
+                    provisioningMethod: provisioningMethod,
+                    groupLike: groupLike);
 
                 return __httpRequest;
             }

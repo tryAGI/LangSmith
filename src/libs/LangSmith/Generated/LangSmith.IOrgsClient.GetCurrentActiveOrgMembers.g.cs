@@ -37,6 +37,12 @@ namespace LangSmith
         /// <param name="needsOidcSsoSignIn">
         /// Default Value: false
         /// </param>
+        /// <param name="provisioningMethod">
+        /// Match any selected organization provisioning method. SCIM also matches a linked SCIM login.
+        /// </param>
+        /// <param name="groupLike">
+        /// Match any SCIM group or visible organization User Group by name, including synced IdP names. Case-insensitive; use * as a wildcard.
+        /// </param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::LangSmith.ApiException"></exception>
@@ -51,6 +57,8 @@ namespace LangSmith
             bool? isDisabled = default,
             global::LangSmith.MemberSortField? sortBy = default,
             bool? needsOidcSsoSignIn = default,
+            global::System.Collections.Generic.IList<global::LangSmith.GetCurrentActiveOrgMembersApiV1OrgsCurrentMembersActiveGetProvisioningMethodItem>? provisioningMethod = default,
+            global::System.Collections.Generic.IList<string>? groupLike = default,
             global::LangSmith.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
@@ -84,6 +92,12 @@ namespace LangSmith
         /// <param name="needsOidcSsoSignIn">
         /// Default Value: false
         /// </param>
+        /// <param name="provisioningMethod">
+        /// Match any selected organization provisioning method. SCIM also matches a linked SCIM login.
+        /// </param>
+        /// <param name="groupLike">
+        /// Match any SCIM group or visible organization User Group by name, including synced IdP names. Case-insensitive; use * as a wildcard.
+        /// </param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::LangSmith.ApiException"></exception>
@@ -98,6 +112,8 @@ namespace LangSmith
             bool? isDisabled = default,
             global::LangSmith.MemberSortField? sortBy = default,
             bool? needsOidcSsoSignIn = default,
+            global::System.Collections.Generic.IList<global::LangSmith.GetCurrentActiveOrgMembersApiV1OrgsCurrentMembersActiveGetProvisioningMethodItem>? provisioningMethod = default,
+            global::System.Collections.Generic.IList<string>? groupLike = default,
             global::LangSmith.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default);
     }

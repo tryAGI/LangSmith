@@ -132,6 +132,12 @@ namespace LangSmith
         public string? OrgRoleName { get; set; }
 
         /// <summary>
+        ///
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("provisioning_method")]
+        public global::LangSmith.OrgMemberIdentityProvisioningMethod? ProvisioningMethod { get; set; }
+
+        /// <summary>
         /// Default Value: []
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("tenant_ids")]
@@ -171,6 +177,7 @@ namespace LangSmith
         /// <param name="orgIdentityId"></param>
         /// <param name="orgRoleId"></param>
         /// <param name="orgRoleName"></param>
+        /// <param name="provisioningMethod"></param>
         /// <param name="tenantIds">
         /// Default Value: []
         /// </param>
@@ -197,6 +204,7 @@ namespace LangSmith
             global::System.Guid? orgIdentityId,
             global::System.Guid? orgRoleId,
             string? orgRoleName,
+            global::LangSmith.OrgMemberIdentityProvisioningMethod? provisioningMethod,
             global::System.Collections.Generic.IList<global::System.Guid>? tenantIds)
         {
             this.Id = id;
@@ -218,6 +226,7 @@ namespace LangSmith
             this.OrgIdentityId = orgIdentityId;
             this.OrgRoleId = orgRoleId;
             this.OrgRoleName = orgRoleName;
+            this.ProvisioningMethod = provisioningMethod;
             this.TenantIds = tenantIds;
         }
 
