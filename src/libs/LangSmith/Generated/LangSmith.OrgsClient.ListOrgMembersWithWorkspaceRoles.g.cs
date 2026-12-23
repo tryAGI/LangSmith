@@ -48,7 +48,9 @@ namespace LangSmith
             global::System.Collections.Generic.IList<string>? emailLike,
             global::System.Collections.Generic.IList<string>? workspaceNameLike,
             global::System.Collections.Generic.IList<string>? organizationRoleLike,
-            global::System.Collections.Generic.IList<string>? workspaceRoleLike);
+            global::System.Collections.Generic.IList<string>? workspaceRoleLike,
+            global::System.Collections.Generic.IList<global::LangSmith.GetPlatformOrgsCurrentMembersProvisioningMethodItem>? provisioningMethod,
+            global::System.Collections.Generic.IList<string>? groupLike);
         partial void PrepareListOrgMembersWithWorkspaceRolesRequest(
             global::System.Net.Http.HttpClient httpClient,
             global::System.Net.Http.HttpRequestMessage httpRequestMessage,
@@ -60,7 +62,9 @@ namespace LangSmith
             global::System.Collections.Generic.IList<string>? emailLike,
             global::System.Collections.Generic.IList<string>? workspaceNameLike,
             global::System.Collections.Generic.IList<string>? organizationRoleLike,
-            global::System.Collections.Generic.IList<string>? workspaceRoleLike);
+            global::System.Collections.Generic.IList<string>? workspaceRoleLike,
+            global::System.Collections.Generic.IList<global::LangSmith.GetPlatformOrgsCurrentMembersProvisioningMethodItem>? provisioningMethod,
+            global::System.Collections.Generic.IList<string>? groupLike);
         partial void ProcessListOrgMembersWithWorkspaceRolesResponse(
             global::System.Net.Http.HttpClient httpClient,
             global::System.Net.Http.HttpResponseMessage httpResponseMessage);
@@ -83,6 +87,8 @@ namespace LangSmith
         /// <param name="workspaceNameLike"></param>
         /// <param name="organizationRoleLike"></param>
         /// <param name="workspaceRoleLike"></param>
+        /// <param name="provisioningMethod"></param>
+        /// <param name="groupLike"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::LangSmith.ApiException"></exception>
@@ -96,6 +102,8 @@ namespace LangSmith
             global::System.Collections.Generic.IList<string>? workspaceNameLike = default,
             global::System.Collections.Generic.IList<string>? organizationRoleLike = default,
             global::System.Collections.Generic.IList<string>? workspaceRoleLike = default,
+            global::System.Collections.Generic.IList<global::LangSmith.GetPlatformOrgsCurrentMembersProvisioningMethodItem>? provisioningMethod = default,
+            global::System.Collections.Generic.IList<string>? groupLike = default,
             global::LangSmith.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
         {
@@ -109,6 +117,8 @@ namespace LangSmith
                 workspaceNameLike: workspaceNameLike,
                 organizationRoleLike: organizationRoleLike,
                 workspaceRoleLike: workspaceRoleLike,
+                provisioningMethod: provisioningMethod,
+                groupLike: groupLike,
                 requestOptions: requestOptions,
                 cancellationToken: cancellationToken
             ).ConfigureAwait(false);
@@ -128,6 +138,8 @@ namespace LangSmith
         /// <param name="workspaceNameLike"></param>
         /// <param name="organizationRoleLike"></param>
         /// <param name="workspaceRoleLike"></param>
+        /// <param name="provisioningMethod"></param>
+        /// <param name="groupLike"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::LangSmith.ApiException"></exception>
@@ -141,6 +153,8 @@ namespace LangSmith
             global::System.Collections.Generic.IList<string>? workspaceNameLike = default,
             global::System.Collections.Generic.IList<string>? organizationRoleLike = default,
             global::System.Collections.Generic.IList<string>? workspaceRoleLike = default,
+            global::System.Collections.Generic.IList<global::LangSmith.GetPlatformOrgsCurrentMembersProvisioningMethodItem>? provisioningMethod = default,
+            global::System.Collections.Generic.IList<string>? groupLike = default,
             global::LangSmith.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
         {
@@ -156,7 +170,9 @@ namespace LangSmith
                 emailLike: emailLike,
                 workspaceNameLike: workspaceNameLike,
                 organizationRoleLike: organizationRoleLike,
-                workspaceRoleLike: workspaceRoleLike);
+                workspaceRoleLike: workspaceRoleLike,
+                provisioningMethod: provisioningMethod,
+                groupLike: groupLike);
 
 
             var __authorizations = global::LangSmith.EndPointSecurityResolver.ResolveAuthorizations(
@@ -196,6 +212,8 @@ namespace LangSmith
                                 .AddOptionalParameter("workspace_name_like", workspaceNameLike, delimiter: ",", explode: true)
                                 .AddOptionalParameter("organization_role_like", organizationRoleLike, delimiter: ",", explode: true)
                                 .AddOptionalParameter("workspace_role_like", workspaceRoleLike, delimiter: ",", explode: true)
+                                .AddOptionalParameter("provisioning_method", provisioningMethod, selector: static x => x.ToValueString(), delimiter: ",", explode: true)
+                                .AddOptionalParameter("group_like", groupLike, delimiter: ",", explode: true)
                                 ;
                             var __path = __pathBuilder.ToString();
                 __path = global::LangSmith.AutoSDKRequestOptionsSupport.AppendQueryParameters(
@@ -245,7 +263,9 @@ namespace LangSmith
                     emailLike: emailLike,
                     workspaceNameLike: workspaceNameLike,
                     organizationRoleLike: organizationRoleLike,
-                    workspaceRoleLike: workspaceRoleLike);
+                    workspaceRoleLike: workspaceRoleLike,
+                    provisioningMethod: provisioningMethod,
+                    groupLike: groupLike);
 
                 return __httpRequest;
             }
@@ -493,6 +513,43 @@ namespace LangSmith
                                     innerException: __exception_401,
                                     responseBody: __content_401,
                                     responseObject: __value_401,
+                                    responseHeaders: global::System.Linq.Enumerable.ToDictionary(
+                                        __response.Headers,
+                                        h => h.Key,
+                                        h => h.Value));
+                            }
+                            // Provisioning filters require SSO and permission to manage organization members
+                            if ((int)__response.StatusCode == 403)
+                            {
+                                string? __content_403 = null;
+                                global::System.Exception? __exception_403 = null;
+                                global::LangSmith.SharedProblemDetails? __value_403 = null;
+                                try
+                                {
+                                    if (__effectiveReadResponseAsString)
+                                    {
+                                        __content_403 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
+                                        __value_403 = __content_403 is not { Length: > 0 } ? null : global::LangSmith.SharedProblemDetails.FromJson(__content_403, JsonSerializerContext);
+                                    }
+                                    else
+                                    {
+                                        __content_403 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
+
+                                        __value_403 = __content_403 is not { Length: > 0 } ? null : global::LangSmith.SharedProblemDetails.FromJson(__content_403, JsonSerializerContext);
+                                    }
+                                }
+                                catch (global::System.Exception __ex)
+                                {
+                                    __exception_403 = __ex;
+                                }
+
+
+                                throw global::LangSmith.ApiException<global::LangSmith.SharedProblemDetails>.Create(
+                                    statusCode: __response.StatusCode,
+                                    message: __content_403 is { Length: > 0 } ? __content_403 : __response.ReasonPhrase ?? string.Empty,
+                                    innerException: __exception_403,
+                                    responseBody: __content_403,
+                                    responseObject: __value_403,
                                     responseHeaders: global::System.Linq.Enumerable.ToDictionary(
                                         __response.Headers,
                                         h => h.Key,
