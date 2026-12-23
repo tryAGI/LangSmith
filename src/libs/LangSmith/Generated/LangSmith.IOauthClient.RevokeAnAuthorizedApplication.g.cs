@@ -6,7 +6,7 @@ namespace LangSmith
     {
         /// <summary>
         /// Revoke an authorized application<br/>
-        /// Revokes the authenticated user's authorization for an application and invalidates that application's active tokens for the user.
+        /// Revokes the authenticated user's authorization for an application and invalidates that application's active tokens for the user. Succeeds if the application is already not authorized.
         /// </summary>
         /// <param name="clientID"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
@@ -18,7 +18,7 @@ namespace LangSmith
             global::System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Revoke an authorized application<br/>
-        /// Revokes the authenticated user's authorization for an application and invalidates that application's active tokens for the user.
+        /// Revokes the authenticated user's authorization for an application and invalidates that application's active tokens for the user. Succeeds if the application is already not authorized.
         /// </summary>
         /// <param name="clientID"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
