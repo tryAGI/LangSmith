@@ -655,6 +655,22 @@ namespace LangSmith
         /// <summary>
         ///
         /// </summary>
+        ToolKitsCreate,
+        /// <summary>
+        ///
+        /// </summary>
+        ToolKitsDelete,
+        /// <summary>
+        ///
+        /// </summary>
+        ToolKitsRead,
+        /// <summary>
+        ///
+        /// </summary>
+        ToolKitsUpdate,
+        /// <summary>
+        ///
+        /// </summary>
         WorkspacesAccessControlAssignRestricted,
         /// <summary>
         ///
@@ -919,6 +935,10 @@ namespace LangSmith
                 AuthzInternalPermission.SnapshotsCreate => "snapshots:create",
                 AuthzInternalPermission.SnapshotsDelete => "snapshots:delete",
                 AuthzInternalPermission.SnapshotsUpdate => "snapshots:update",
+                AuthzInternalPermission.ToolKitsCreate => "tool-kits:create",
+                AuthzInternalPermission.ToolKitsDelete => "tool-kits:delete",
+                AuthzInternalPermission.ToolKitsRead => "tool-kits:read",
+                AuthzInternalPermission.ToolKitsUpdate => "tool-kits:update",
                 AuthzInternalPermission.WorkspacesAccessControlAssignRestricted => "workspaces:access-control:assign-restricted",
                 AuthzInternalPermission.WorkspacesCredentialsManage => "workspaces:credentials:manage",
                 AuthzInternalPermission.WorkspacesCredentialsReadMetadata => "workspaces:credentials:read-metadata",
@@ -1113,6 +1133,10 @@ namespace LangSmith
                 "snapshots:create" => AuthzInternalPermission.SnapshotsCreate,
                 "snapshots:delete" => AuthzInternalPermission.SnapshotsDelete,
                 "snapshots:update" => AuthzInternalPermission.SnapshotsUpdate,
+                "tool-kits:create" => AuthzInternalPermission.ToolKitsCreate,
+                "tool-kits:delete" => AuthzInternalPermission.ToolKitsDelete,
+                "tool-kits:read" => AuthzInternalPermission.ToolKitsRead,
+                "tool-kits:update" => AuthzInternalPermission.ToolKitsUpdate,
                 "workspaces:access-control:assign-restricted" => AuthzInternalPermission.WorkspacesAccessControlAssignRestricted,
                 "workspaces:credentials:manage" => AuthzInternalPermission.WorkspacesCredentialsManage,
                 "workspaces:credentials:read-metadata" => AuthzInternalPermission.WorkspacesCredentialsReadMetadata,
