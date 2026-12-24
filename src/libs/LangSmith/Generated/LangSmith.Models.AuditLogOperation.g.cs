@@ -319,6 +319,10 @@ namespace LangSmith
         /// <summary>
         ///
         /// </summary>
+        CreateDeploymentsGithubRepository,
+        /// <summary>
+        ///
+        /// </summary>
         CreateDirectoryCommit,
         /// <summary>
         ///
@@ -2763,6 +2767,7 @@ namespace LangSmith
                 AuditLogOperation.CreateDataPlane => "create_data_plane",
                 AuditLogOperation.CreateDataset => "create_dataset",
                 AuditLogOperation.CreateDeployment => "create_deployment",
+                AuditLogOperation.CreateDeploymentsGithubRepository => "create_deployments_github_repository",
                 AuditLogOperation.CreateDirectoryCommit => "create_directory_commit",
                 AuditLogOperation.CreateEvaluator => "create_evaluator",
                 AuditLogOperation.CreateExample => "create_example",
@@ -3439,6 +3444,7 @@ namespace LangSmith
                 "create_data_plane" => AuditLogOperation.CreateDataPlane,
                 "create_dataset" => AuditLogOperation.CreateDataset,
                 "create_deployment" => AuditLogOperation.CreateDeployment,
+                "create_deployments_github_repository" => AuditLogOperation.CreateDeploymentsGithubRepository,
                 "create_directory_commit" => AuditLogOperation.CreateDirectoryCommit,
                 "create_evaluator" => AuditLogOperation.CreateEvaluator,
                 "create_example" => AuditLogOperation.CreateExample,
