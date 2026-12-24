@@ -8,6 +8,7 @@ namespace LangSmith
         /// Fetch experiment runs for dataset examples<br/>
         /// Returns a paginated page of dataset examples with runs from the requested experiments.<br/>
         /// Response uses the canonical `{items, next_cursor}` envelope.<br/>
+        /// `example_filter` restricts the page to examples whose reference outputs match all of its conditions, matched like a run's output key filter, for example `{"outputs": [{"key": {"operator": "eq", "value": "shouldDelegate"}, "value": {"operator": "contains", "value": "true"}}]}`. It uses only the first 1000 matching examples, by example ID. It returns 400 when the dataset is too large to filter, and 503 when the filter takes too long to evaluate.<br/>
         /// Self-hosted deployments require LangSmith `v0.16` or later.
         /// </summary>
         /// <param name="datasetId"></param>
@@ -25,6 +26,7 @@ namespace LangSmith
         /// Fetch experiment runs for dataset examples<br/>
         /// Returns a paginated page of dataset examples with runs from the requested experiments.<br/>
         /// Response uses the canonical `{items, next_cursor}` envelope.<br/>
+        /// `example_filter` restricts the page to examples whose reference outputs match all of its conditions, matched like a run's output key filter, for example `{"outputs": [{"key": {"operator": "eq", "value": "shouldDelegate"}, "value": {"operator": "contains", "value": "true"}}]}`. It uses only the first 1000 matching examples, by example ID. It returns 400 when the dataset is too large to filter, and 503 when the filter takes too long to evaluate.<br/>
         /// Self-hosted deployments require LangSmith `v0.16` or later.
         /// </summary>
         /// <param name="datasetId"></param>
@@ -42,6 +44,7 @@ namespace LangSmith
         /// Fetch experiment runs for dataset examples<br/>
         /// Returns a paginated page of dataset examples with runs from the requested experiments.<br/>
         /// Response uses the canonical `{items, next_cursor}` envelope.<br/>
+        /// `example_filter` restricts the page to examples whose reference outputs match all of its conditions, matched like a run's output key filter, for example `{"outputs": [{"key": {"operator": "eq", "value": "shouldDelegate"}, "value": {"operator": "contains", "value": "true"}}]}`. It uses only the first 1000 matching examples, by example ID. It returns 400 when the dataset is too large to filter, and 503 when the filter takes too long to evaluate.<br/>
         /// Self-hosted deployments require LangSmith `v0.16` or later.
         /// </summary>
         /// <param name="datasetId"></param>
@@ -50,6 +53,13 @@ namespace LangSmith
         /// </param>
         /// <param name="cursor">
         /// `cursor` is the opaque string from a previous response's `next_cursor`. Absent for the first page.
+        /// </param>
+        /// <param name="exampleFilter">
+        /// `example_filter` restricts the page to dataset examples whose reference outputs<br/>
+        /// match all of its conditions, evaluated at the experiments' dataset version<br/>
+        /// (optional). Examples without runs in the requested experiments are left out.<br/>
+        /// Combined with `example_ids`, only examples in both are returned. Only the first<br/>
+        /// 1000 matching examples, by example ID, are used.
         /// </param>
         /// <param name="exampleIds">
         /// `example_ids` optionally restricts the page to these dataset example UUIDs (max 1000).
@@ -76,6 +86,7 @@ namespace LangSmith
             string datasetId,
             string? comparativeExperimentId = default,
             string? cursor = default,
+            global::LangSmith.DatasetsExampleFilter? exampleFilter = default,
             global::System.Collections.Generic.IList<string>? exampleIds = default,
             global::System.Collections.Generic.IList<string>? experimentIds = default,
             global::System.Collections.Generic.Dictionary<string, global::System.Collections.Generic.IList<string>>? filters = default,
