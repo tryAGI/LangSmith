@@ -158,6 +158,11 @@ namespace LangSmith
         /// <summary>
         ///
         /// </summary>
+        public CustomViewsClient CustomViews { get; }
+
+        /// <summary>
+        ///
+        /// </summary>
         public DataPlanesClient DataPlanes { get; }
 
         /// <summary>

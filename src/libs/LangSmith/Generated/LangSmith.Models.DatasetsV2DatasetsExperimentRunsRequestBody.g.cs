@@ -21,6 +21,16 @@ namespace LangSmith
         public string? Cursor { get; set; }
 
         /// <summary>
+        /// `example_filter` restricts the page to dataset examples whose reference outputs<br/>
+        /// match all of its conditions, evaluated at the experiments' dataset version<br/>
+        /// (optional). Examples without runs in the requested experiments are left out.<br/>
+        /// Combined with `example_ids`, only examples in both are returned. Only the first<br/>
+        /// 1000 matching examples, by example ID, are used.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("example_filter")]
+        public global::LangSmith.DatasetsExampleFilter? ExampleFilter { get; set; }
+
+        /// <summary>
         /// `example_ids` optionally restricts the page to these dataset example UUIDs (max 1000).
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("example_ids")]
@@ -71,6 +81,13 @@ namespace LangSmith
         /// <param name="cursor">
         /// `cursor` is the opaque string from a previous response's `next_cursor`. Absent for the first page.
         /// </param>
+        /// <param name="exampleFilter">
+        /// `example_filter` restricts the page to dataset examples whose reference outputs<br/>
+        /// match all of its conditions, evaluated at the experiments' dataset version<br/>
+        /// (optional). Examples without runs in the requested experiments are left out.<br/>
+        /// Combined with `example_ids`, only examples in both are returned. Only the first<br/>
+        /// 1000 matching examples, by example ID, are used.
+        /// </param>
         /// <param name="exampleIds">
         /// `example_ids` optionally restricts the page to these dataset example UUIDs (max 1000).
         /// </param>
@@ -95,6 +112,7 @@ namespace LangSmith
         public DatasetsV2DatasetsExperimentRunsRequestBody(
             string? comparativeExperimentId,
             string? cursor,
+            global::LangSmith.DatasetsExampleFilter? exampleFilter,
             global::System.Collections.Generic.IList<string>? exampleIds,
             global::System.Collections.Generic.IList<string>? experimentIds,
             global::System.Collections.Generic.Dictionary<string, global::System.Collections.Generic.IList<string>>? filters,
@@ -104,6 +122,7 @@ namespace LangSmith
         {
             this.ComparativeExperimentId = comparativeExperimentId;
             this.Cursor = cursor;
+            this.ExampleFilter = exampleFilter;
             this.ExampleIds = exampleIds;
             this.ExperimentIds = experimentIds;
             this.Filters = filters;

@@ -9,6 +9,7 @@ namespace LangSmith
         /// Public share-token variant of POST /v2/datasets/{dataset_id}/experiment-runs.<br/>
         /// Returns a paginated page of dataset examples with runs from the requested experiments.<br/>
         /// Selecting INSERTED_AT returns HTTP 422 with an RFC 7807 ProblemDetails body.<br/>
+        /// `example_filter` behaves as on the authenticated endpoint.<br/>
         /// Self-hosted deployments require LangSmith `v0.16` or later.
         /// </summary>
         /// <param name="shareToken"></param>
@@ -27,6 +28,7 @@ namespace LangSmith
         /// Public share-token variant of POST /v2/datasets/{dataset_id}/experiment-runs.<br/>
         /// Returns a paginated page of dataset examples with runs from the requested experiments.<br/>
         /// Selecting INSERTED_AT returns HTTP 422 with an RFC 7807 ProblemDetails body.<br/>
+        /// `example_filter` behaves as on the authenticated endpoint.<br/>
         /// Self-hosted deployments require LangSmith `v0.16` or later.
         /// </summary>
         /// <param name="shareToken"></param>
@@ -45,6 +47,7 @@ namespace LangSmith
         /// Public share-token variant of POST /v2/datasets/{dataset_id}/experiment-runs.<br/>
         /// Returns a paginated page of dataset examples with runs from the requested experiments.<br/>
         /// Selecting INSERTED_AT returns HTTP 422 with an RFC 7807 ProblemDetails body.<br/>
+        /// `example_filter` behaves as on the authenticated endpoint.<br/>
         /// Self-hosted deployments require LangSmith `v0.16` or later.
         /// </summary>
         /// <param name="shareToken"></param>
@@ -53,6 +56,13 @@ namespace LangSmith
         /// </param>
         /// <param name="cursor">
         /// `cursor` is the opaque string from a previous response's `next_cursor`. Absent for the first page.
+        /// </param>
+        /// <param name="exampleFilter">
+        /// `example_filter` restricts the page to dataset examples whose reference outputs<br/>
+        /// match all of its conditions, evaluated at the experiments' dataset version<br/>
+        /// (optional). Examples without runs in the requested experiments are left out.<br/>
+        /// Combined with `example_ids`, only examples in both are returned. Only the first<br/>
+        /// 1000 matching examples, by example ID, are used.
         /// </param>
         /// <param name="exampleIds">
         /// `example_ids` optionally restricts the page to these dataset example UUIDs (max 1000).
@@ -79,6 +89,7 @@ namespace LangSmith
             string shareToken,
             string? comparativeExperimentId = default,
             string? cursor = default,
+            global::LangSmith.DatasetsExampleFilter? exampleFilter = default,
             global::System.Collections.Generic.IList<string>? exampleIds = default,
             global::System.Collections.Generic.IList<string>? experimentIds = default,
             global::System.Collections.Generic.Dictionary<string, global::System.Collections.Generic.IList<string>>? filters = default,

@@ -60,6 +60,7 @@ namespace LangSmith
         /// Fetch experiment runs for dataset examples<br/>
         /// Returns a paginated page of dataset examples with runs from the requested experiments.<br/>
         /// Response uses the canonical `{items, next_cursor}` envelope.<br/>
+        /// `example_filter` restricts the page to examples whose reference outputs match all of its conditions, matched like a run's output key filter, for example `{"outputs": [{"key": {"operator": "eq", "value": "shouldDelegate"}, "value": {"operator": "contains", "value": "true"}}]}`. It uses only the first 1000 matching examples, by example ID. It returns 400 when the dataset is too large to filter, and 503 when the filter takes too long to evaluate.<br/>
         /// Self-hosted deployments require LangSmith `v0.16` or later.
         /// </summary>
         /// <param name="datasetId"></param>
@@ -88,6 +89,7 @@ namespace LangSmith
         /// Fetch experiment runs for dataset examples<br/>
         /// Returns a paginated page of dataset examples with runs from the requested experiments.<br/>
         /// Response uses the canonical `{items, next_cursor}` envelope.<br/>
+        /// `example_filter` restricts the page to examples whose reference outputs match all of its conditions, matched like a run's output key filter, for example `{"outputs": [{"key": {"operator": "eq", "value": "shouldDelegate"}, "value": {"operator": "contains", "value": "true"}}]}`. It uses only the first 1000 matching examples, by example ID. It returns 400 when the dataset is too large to filter, and 503 when the filter takes too long to evaluate.<br/>
         /// Self-hosted deployments require LangSmith `v0.16` or later.
         /// </summary>
         /// <param name="datasetId"></param>
@@ -587,6 +589,43 @@ namespace LangSmith
                                         h => h.Key,
                                         h => h.Value));
                             }
+                            // Service Unavailable
+                            if ((int)__response.StatusCode == 503)
+                            {
+                                string? __content_503 = null;
+                                global::System.Exception? __exception_503 = null;
+                                global::LangSmith.SharedProblemDetails? __value_503 = null;
+                                try
+                                {
+                                    if (__effectiveReadResponseAsString)
+                                    {
+                                        __content_503 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
+                                        __value_503 = __content_503 is not { Length: > 0 } ? null : global::LangSmith.SharedProblemDetails.FromJson(__content_503, JsonSerializerContext);
+                                    }
+                                    else
+                                    {
+                                        __content_503 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
+
+                                        __value_503 = __content_503 is not { Length: > 0 } ? null : global::LangSmith.SharedProblemDetails.FromJson(__content_503, JsonSerializerContext);
+                                    }
+                                }
+                                catch (global::System.Exception __ex)
+                                {
+                                    __exception_503 = __ex;
+                                }
+
+
+                                throw global::LangSmith.ApiException<global::LangSmith.SharedProblemDetails>.Create(
+                                    statusCode: __response.StatusCode,
+                                    message: __content_503 is { Length: > 0 } ? __content_503 : __response.ReasonPhrase ?? string.Empty,
+                                    innerException: __exception_503,
+                                    responseBody: __content_503,
+                                    responseObject: __value_503,
+                                    responseHeaders: global::System.Linq.Enumerable.ToDictionary(
+                                        __response.Headers,
+                                        h => h.Key,
+                                        h => h.Value));
+                            }
 
                             if (__effectiveReadResponseAsString)
                             {
@@ -687,6 +726,7 @@ namespace LangSmith
         /// Fetch experiment runs for dataset examples<br/>
         /// Returns a paginated page of dataset examples with runs from the requested experiments.<br/>
         /// Response uses the canonical `{items, next_cursor}` envelope.<br/>
+        /// `example_filter` restricts the page to examples whose reference outputs match all of its conditions, matched like a run's output key filter, for example `{"outputs": [{"key": {"operator": "eq", "value": "shouldDelegate"}, "value": {"operator": "contains", "value": "true"}}]}`. It uses only the first 1000 matching examples, by example ID. It returns 400 when the dataset is too large to filter, and 503 when the filter takes too long to evaluate.<br/>
         /// Self-hosted deployments require LangSmith `v0.16` or later.
         /// </summary>
         /// <param name="datasetId"></param>
@@ -695,6 +735,13 @@ namespace LangSmith
         /// </param>
         /// <param name="cursor">
         /// `cursor` is the opaque string from a previous response's `next_cursor`. Absent for the first page.
+        /// </param>
+        /// <param name="exampleFilter">
+        /// `example_filter` restricts the page to dataset examples whose reference outputs<br/>
+        /// match all of its conditions, evaluated at the experiments' dataset version<br/>
+        /// (optional). Examples without runs in the requested experiments are left out.<br/>
+        /// Combined with `example_ids`, only examples in both are returned. Only the first<br/>
+        /// 1000 matching examples, by example ID, are used.
         /// </param>
         /// <param name="exampleIds">
         /// `example_ids` optionally restricts the page to these dataset example UUIDs (max 1000).
@@ -721,6 +768,7 @@ namespace LangSmith
             string datasetId,
             string? comparativeExperimentId = default,
             string? cursor = default,
+            global::LangSmith.DatasetsExampleFilter? exampleFilter = default,
             global::System.Collections.Generic.IList<string>? exampleIds = default,
             global::System.Collections.Generic.IList<string>? experimentIds = default,
             global::System.Collections.Generic.Dictionary<string, global::System.Collections.Generic.IList<string>>? filters = default,
@@ -734,6 +782,7 @@ namespace LangSmith
             {
                 ComparativeExperimentId = comparativeExperimentId,
                 Cursor = cursor,
+                ExampleFilter = exampleFilter,
                 ExampleIds = exampleIds,
                 ExperimentIds = experimentIds,
                 Filters = filters,
