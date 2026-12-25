@@ -350,7 +350,7 @@ namespace LangSmith
                                 retryReason: global::System.String.Empty,
                                 cancellationToken: __effectiveCancellationToken)).ConfigureAwait(false);
                 }
-                            // The template format is not supported.
+                            // The template format is not supported or the prompt template is invalid.
                             if ((int)__response.StatusCode == 400)
                             {
                                 string? __content_400 = null;
