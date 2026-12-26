@@ -54,6 +54,8 @@ namespace LangSmith.JsonConverters
             if (__jsonProps.Contains("public_load_balancer")) __score1++;
             if (__jsonProps.Contains("region")) __score1++;
             if (__jsonProps.Contains("resource_group_id")) __score1++;
+            if (__jsonProps.Contains("sandboxes_enabled")) __score1++;
+            if (__jsonProps.Contains("tier")) __score1++;
             if (__jsonProps.Contains("vpc_cidr")) __score1++;
             var __score2 = 0;
             if (__jsonProps.Contains("byoiam_enabled")) __score2++;

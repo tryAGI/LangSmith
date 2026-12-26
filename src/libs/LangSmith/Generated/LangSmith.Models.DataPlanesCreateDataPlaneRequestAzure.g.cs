@@ -79,6 +79,20 @@ namespace LangSmith
         public required string ResourceGroupId { get; set; }
 
         /// <summary>
+        /// SandboxesEnabled deploys LangSmith sandboxes in the data plane. Defaults<br/>
+        /// to false: an idle sandbox host is one node that runs all the time.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("sandboxes_enabled")]
+        public bool? SandboxesEnabled { get; set; }
+
+        /// <summary>
+        /// Tier selects the initial size and availability of the data plane. PROD adds a zone-redundant PostgreSQL standby where the region supports it. DEV is smaller and not highly available. Defaults to PROD. The tier applies only at creation and is not returned when the data plane is read.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("tier")]
+        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::LangSmith.JsonConverters.DataPlanesDataPlaneTierJsonConverter))]
+        public global::LangSmith.DataPlanesDataPlaneTier? Tier { get; set; }
+
+        /// <summary>
         /// VPCCIDR is the IPv4 range of the network that LangSmith creates: a /16 to /18 inside 10.0.0.0/8, 172.16.0.0/12 or 192.168.0.0/16. Required, except on AWS with byovpc, where it must be omitted. On GCP a /18 must not overlap 192.168.0.0/18.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("vpc_cidr")]
@@ -136,6 +150,13 @@ namespace LangSmith
         /// <param name="publicLoadBalancer">
         /// PublicLoadBalancer makes the load balancer internet-facing. Defaults to false. When true on AWS with byovpc, public_subnet_ids is required.
         /// </param>
+        /// <param name="sandboxesEnabled">
+        /// SandboxesEnabled deploys LangSmith sandboxes in the data plane. Defaults<br/>
+        /// to false: an idle sandbox host is one node that runs all the time.
+        /// </param>
+        /// <param name="tier">
+        /// Tier selects the initial size and availability of the data plane. PROD adds a zone-redundant PostgreSQL standby where the region supports it. DEV is smaller and not highly available. Defaults to PROD. The tier applies only at creation and is not returned when the data plane is read.
+        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
@@ -149,7 +170,9 @@ namespace LangSmith
             global::LangSmith.DataPlanesDataPlaneBYOIAMSettings? byoiam,
             string? customHostname,
             bool? privateLink,
-            bool? publicLoadBalancer)
+            bool? publicLoadBalancer,
+            bool? sandboxesEnabled,
+            global::LangSmith.DataPlanesDataPlaneTier? tier)
         {
             this.AdditionalTags = additionalTags;
             this.AzureEntraTenantId = azureEntraTenantId ?? throw new global::System.ArgumentNullException(nameof(azureEntraTenantId));
@@ -160,6 +183,8 @@ namespace LangSmith
             this.PublicLoadBalancer = publicLoadBalancer;
             this.Region = region ?? throw new global::System.ArgumentNullException(nameof(region));
             this.ResourceGroupId = resourceGroupId ?? throw new global::System.ArgumentNullException(nameof(resourceGroupId));
+            this.SandboxesEnabled = sandboxesEnabled;
+            this.Tier = tier;
             this.VpcCidr = vpcCidr ?? throw new global::System.ArgumentNullException(nameof(vpcCidr));
         }
 
