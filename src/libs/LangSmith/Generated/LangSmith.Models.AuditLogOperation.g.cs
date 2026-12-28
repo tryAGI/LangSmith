@@ -2455,6 +2455,10 @@ namespace LangSmith
         /// <summary>
         ///
         /// </summary>
+        UpdateRedactionSettings,
+        /// <summary>
+        ///
+        /// </summary>
         UpdateResourceGrant,
         /// <summary>
         ///
@@ -3301,6 +3305,7 @@ namespace LangSmith
                 AuditLogOperation.UpdateRedTeamIssue => "update_red_team_issue",
                 AuditLogOperation.UpdateRedTeamTarget => "update_red_team_target",
                 AuditLogOperation.UpdateRedactionRule => "update_redaction_rule",
+                AuditLogOperation.UpdateRedactionSettings => "update_redaction_settings",
                 AuditLogOperation.UpdateResourceGrant => "update_resource_grant",
                 AuditLogOperation.UpdateRole => "update_role",
                 AuditLogOperation.UpdateSandboxClaim => "update_sandbox_claim",
@@ -3978,6 +3983,7 @@ namespace LangSmith
                 "update_red_team_issue" => AuditLogOperation.UpdateRedTeamIssue,
                 "update_red_team_target" => AuditLogOperation.UpdateRedTeamTarget,
                 "update_redaction_rule" => AuditLogOperation.UpdateRedactionRule,
+                "update_redaction_settings" => AuditLogOperation.UpdateRedactionSettings,
                 "update_resource_grant" => AuditLogOperation.UpdateResourceGrant,
                 "update_role" => AuditLogOperation.UpdateRole,
                 "update_sandbox_claim" => AuditLogOperation.UpdateSandboxClaim,
