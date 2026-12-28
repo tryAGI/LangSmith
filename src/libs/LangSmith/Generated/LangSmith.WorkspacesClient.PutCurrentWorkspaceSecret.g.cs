@@ -60,7 +60,8 @@ namespace LangSmith
         /// Put Current Workspace Secret<br/>
         /// Create or update a workspace secret and the hosts it may be sent to.<br/>
         /// Requires workspace admin. Omit value to keep the current one; it is<br/>
-        /// required to create a secret. configs replaces the secret's hosts; omitted<br/>
+        /// required to create a secret or add a host to it. configs replaces the<br/>
+        /// secret's hosts; omitted<br/>
         /// or empty restores the built-in defaults for known provider keys. The value<br/>
         /// is never returned.
         /// </summary>
@@ -90,7 +91,8 @@ namespace LangSmith
         /// Put Current Workspace Secret<br/>
         /// Create or update a workspace secret and the hosts it may be sent to.<br/>
         /// Requires workspace admin. Omit value to keep the current one; it is<br/>
-        /// required to create a secret. configs replaces the secret's hosts; omitted<br/>
+        /// required to create a secret or add a host to it. configs replaces the<br/>
+        /// secret's hosts; omitted<br/>
         /// or empty restores the built-in defaults for known provider keys. The value<br/>
         /// is never returned.
         /// </summary>
@@ -389,7 +391,7 @@ namespace LangSmith
                                 retryReason: global::System.String.Empty,
                                 cancellationToken: __effectiveCancellationToken)).ConfigureAwait(false);
                 }
-                            // The value is missing for a new secret, or a host config is invalid.
+                            // The value is missing for a new secret or a new host, or a host config is invalid.
                             if ((int)__response.StatusCode == 400)
                             {
                                 string? __content_400 = null;
@@ -563,13 +565,14 @@ namespace LangSmith
         /// Put Current Workspace Secret<br/>
         /// Create or update a workspace secret and the hosts it may be sent to.<br/>
         /// Requires workspace admin. Omit value to keep the current one; it is<br/>
-        /// required to create a secret. configs replaces the secret's hosts; omitted<br/>
+        /// required to create a secret or add a host to it. configs replaces the<br/>
+        /// secret's hosts; omitted<br/>
         /// or empty restores the built-in defaults for known provider keys. The value<br/>
         /// is never returned.
         /// </summary>
         /// <param name="key"></param>
         /// <param name="value">
-        /// Secret value. Required to create a secret; omit to keep the current value.
+        /// Secret value. Required to create a secret or add a host to it; omit to keep the current value.
         /// </param>
         /// <param name="configs">
         /// Full replacement of the allowed hosts. Omitted or empty removes custom hosts so the built-in defaults, if any, apply.
