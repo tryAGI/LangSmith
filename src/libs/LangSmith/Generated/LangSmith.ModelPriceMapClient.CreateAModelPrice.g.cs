@@ -67,8 +67,7 @@ namespace LangSmith
         /// To price one saved model configuration instead of a model name, set<br/>
         /// `model_config_id` and leave out `match_pattern`. The configuration must<br/>
         /// belong to this workspace, and the caller also needs permission to edit<br/>
-        /// it: `prompts:update`, plus `workspaces:manage-model-configs` for a simple<br/>
-        /// configuration.
+        /// it: `prompts:update` and `workspaces:manage-model-configs`.
         /// </summary>
         /// <param name="request"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
@@ -102,8 +101,7 @@ namespace LangSmith
         /// To price one saved model configuration instead of a model name, set<br/>
         /// `model_config_id` and leave out `match_pattern`. The configuration must<br/>
         /// belong to this workspace, and the caller also needs permission to edit<br/>
-        /// it: `prompts:update`, plus `workspaces:manage-model-configs` for a simple<br/>
-        /// configuration.
+        /// it: `prompts:update` and `workspaces:manage-model-configs`.
         /// </summary>
         /// <param name="request"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
@@ -690,8 +688,7 @@ namespace LangSmith
         /// To price one saved model configuration instead of a model name, set<br/>
         /// `model_config_id` and leave out `match_pattern`. The configuration must<br/>
         /// belong to this workspace, and the caller also needs permission to edit<br/>
-        /// it: `prompts:update`, plus `workspaces:manage-model-configs` for a simple<br/>
-        /// configuration.
+        /// it: `prompts:update` and `workspaces:manage-model-configs`.
         /// </summary>
         /// <param name="name">
         /// Display name for the entry, usually the model name.

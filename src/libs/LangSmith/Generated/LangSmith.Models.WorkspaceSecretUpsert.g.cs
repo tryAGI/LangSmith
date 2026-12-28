@@ -9,7 +9,7 @@ namespace LangSmith
     public sealed partial class WorkspaceSecretUpsert
     {
         /// <summary>
-        /// Secret value. Required to create a secret; omit to keep the current value.
+        /// Secret value. Required to create a secret or add a host to it; omit to keep the current value.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("value")]
         public string? Value { get; set; }
@@ -30,7 +30,7 @@ namespace LangSmith
         /// Initializes a new instance of the <see cref="WorkspaceSecretUpsert" /> class.
         /// </summary>
         /// <param name="value">
-        /// Secret value. Required to create a secret; omit to keep the current value.
+        /// Secret value. Required to create a secret or add a host to it; omit to keep the current value.
         /// </param>
         /// <param name="configs">
         /// Full replacement of the allowed hosts. Omitted or empty removes custom hosts so the built-in defaults, if any, apply.
