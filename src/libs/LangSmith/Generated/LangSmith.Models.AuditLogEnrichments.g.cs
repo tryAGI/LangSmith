@@ -147,6 +147,12 @@ namespace LangSmith
         public global::LangSmith.AuditLogAgentAccessToken? AgentAccessToken { get; set; }
 
         /// <summary>
+        /// Token minted for a federated agent environment.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("federated_agent_access_token")]
+        public global::LangSmith.AuditLogFederatedAgentAccessToken? FederatedAgentAccessToken { get; set; }
+
+        /// <summary>
         /// Sandbox cluster an instance-admin registration, rotation or rotation finish call wrote. Never the cluster's secret.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("sandbox_cluster")]
@@ -228,6 +234,9 @@ namespace LangSmith
         /// <param name="agentAccessToken">
         /// Agent access token the request minted. The entry is written to the org of the agent the token names.
         /// </param>
+        /// <param name="federatedAgentAccessToken">
+        /// Token minted for a federated agent environment.
+        /// </param>
         /// <param name="sandboxCluster">
         /// Sandbox cluster an instance-admin registration, rotation or rotation finish call wrote. Never the cluster's secret.
         /// </param>
@@ -264,6 +273,7 @@ namespace LangSmith
             global::LangSmith.AuditLogServer? server,
             global::LangSmith.AuditLogWorkloadTokenExchange? workloadTokenExchange,
             global::LangSmith.AuditLogAgentAccessToken? agentAccessToken,
+            global::LangSmith.AuditLogFederatedAgentAccessToken? federatedAgentAccessToken,
             global::LangSmith.AuditLogSandboxCluster? sandboxCluster,
             global::LangSmith.AuditLogAgentCheck? agentCheck,
             global::LangSmith.AuditLogSSOProvisioning? ssoProvisioning)
@@ -291,6 +301,7 @@ namespace LangSmith
             this.Server = server;
             this.WorkloadTokenExchange = workloadTokenExchange;
             this.AgentAccessToken = agentAccessToken;
+            this.FederatedAgentAccessToken = federatedAgentAccessToken;
             this.SandboxCluster = sandboxCluster;
             this.AgentCheck = agentCheck;
             this.SsoProvisioning = ssoProvisioning;

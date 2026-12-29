@@ -46,6 +46,24 @@ namespace LangSmith
         public string? LsEnv { get; set; }
 
         /// <summary>
+        ///
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("ls_service_account_id")]
+        public string? LsServiceAccountId { get; set; }
+
+        /// <summary>
+        ///
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("ls_federation_rule_id")]
+        public string? LsFederationRuleId { get; set; }
+
+        /// <summary>
+        ///
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("ls_user_id")]
+        public string? LsUserId { get; set; }
+
+        /// <summary>
         /// Additional properties that are not explicitly defined in the schema
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -64,6 +82,9 @@ namespace LangSmith
         /// <param name="lsAgentUuid"></param>
         /// <param name="lsEnvironmentId"></param>
         /// <param name="lsEnv"></param>
+        /// <param name="lsServiceAccountId"></param>
+        /// <param name="lsFederationRuleId"></param>
+        /// <param name="lsUserId"></param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
@@ -73,7 +94,10 @@ namespace LangSmith
             string? lsAgentId,
             string? lsAgentUuid,
             string? lsEnvironmentId,
-            string? lsEnv)
+            string? lsEnv,
+            string? lsServiceAccountId,
+            string? lsFederationRuleId,
+            string? lsUserId)
         {
             this.Outcome = outcome ?? throw new global::System.ArgumentNullException(nameof(outcome));
             this.FoundBy = foundBy;
@@ -81,6 +105,9 @@ namespace LangSmith
             this.LsAgentUuid = lsAgentUuid;
             this.LsEnvironmentId = lsEnvironmentId;
             this.LsEnv = lsEnv;
+            this.LsServiceAccountId = lsServiceAccountId;
+            this.LsFederationRuleId = lsFederationRuleId;
+            this.LsUserId = lsUserId;
         }
 
         /// <summary>
