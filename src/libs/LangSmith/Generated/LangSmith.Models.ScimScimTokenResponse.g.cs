@@ -41,6 +41,12 @@ namespace LangSmith
         /// <summary>
         ///
         /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("revoked_at")]
+        public string? RevokedAt { get; set; }
+
+        /// <summary>
+        ///
+        /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("short_token")]
         public string? ShortToken { get; set; }
 
@@ -66,6 +72,7 @@ namespace LangSmith
         /// Does not include token
         /// </param>
         /// <param name="lastUsedAt"></param>
+        /// <param name="revokedAt"></param>
         /// <param name="shortToken"></param>
         /// <param name="updatedAt"></param>
 #if NET7_0_OR_GREATER
@@ -77,6 +84,7 @@ namespace LangSmith
             string? description,
             string? id,
             string? lastUsedAt,
+            string? revokedAt,
             string? shortToken,
             string? updatedAt)
         {
@@ -85,6 +93,7 @@ namespace LangSmith
             this.Description = description;
             this.Id = id;
             this.LastUsedAt = lastUsedAt;
+            this.RevokedAt = revokedAt;
             this.ShortToken = shortToken;
             this.UpdatedAt = updatedAt;
         }

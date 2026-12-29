@@ -39,13 +39,6 @@ namespace LangSmith
         /// <summary>
         ///
         /// </summary>
-        [global::System.Text.Json.Serialization.JsonPropertyName("ls_deployment_id")]
-        [global::System.Text.Json.Serialization.JsonRequired]
-        public required string LsDeploymentId { get; set; }
-
-        /// <summary>
-        ///
-        /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("ls_proof")]
         [global::System.Text.Json.Serialization.JsonRequired]
         public required string LsProof { get; set; }
@@ -55,12 +48,6 @@ namespace LangSmith
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("ls_user_id")]
         public string? LsUserId { get; set; }
-
-        /// <summary>
-        /// Cron that started the agent's run.
-        /// </summary>
-        [global::System.Text.Json.Serialization.JsonPropertyName("ls_trigger")]
-        public global::LangSmith.AuditLogAgentAccessTokenTrigger? LsTrigger { get; set; }
 
         /// <summary>
         ///
@@ -84,6 +71,19 @@ namespace LangSmith
         public required global::System.DateTime Exp { get; set; }
 
         /// <summary>
+        ///
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("ls_deployment_id")]
+        [global::System.Text.Json.Serialization.JsonRequired]
+        public required string LsDeploymentId { get; set; }
+
+        /// <summary>
+        /// Cron that started the agent's run.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("ls_trigger")]
+        public global::LangSmith.AuditLogAgentAccessTokenTrigger? LsTrigger { get; set; }
+
+        /// <summary>
         /// Additional properties that are not explicitly defined in the schema
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -96,11 +96,11 @@ namespace LangSmith
         /// <param name="lsAgentId"></param>
         /// <param name="lsAgentUuid"></param>
         /// <param name="lsEnv"></param>
-        /// <param name="lsDeploymentId"></param>
         /// <param name="lsProof"></param>
         /// <param name="aud"></param>
         /// <param name="jti"></param>
         /// <param name="exp"></param>
+        /// <param name="lsDeploymentId"></param>
         /// <param name="lsUserId">
         /// User the agent acts for, not the actor of the mint.
         /// </param>
@@ -115,11 +115,11 @@ namespace LangSmith
             string lsAgentId,
             string lsAgentUuid,
             string lsEnv,
-            string lsDeploymentId,
             string lsProof,
             string aud,
             string jti,
             global::System.DateTime exp,
+            string lsDeploymentId,
             string? lsUserId,
             global::LangSmith.AuditLogAgentAccessTokenTrigger? lsTrigger)
         {
@@ -127,13 +127,13 @@ namespace LangSmith
             this.LsAgentId = lsAgentId ?? throw new global::System.ArgumentNullException(nameof(lsAgentId));
             this.LsAgentUuid = lsAgentUuid ?? throw new global::System.ArgumentNullException(nameof(lsAgentUuid));
             this.LsEnv = lsEnv ?? throw new global::System.ArgumentNullException(nameof(lsEnv));
-            this.LsDeploymentId = lsDeploymentId ?? throw new global::System.ArgumentNullException(nameof(lsDeploymentId));
             this.LsProof = lsProof ?? throw new global::System.ArgumentNullException(nameof(lsProof));
             this.LsUserId = lsUserId;
-            this.LsTrigger = lsTrigger;
             this.Aud = aud ?? throw new global::System.ArgumentNullException(nameof(aud));
             this.Jti = jti ?? throw new global::System.ArgumentNullException(nameof(jti));
             this.Exp = exp;
+            this.LsDeploymentId = lsDeploymentId ?? throw new global::System.ArgumentNullException(nameof(lsDeploymentId));
+            this.LsTrigger = lsTrigger;
         }
 
         /// <summary>
