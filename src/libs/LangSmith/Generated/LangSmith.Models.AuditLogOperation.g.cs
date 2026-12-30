@@ -1551,6 +1551,10 @@ namespace LangSmith
         /// <summary>
         ///
         /// </summary>
+        LinkAgentAuthPrincipalIdentity,
+        /// <summary>
+        ///
+        /// </summary>
         ListAccessPolicies,
         /// <summary>
         ///
@@ -2112,6 +2116,10 @@ namespace LangSmith
         ///
         /// </summary>
         TriggerForgeConfiguration,
+        /// <summary>
+        ///
+        /// </summary>
+        UnlinkAgentAuthPrincipalIdentity,
         /// <summary>
         ///
         /// </summary>
@@ -3079,6 +3087,7 @@ namespace LangSmith
                 AuditLogOperation.InvokeMcpGateway => "invoke_mcp_gateway",
                 AuditLogOperation.InvokeMcpServer => "invoke_mcp_server",
                 AuditLogOperation.IssueAgentAuthOutboundIdentityToken => "issue_agent_auth_outbound_identity_token",
+                AuditLogOperation.LinkAgentAuthPrincipalIdentity => "link_agent_auth_principal_identity",
                 AuditLogOperation.ListAccessPolicies => "list_access_policies",
                 AuditLogOperation.ListAllOrgPersonalAccessTokens => "list_all_org_personal_access_tokens",
                 AuditLogOperation.ListAnnotationQueues => "list_annotation_queues",
@@ -3220,6 +3229,7 @@ namespace LangSmith
                 AuditLogOperation.TestWebhookDestination => "test_webhook_destination",
                 AuditLogOperation.TriggerFleetManagedToolsMigration => "trigger_fleet_managed_tools_migration",
                 AuditLogOperation.TriggerForgeConfiguration => "trigger_forge_configuration",
+                AuditLogOperation.UnlinkAgentAuthPrincipalIdentity => "unlink_agent_auth_principal_identity",
                 AuditLogOperation.UnmapSandboxWorkspaceCluster => "unmap_sandbox_workspace_cluster",
                 AuditLogOperation.UnshareDataset => "unshare_dataset",
                 AuditLogOperation.UnshareEntities => "unshare_entities",
@@ -3757,6 +3767,7 @@ namespace LangSmith
                 "invoke_mcp_gateway" => AuditLogOperation.InvokeMcpGateway,
                 "invoke_mcp_server" => AuditLogOperation.InvokeMcpServer,
                 "issue_agent_auth_outbound_identity_token" => AuditLogOperation.IssueAgentAuthOutboundIdentityToken,
+                "link_agent_auth_principal_identity" => AuditLogOperation.LinkAgentAuthPrincipalIdentity,
                 "list_access_policies" => AuditLogOperation.ListAccessPolicies,
                 "list_all_org_personal_access_tokens" => AuditLogOperation.ListAllOrgPersonalAccessTokens,
                 "list_annotation_queues" => AuditLogOperation.ListAnnotationQueues,
@@ -3898,6 +3909,7 @@ namespace LangSmith
                 "test_webhook_destination" => AuditLogOperation.TestWebhookDestination,
                 "trigger_fleet_managed_tools_migration" => AuditLogOperation.TriggerFleetManagedToolsMigration,
                 "trigger_forge_configuration" => AuditLogOperation.TriggerForgeConfiguration,
+                "unlink_agent_auth_principal_identity" => AuditLogOperation.UnlinkAgentAuthPrincipalIdentity,
                 "unmap_sandbox_workspace_cluster" => AuditLogOperation.UnmapSandboxWorkspaceCluster,
                 "unshare_dataset" => AuditLogOperation.UnshareDataset,
                 "unshare_entities" => AuditLogOperation.UnshareEntities,
