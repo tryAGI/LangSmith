@@ -25,6 +25,13 @@ namespace LangSmith
         public required global::LangSmith.AlertsAlertRuleAttribute Attribute { get; set; }
 
         /// <summary>
+        /// Status of the history backfill for this rule. A completed backfill may still leave the rule waiting for history.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("backfill_status")]
+        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::LangSmith.JsonConverters.AlertsAlertRuleBackfillStatusJsonConverter))]
+        public global::LangSmith.AlertsAlertRuleBackfillStatus? BackfillStatus { get; set; }
+
+        /// <summary>
         /// When the rule was created.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("created_at")]
@@ -48,6 +55,12 @@ namespace LangSmith
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("filter")]
         public string? Filter { get; set; }
+
+        /// <summary>
+        /// First scheduled time at which a change rule has enough history to evaluate.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("history_ready_at")]
+        public string? HistoryReadyAt { get; set; }
 
         /// <summary>
         /// When the rule began collecting the data it is evaluated on. Edits that<br/>
@@ -171,6 +184,9 @@ namespace LangSmith
         /// <param name="windowMinutes">
         /// Length of the evaluation window in minutes: 1 to 60 for threshold rules. For change rules, 1 to 1440, or 10080 when threshold_window_minutes is also 10080.
         /// </param>
+        /// <param name="backfillStatus">
+        /// Status of the history backfill for this rule. A completed backfill may still leave the rule waiting for history.
+        /// </param>
         /// <param name="createdAt">
         /// When the rule was created.
         /// </param>
@@ -179,6 +195,9 @@ namespace LangSmith
         /// </param>
         /// <param name="filter">
         /// Run filter in LangSmith filter syntax, for example eq(is_root, true). error_count rules always add status error to it. For feedback_score, name the key with eq(feedback_key, "correctness"). Empty matches every run in the project.
+        /// </param>
+        /// <param name="historyReadyAt">
+        /// First scheduled time at which a change rule has enough history to evaluate.
         /// </param>
         /// <param name="historyStartedAt">
         /// When the rule began collecting the data it is evaluated on. Edits that<br/>
@@ -222,9 +241,11 @@ namespace LangSmith
             global::LangSmith.AlertsAlertRuleOperator @operator,
             global::LangSmith.AlertsAlertRuleType type,
             int windowMinutes,
+            global::LangSmith.AlertsAlertRuleBackfillStatus? backfillStatus,
             string? createdAt,
             string? denominatorFilter,
             string? filter,
+            string? historyReadyAt,
             string? historyStartedAt,
             string? id,
             string? mutedUntil,
@@ -238,10 +259,12 @@ namespace LangSmith
         {
             this.Aggregation = aggregation;
             this.Attribute = attribute;
+            this.BackfillStatus = backfillStatus;
             this.CreatedAt = createdAt;
             this.DenominatorFilter = denominatorFilter;
             this.Description = description ?? throw new global::System.ArgumentNullException(nameof(description));
             this.Filter = filter;
+            this.HistoryReadyAt = historyReadyAt;
             this.HistoryStartedAt = historyStartedAt;
             this.Id = id;
             this.MutedUntil = mutedUntil;
